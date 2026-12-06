@@ -30,7 +30,7 @@ export async function onRequestGet({ env }) {
   try {
     const u = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(user)}&api_key=${key}&format=json&limit=1`;
     const r = await fetch(u);
-    if (!r.ok) return reply({ error: `Last.fm answered ${r.status}` }, 502);
+    if (!r.ok) { const b = await r.json().catch(() => ({})); return reply({ error: `Last.fm answered ${r.status}`, code: b.error, message: b.message }, 502); }
     const t = (await r.json()).recenttracks?.track?.[0];
     if (!t) return reply(null, 204);
     const img = (t.image || []).find((i) => i.size === "extralarge")?.["#text"] || (t.image || []).at(-1)?.["#text"] || "";

@@ -31,7 +31,7 @@ export default async function handler(req, res) {
   try {
     const u = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(user)}&api_key=${key}&format=json&limit=1`;
     const r = await fetch(u);
-    if (!r.ok) return res.status(502).json({ error: `Last.fm answered ${r.status}` });
+    if (!r.ok) { const b = await r.json().catch(() => ({})); return res.status(502).json({ error: `Last.fm answered ${r.status}`, code: b.error, message: b.message }); }
     const t = (await r.json()).recenttracks?.track?.[0];
     if (!t) return res.status(204).end();
     const img = (t.image || []).find((i) => i.size === "extralarge")?.["#text"] || (t.image || []).at(-1)?.["#text"] || "";
