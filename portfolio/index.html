@@ -1320,11 +1320,6 @@ body,body *,body *::before,body *::after{font-weight:400!important}
 <main id="app" aria-live="polite"></main>
 
 <footer class="col">
-  <div class="player" id="player">
-    <span class="vinyl" aria-hidden="true"><span class="disc"></span></span>
-    <div class="now"><small>Now playing</small><span id="np"><span class="fg">Gratitude</span> by <span class="fg">Asake</span></span></div>
-    <span class="wave" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v18M6 7v10m6-11v12m3-9v6m3-8v10m3-6v2M3 11v2"/></svg><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></span>
-  </div>
   <div class="foot"><span>© 2026 HafsohBashar</span><span id="clock">Lagos, UTC+1 . 2:08:31 pm</span></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -2054,7 +2049,7 @@ themeBtn.addEventListener("click",()=>{
 /* ---- sound kit: every sound is synthesised, no files ----
    hover: tiny glassy tick · click: soft two-part tap · tab: pluck · page: airy swipe
    theme: low thump for dark, bright chime for light · sound on/off: rising/falling pair · copy: little ding */
-const soundBtn=document.getElementById("sound"), player=document.getElementById("player");
+const soundBtn=document.getElementById("sound"), player=document.getElementById("player")||document.createElement("div");
 let soundOn=false, ctx=null, master=null, lastHover=0;
 function audio(){ if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); master=ctx.createGain(); master.gain.value=.9;
   const comp=ctx.createDynamicsCompressor(); master.connect(comp).connect(ctx.destination);} ctx.resume(); return ctx; }
@@ -2171,8 +2166,7 @@ function setNowPlaying(np){
   if(np.artwork) root.style.setProperty("--np-art",`url("${np.artwork.replace(/"/g,"")}")`); else root.style.removeProperty("--np-art");
   if(np.artwork){ v.style.setProperty("--art",`url("${np.artwork.replace(/"/g,"")}")`); v.classList.add("has-art"); } else v.classList.remove("has-art");
 }
-setNowPlaying(NOW_PLAYING);
-if(NOW_PLAYING_ENDPOINT){ const pull=()=>fetch(NOW_PLAYING_ENDPOINT).then(r=>r.json()).then(d=>{ if(d&&d.title) setNowPlaying(d); }).catch(()=>{}); pull(); setInterval(pull,60000); }
+/* music player removed for now: setNowPlaying(NOW_PLAYING) and the live pull are switched off */
 
 /* ---- hobbies: stickers float at the page edges and gather into the collage as it scrolls into view ---- */
 const ph=(cap,p1,p2,p3,px,py)=>`<div class="ph" style="--p1:${p1};--p2:${p2};--p3:${p3};--px:${px||"50%"};--py:${py||"40%"}"><span>${cap}</span></div>`;
