@@ -1427,8 +1427,42 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 @media (hover:hover) and (pointer:fine){.sw-item:hover .sw-card{transform:none}}
 @media (max-width:640px){.sw-item .sw-media{aspect-ratio:4/3}.sw-item .sw-cover{aspect-ratio:auto!important;position:absolute!important;inset:0!important;height:100%!important}.sw-bar{height:40px;padding:0 12px;font-size:13.5px}.sw-bar .sw-bio{display:none}}
 .sw-stage{padding-top:24px}
-.sw-peel .sw-item{top:24px;transform-origin:50% 0}
+.sw-peel .sw-item{top:24px;transform-origin:50% 0;transition:transform .55s var(--ease-out)}
 .sw-peel .sw-item:first-child{top:0}
+
+/* frames: small finishing touches */
+.cf{box-shadow:0 0 0 1px var(--cf-line),inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.04)}
+:root:not([data-mode="light"]) .cf{box-shadow:0 0 0 1px var(--cf-line),inset 0 1px 0 rgba(255,255,255,.04)}
+.cf-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);pointer-events:none;z-index:3}
+.cf-media img,.cf-media video{transition:scale .7s var(--ease-out)}
+@media (hover:hover){a.cf:hover .cf-media img,a.cf:hover .cf-media video{scale:1.025}}
+.cf-bar{gap:6px;transition:background-color .25s,color .25s}
+@media (hover:hover){a.cf:hover .cf-bar{background:color-mix(in srgb,var(--cf-bar) 80%,var(--fg) 8%);color:var(--fg)}}
+.cf-media.dark .cf-top{color:#f2f2f2}
+.cf-media.cover .cf-top{background:linear-gradient(rgba(255,255,255,.94) 55%,rgba(255,255,255,0));padding-bottom:22px}
+.sw-head .sw-nav{display:none}
+
+/* playground: every frame is the live demo, mounted as you reach it (inspo: wuraolaolaibi.com/claude, rauno.me/craft) */
+.pgx{width:min(88vw,1040px);margin:8px 0 0 calc(50% - min(44vw,520px));display:grid;grid-template-columns:1fr 1fr;gap:28px 10px}
+.pgf{margin:0}
+.pgf .cf{padding:4px}
+.pgf-panel{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:960/740;background:var(--poster) center top/cover,var(--surface);isolation:isolate}
+.pgf-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none;z-index:4}
+.pgf-vp{position:absolute;left:0;top:0;transform-origin:0 0}
+.pgf-vp iframe{display:block;border:0;width:100%;height:100%;opacity:0;transition:opacity .4s ease;background:transparent}
+.pgf.loaded .pgf-vp iframe{opacity:1}
+.pgf-open{position:absolute;top:10px;right:10px;z-index:5;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,#fff 88%,transparent);color:#111;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08),0 4px 12px -4px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;scale:.9;transition:opacity .2s,scale .25s var(--ease-out)}
+.pgf-open svg{width:14px;height:14px}
+.pgf:hover .pgf-open,.pgf-open:focus-visible,.pgf.rec .pgf-open{opacity:1;scale:1}
+@media (hover:none){.pgf-open{opacity:1;scale:1}}
+.pgf-tag{position:absolute;left:10px;top:10px;z-index:5;padding:5px 9px;border-radius:999px;font-size:11.5px;color:#111;background:color-mix(in srgb,#fff 86%,transparent);box-shadow:0 0 0 1px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .3s}
+.pgf.loaded .pgf-tag{opacity:0}
+.pgf-panel video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--fb,#f3f3f1)}
+.pgf figcaption{padding:12px 4px 0;display:flex;flex-direction:column;gap:2px}
+.pgf figcaption b{color:var(--fg);font-size:15px;letter-spacing:-.01em}
+.pgf figcaption span{color:var(--muted);font-size:14px}
+@media (max-width:760px){.pgx{grid-template-columns:1fr;width:calc(100vw - 48px);margin-left:calc(50% - 50vw + 24px);gap:28px}.pgf-panel{aspect-ratio:4/5}}
 
 /* interactions: a three-column wall of frames at the same width as before */
 .craft{width:min(88vw,1040px);margin-left:calc(50% - min(44vw,520px))}
@@ -1616,6 +1650,26 @@ const PLAY=[
   {name:"Currency wallet", meta:"Card stack", vid:"walletCard"},
   {name:"Dropdown", meta:"Select menu", vid:"dropdown"},
 ];
+/* ---------- playground: live frames (each one is the real demo in an iframe, mounted when it scrolls near) ---------- */
+const PGX=[["gift-box","Gift box","Glass reveal"],["agent-composer","Agent composer","An AI prompt box"],["boarding-pass","Boarding pass","Ticket that flips"],["night-journal","Night journal","Mood log for the evening"],
+ ["coffee-dial","Coffee dial","Rotary picker"],["vision-board","Vision board","Drag and pin"],["split-bill","Split bill","Group payment"],["glossy-buttons","Glossy buttons","A tactile button set"],
+ ["order-tracking","Order tracking","Live delivery status"],["brew-timer","Brew timer","Countdown dial"],["jelly-keyboard","Jelly keyboard","Squishy keys"],["sage-clay-booking","Sage & Clay","Booking flow"],
+ ["4am-subscription","4AM billing","Card motion"],["guild-join","Guild join","Spring physics"],["lvlup-onboarding","LVL UP onboarding","Onboarding pager"],["ride-dashboard","Ride dispatch","Live route"],
+ ["travel-waitlist","Travel waitlist","Form states"],["signature-pad","Signature pad","Canvas drawing"],["glass-slider/volume","Volume slider","Glass thumb"],["glass-slider/text-size","Text size slider","Snaps to stops"],
+ ["glass-slider/speed","Playback speed","Catches at 1×"],["agent-cards","Agent cards","Stacked agents"],["agent-cards-2","Agent cards II","Card deck"],["ai-input","AI input","Prompt field"],
+ ["airtime-topup","Airtime top-up","Fintech flow"],["bank-transfer","Bank transfer","Send money"],["transfer-pending","Transfer pending","Progress state"],["bvn-verify","BVN verify","Identity check"],
+ ["apex-pricing","Apex pricing","Plan toggle"],["apex-footer","Apex footer","Site footer"],["ata-rodo","Ata Rodo","Brand landing"],["weme","Weme","Landing page"],["video-agency-hero","Agency hero","Landing hero"],
+ ["password-strength","Password strength","Live meter"],["delete-undo","Delete and undo","Toast with undo"],["status-pills","Status pills","Morphing states"],["squeeze-upload","Squeeze upload","Upload button"],
+ ["fabric-sheet","Fabric sheet","Bottom sheet"],["tutor-attach","Tutor attach","File picker"],["phoenix-journal","BFF Journal","Journal home"],["kids-bedtime-paywall","Bedtime paywall","Kids app"],["kids-bedtime-addon-sheet","Bedtime add-on","Kids app"],
+ ["/aot-settings/","AOT edit profile","Settings flow from Figma"]];
+const PGX_REC=[["download","Download app","Button morph"],["unlock","Unlock level","Reward reveal"],["wallet","Wallet","Balance reveal"],["walletCard","Currency wallet","Card stack"],["dropdown","Dropdown","Select menu"]];
+const OPEN_SVG=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>`;
+const pgPoster=d=>d.startsWith("glass-slider/")?POSTER[{volume:"pgVolume","text-size":"pgTextSize",speed:"pgSpeed"}[d.split("/")[1]]]:d.startsWith("/")?POSTER.aotSettings:`img/pg/${d}.webp`;
+const pgURL=d=>d.startsWith("/")?d:PG_LIVE+d+"/";
+function playgroundFrames(){
+  return `<div class="pgx">${PGX.map(([d,n,m])=>`<figure class="pgf" data-src="${pgURL(d)}" data-name="${esc(n)}"><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><span class="pgf-tag">Live demo</span><a class="pgf-open" href="${pgURL(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} in a new tab">${OPEN_SVG}</a></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}
+  ${PGX_REC.map(([v,n,m])=>`<figure class="pgf rec"><div class="cf"><div class="pgf-panel"><video class="cv" src="${VID[v]}" poster="${POSTER[v]}" muted loop playsinline preload="metadata" aria-label="${esc(n)} recording"></video><span class="pgf-tag">Recording</span></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}</div>`;
+}
 const jobs = [
   {co:"Malkain Designs", url:"https://www.malkain.com", where:"New Jersey, US · Remote", role:"Product Designer", when:"2026",
    short:"I lead design for client web and mobile products, from first sketch to launch, and prototype them in code so clients test the real thing early.",
@@ -1648,7 +1702,7 @@ const card = it => { const out=/^https?:/.test(it.href);
   const media = it.vid ? `<video class="cv" src="${VID[it.vid]}" poster="${POSTER[it.vid]}" muted loop playsinline preload="metadata" aria-label="${esc(it.name)} preview"></video>` : it.img ? `<img${it.tp?' class="tp"':""} src="${IMG[it.img]}" alt="${esc(it.name)} ${esc(it.meta||"")} screens" loading="lazy">` : (ART[it.art]||`<div class="pv-art pv-play"><b>${esc(it.name)}</b></div>`);
   return `<a class="card" href="${it.href}"${out?' target="_blank" rel="noopener"':""}><span class="card-media">${media}</span><div class="row"><span class="name">${esc(it.name)}${out?' <span class="arr" aria-hidden="true">↗</span>':""}</span><span class="meta">${esc(it.meta)}</span></div></a>`; };
 function workTab(t){
-  if(t==="playground") return `<div class="col tab-intro"><p class="lede">Interaction and motion studies, each built in plain HTML, CSS and JavaScript. Open any of them to try the live demo.</p><div class="cs-links">${ext("https://github.com/DhuniDesigns/Engineering-Playground","All source on GitHub")}</div></div>${grid([...PLAY,...SCREENS].map(x=>({name:x.name,meta:x.meta,vid:x.vid,img:x.img,tp:x.tp,href:x.href||"#work/playground"})))}`;
+  if(t==="playground") return `<div class="col tab-intro"><p class="lede">Interaction and motion studies, built in HTML, CSS and JavaScript. Every frame below is the real thing, so go ahead and play with it.</p><div class="cs-links">${ext("https://github.com/DhuniDesigns/Engineering-Playground","All source on GitHub")}</div></div>${playgroundFrames()}`;
   if(t==="screens") return `<div class="col"><div class="empty-tab"><b>App screenshots are on the way.</b><span>Full screen sets from my apps will live here soon.</span><a class="u" href="#work/apps">See my apps meanwhile</a></div></div>`;
   if(t==="screens-old") return `<div class="shots-grid">${SCREENS.map((x,i)=>`<button class="ss" data-ss="${i}" aria-label="Open ${esc(x.name)}, ${esc(x.meta)}"><img src="${IMG[x.img]}" alt="${esc(x.name)} ${esc(x.meta)}" loading="lazy"><span class="row"><span class="name">${esc(x.name)}</span><span class="meta">${esc(x.meta)}</span></span></button>`).join("")}</div>`;
   if(t==="brand") return `<div class="col"><div class="empty-tab"><b>Brand identity work is on the way.</b><span>Logos, palettes and type systems for my projects will live here soon.</span><a class="u" href="#work/apps">See my apps meanwhile</a></div></div>`;
@@ -1737,7 +1791,7 @@ home(){
   return `<div class="col">
     <p class="crumb label" style="margin-top:80px"><span class="hello" id="hello" aria-label="Hello"><span>Hello</span></span></p>
 ${bio()}
-    <section class="sw"><div class="sw-head"><p class="label">Selected works</p><div class="sw-nav"><button type="button" class="sw-btn" data-sw="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button><button type="button" class="sw-btn" data-sw="1" aria-label="Next project"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div></section>
+    <section class="sw"><div class="sw-head"><p class="label">Selected works</p></div></section>
     <div class="sw-peel" id="swPeel"><div class="sw-stage">
       <a class="sw-item" href="#trim">
         <div class="sw-card">
@@ -1965,11 +2019,20 @@ function sheets(){
 }
 function cframe(f){
   const out=f.href&&/^https?:/.test(f.href), tag=f.href?"a":"div", attrs=f.href?` href="${f.href}"${out?' target="_blank" rel="noopener"':""}`:"";
-  const ar=f.tall||f.phone?"4/5":(f.k||1.36)>=1.5?"4/3":"1/1", dark=!f.light&&!f.bg;
+  const ar=f.ar||(f.tall||f.phone?"4/5":(f.k||1.36)>=1.5?"4/3":"1/1"), dark=f.dark||(!f.light&&!f.bg);
   const media=f.vid?vtag(f):`<img src="${f.src||IMG[f.img]}" alt="${esc(f.label)} ${esc(f.tag)}" loading="lazy" draggable="false">`;
-  return `<${tag} class="cf"${attrs}><span class="cf-media${dark?" dark":""}" style="--ar:${ar}${f.bg?`;--fb:${f.bg}`:""}">${media}<span class="cf-top"><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></span></span>${f.href?`<span class="cf-bar">${out?"Open demo ↗":"View project"}</span>`:""}</${tag}>`;
+  return `<${tag} class="cf"${attrs}><span class="cf-media${dark?" dark":""}${f.phone?" cover":""}" style="--ar:${ar}${f.bg?`;--fb:${f.bg}`:""}">${media}<span class="cf-top"><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></span></span>${f.href?`<span class="cf-bar">${out?"Try the demo ↗":"View project"}</span>`:""}</${tag}>`;
 }
-const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions</p><a class="u" href="#work/playground">see all</a></div><div class="craft-grid">${REEL.slice(0,9).flat().map(cframe).join("")}</div></section>`;
+const PGI=(d,label,tag,bg,ar,dark)=>({label,tag,src:`img/pg/${d}-c.webp`,bg,ar,dark,light:!dark,href:PG_LIVE+d+"/"});
+function homeCraft(){
+  const base=REEL.slice(0,9).flat().map(f=>f.label==="Ride dispatch"?{label:"Ride dispatch",tag:"Live route",src:"img/pg/ride-dashboard-c.webp",bg:"#edeef2",ar:"4/3",light:1,href:f.href}:f);
+  const extra=[PGI("gift-box","Gift box","Glass reveal","#f5f5f5","4/5"),PGI("agent-composer","Agent composer","AI prompt box","#232323","1/1",1),PGI("boarding-pass","Boarding pass","Ticket","#f5f5f5","4/5"),
+    PGI("night-journal","Night journal","Mood log","#0a0a0a","4/5",1),PGI("vision-board","Vision board","Drag and pin","#f3f1ed","4/3"),PGI("coffee-dial","Coffee dial","Rotary picker","#f5f5f5","4/5"),
+    PGI("glossy-buttons","Glossy buttons","Button set","#050505","1/1",1),PGI("split-bill","Split bill","Group pay","#f5f5f5","4/5"),PGI("brew-timer","Brew timer","Countdown","#f9f9f9","4/3"),
+    PGI("order-tracking","Order tracking","Live status","#f5f5f5","4/5"),PGI("jelly-keyboard","Jelly keyboard","Squishy keys","#fafafa","1/1"),PGI("sage-clay-booking","Sage & Clay","Booking flow","#eaeaea","4/5")];
+  const out=[]; for(let i=0;i<Math.max(base.length,extra.length);i++){ if(base[i]) out.push(base[i]); if(extra[i]) out.push(extra[i]); } return out;
+}
+const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions</p><a class="u" href="#work/playground">see all</a></div><div class="craft-grid">${homeCraft().map(cframe).join("")}</div></section>`;
 let reelIO;
 let cardIO;
 function initVideos(){
@@ -2784,8 +2847,8 @@ const poly=(pts,dx=0,dy=0)=>`polygon(${pts.map(p=>`${(p[0]+dx).toFixed(1)}px ${(
 function peelFrame(){
   if(!peel) return;
   const {host,stage,items,n,flap,shade}=peel;
-  const sh=stage.offsetHeight; host.style.setProperty("--st",Math.max(16,(innerHeight-sh)/2)+"px");
-  const r=host.getBoundingClientRect(), top=Math.max(16,(innerHeight-sh)/2), span=r.height-sh;
+  const sh=stage.offsetHeight; if(peel.top==null) peelTop();
+  const r=host.getBoundingClientRect(), top=peel.top, span=r.height-sh;
   const P=clp((top-r.top)/span), QT=clp((P-.04)/.88)*(n-1);
   if(peel.q==null||REDUCE) peel.q=QT; peel.qt=QT; const Q=peel.q;
   const idx=Math.min(n-1,Math.round(Q)); if(idx!==peel.idx){ peel.idx=idx; peel.dots.forEach((d,k)=>d.classList.toggle("on",k===idx));
@@ -2794,7 +2857,8 @@ function peelFrame(){
   items.forEach((it,k)=>{ const p=clp(Q-k);
     if(REDUCE){ it.style.opacity=(1-p).toFixed(3); it.style.visibility=p>=1?"hidden":""; return; }
     it.style.visibility=p>=1?"hidden":""; if(p>0&&p<1) active=k; else it.style.clipPath="";
-    const d=Math.min(2,Math.max(0,k-Q)); it.style.transform=d>0?`translateY(${(-12*d).toFixed(2)}px) scale(${(1-.04*d).toFixed(4)})`:""; });
+    const T=Math.floor(Q+1e-4), d=Math.min(2,Math.max(0,k-T-(Q-T>.001?1:0))), tf=d>0?`translateY(${-12*d}px) scale(${1-.04*d})`:"";
+    if(it._tf!==tf){ it._tf=tf; it.style.transform=tf; } });
   if(REDUCE||active<0||active>=n-1){ flap.style.visibility="hidden"; shade.style.visibility="hidden"; return; }
   const it=items[active], W=it.offsetWidth, H=it.offsetHeight, e=smo(clp(Q-active));
   const C=[W,H], Pp=[W-2.15*W*e, H-2.15*H*e-Math.sin(Math.PI*e)*.16*H];
@@ -2815,7 +2879,9 @@ function peelFrame(){
   const fi=flap.firstChild; fi.style.clipPath=back.length>2?poly(back,W,H):"none";
   fi.style.background=`linear-gradient(${(ang+180).toFixed(1)}deg,${crease} ${(b0*100).toFixed(2)}%,${paper} ${((b0+.012)*100).toFixed(2)}%,${paper} ${((b0+.08)*100).toFixed(2)}%,${far} ${((b0+.2)*100).toFixed(2)}%)`;
 }
-addEventListener("scroll",()=>peelFrame(),{passive:true}); addEventListener("resize",()=>peelFrame());
+function peelTop(){ if(!peel) return; const sh=peel.stage.offsetHeight; peel.top=Math.max(16,Math.round((innerHeight-sh)/2)); peel.host.style.setProperty("--st",peel.top+"px"); peel.vw=innerWidth; peel.vh=innerHeight; }
+addEventListener("scroll",()=>peelFrame(),{passive:true});
+addEventListener("resize",()=>{ if(peel&&(innerWidth!==peel.vw||Math.abs(innerHeight-peel.vh)>140)) peelTop(); peelFrame(); });   // mobile toolbars resize the viewport while scrolling; ignore those
 (function peelLoop(){ if(peel&&peel.qt!=null){ const d=peel.qt-peel.q; if(Math.abs(d)>.0004){ peel.q+=d*.16; peelFrame(); } } requestAnimationFrame(peelLoop); })();
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".sw-btn"); if(!b||!peel) return; peel.go(clp(peel.idx+ +b.dataset.sw,0,peel.n-1)); });
 /* ---------- case-study contents: the rail bends out at the section you're reading (inspo: @keviduk) ---------- */
@@ -2856,8 +2922,22 @@ function initTocRail(){
   };
   tocRail={raf:requestAnimationFrame(frame)};
 }
-const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); };
-initPeel(); initTocRail();
+let pgxIO=null;
+function initPGX(){
+  if(pgxIO){ pgxIO.disconnect(); pgxIO=null; }
+  const figs=[...document.querySelectorAll(".pgf[data-src]")]; if(!figs.length) return;
+  const size=f=>{ const p=f.querySelector(".pgf-panel"), vp=f.querySelector(".pgf-vp"), w=p.clientWidth, h=p.clientHeight; if(!w) return;
+    const VW=w<560?700:1200, s=w/VW; vp.style.width=VW+"px"; vp.style.height=(h/s)+"px"; vp.style.transform=`scale(${s})`; };
+  const mount=f=>{ if(f._ifr) return; size(f); const fr=document.createElement("iframe"); fr.src=f.dataset.src; fr.title=f.dataset.name+" live demo"; fr.setAttribute("scrolling","no");
+    fr.setAttribute("allow","clipboard-write"); fr.addEventListener("load",()=>f.classList.add("loaded"),{once:true}); f.querySelector(".pgf-vp").appendChild(fr); f._ifr=fr; };
+  const unmount=f=>{ if(!f._ifr) return; f._ifr.remove(); f._ifr=null; f.classList.remove("loaded"); };
+  pgxIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?mount(e.target):unmount(e.target)),{rootMargin:"500px 0px"});
+  figs.forEach(f=>pgxIO.observe(f));
+  addEventListener("resize",()=>figs.forEach(f=>f._ifr&&size(f)));
+  document.querySelectorAll(".pgf.rec video").forEach(v=>{ v.muted=true; if(typeof cardIO!=="undefined"&&cardIO) cardIO.observe(v); });
+}
+const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); };
+initPeel(); initTocRail(); initPGX();
 
 /* ---------- music: a small Now playing card that floats, then settles into the footer; plays through a Spotify embed ---------- */
 const ART=id=>"https://i.scdn.co/image/"+id;
