@@ -1721,14 +1721,39 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 @media (max-width:1120px){.svc-body{grid-template-columns:92px 1fr;row-gap:18px}.svc-body .tags{grid-column:2;margin:0;max-width:none}}
 @media (hover:none){.acc-btn:active .acc-head{opacity:.6}}
 /* ===== process ===== */
-.proc-card{padding:44px 48px 24px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ring)}
-.proc-text{margin:0;font:500 30px/1.36 var(--sans);letter-spacing:-.02em;max-width:880px}
-.pw{color:var(--muted);opacity:.5;transition:color .35s,opacity .35s}
+.proc-card{--pq:0;position:relative;overflow:hidden;padding:52px 56px 28px;border-radius:28px;background:radial-gradient(120% 80% at 0% 0%,color-mix(in srgb,var(--surface) 70%,#fff 30%),var(--surface) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px var(--ring),0 1px 2px rgba(0,0,0,.04),0 30px 60px -40px rgba(0,0,0,.25)}
+:root:not([data-mode="light"]) .proc-card{background:radial-gradient(120% 80% at 0% 0%,#1c1c1c,var(--surface) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 1px var(--ring),0 30px 60px -40px rgba(0,0,0,.6)}
+.proc-text{margin:0;font:500 30px/1.5 var(--sans);letter-spacing:-.02em;max-width:900px;text-wrap:pretty}
+.pw{color:var(--muted);opacity:.45;transition:color .4s var(--ease-s),opacity .4s var(--ease-s)}
 .pw.on{color:var(--fg);opacity:1}
-.pw-step{display:inline-block;vertical-align:.25em;font-size:12px;font-weight:500;line-height:1;padding:6px 10px;border-radius:999px;color:hsl(var(--h) 70% 42%);background:hsl(var(--h) 80% 55% / .13);opacity:.45;scale:.92;transition:opacity .35s,scale .4s cubic-bezier(.34,1.56,.64,1)}
-:root:not([data-mode="light"]) .pw-step{color:hsl(var(--h) 80% 72%)}
-.pw-step.on{opacity:1;scale:1}
-.proc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+/* step keys: sit on the text line, pressed and grey until the reading reaches them, then rise in colour */
+.pw-step{--top:hsl(var(--h) 100% 98%);--bot:hsl(var(--h) 85% 91%);--edge:hsl(var(--h) 55% 78%);--ink:hsl(var(--h) 65% 38%);
+  display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 9px;margin:0 2px;border-radius:10px;vertical-align:middle;translate:0 -.09em;
+  font:600 13px/1 var(--sans);letter-spacing:0;color:var(--ink);background:linear-gradient(180deg,var(--top),var(--bot));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px color-mix(in srgb,var(--edge) 60%,transparent),0 1px 0 var(--edge),0 3px 0 color-mix(in srgb,var(--edge) 85%,#000 8%),0 10px 14px -8px hsl(var(--h) 60% 35% / .45);
+  transform:perspective(300px) translateY(0) rotateX(0);transform-origin:50% 100%;
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .4s var(--ease-s),filter .4s var(--ease-s),opacity .4s}
+.pw-step svg{width:14px;height:14px;flex:none}
+.pw-step:not(.on){filter:grayscale(1);opacity:.5;transform:perspective(300px) translateY(3px) rotateX(28deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(0,0,0,.06),0 0 0 transparent,0 0 0 transparent,0 0 0 transparent}
+:root:not([data-mode="light"]) .pw-step{--top:hsl(var(--h) 30% 26%);--bot:hsl(var(--h) 35% 17%);--edge:hsl(var(--h) 40% 10%);--ink:hsl(var(--h) 85% 78%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 1px 0 var(--edge),0 3px 0 #000,0 10px 16px -8px rgba(0,0,0,.7)}
+/* five-step track under the paragraph */
+.proc-rail{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:44px;padding-top:4px}
+.pr-track{position:absolute;left:10%;right:10%;top:21px;height:2px;border-radius:2px;background:var(--rule);overflow:hidden}
+.pr-track i{position:absolute;inset:0;background:linear-gradient(90deg,hsl(212 80% 60%),hsl(262 70% 64%),hsl(330 70% 62%),hsl(28 85% 58%),hsl(152 55% 48%));transform-origin:0 50%;transform:scaleX(var(--pq));transition:transform .2s linear}
+.pr-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pr-key{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 40%,#fff 60%),var(--surface));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px var(--ring),0 1px 0 rgba(0,0,0,.06);
+  transform:translateY(2px);transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .3s,background .3s,box-shadow .4s}
+:root:not([data-mode="light"]) .pr-key{background:linear-gradient(180deg,#242424,#191919);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.05)}
+.pr-node b{font-size:13px;font-weight:500;color:var(--muted);transition:color .3s}
+.pr-node.on .pr-key{color:hsl(var(--h) 65% 38%);background:linear-gradient(180deg,hsl(var(--h) 100% 98%),hsl(var(--h) 85% 91%));transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px hsl(var(--h) 55% 80% / .7),0 1px 0 hsl(var(--h) 55% 78%),0 3px 0 hsl(var(--h) 45% 72%),0 12px 18px -10px hsl(var(--h) 60% 35% / .5)}
+:root:not([data-mode="light"]) .pr-node.on .pr-key{color:hsl(var(--h) 85% 78%);background:linear-gradient(180deg,hsl(var(--h) 30% 26%),hsl(var(--h) 35% 17%));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #000,0 12px 18px -10px rgba(0,0,0,.7)}
+.pr-node.on b{color:var(--fg)}
+.proc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (max-width:640px){.proc-card{padding:28px 22px 18px;border-radius:22px}.proc-text{font-size:21px;line-height:1.55}.pw-step{height:26px;font-size:12px;padding:0 10px 0 8px;border-radius:9px}.pw-step svg{width:12px;height:12px}
+  .proc-rail{margin-top:32px}.pr-key{width:30px;height:30px;border-radius:9px;font-size:11px}.pr-track{top:18px}.pr-node b{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.pw-step,.pr-key,.pr-track i{transition:none}}
 /* ===== frames: one system for Websites, Apps and Playground ===== */
 #build-grid .grid.wide,#build-grid .pgx{width:min(calc(100vw - 32px),1000px);margin:28px 0 0 calc(50% - min(50vw - 16px,500px));display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid.wide a.card,.pgx .pgf{height:auto;display:flex;flex-direction:column;padding:8px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ring);transition:transform .45s var(--ease-s),box-shadow .45s var(--ease-s);margin:0}
@@ -2378,10 +2403,20 @@ const PROCESS=[["Listen","I start by listening: your goals, your users and what 
  ["Design","I design in Figma and share early, so nothing surprises you at the end."],
  ["Build","Because I also code, the design becomes a real prototype you can click through."],
  ["Refine","We test it together, every round of feedback goes back in, and I stay close through launch."]];
+const PIC={
+ Listen:'<path d="M3 8.5a5 5 0 0 1 10 0c0 2.2-1.4 2.9-2.2 3.7-.6.6-.8 1.6-1.8 1.8-1 .2-1.6-.5-1.6-.5"/><path d="M6 8.3a2 2 0 0 1 4 0c0 .9-.8 1.3-1.2 1.7"/>',
+ Map:'<path d="M2.5 4.2 6 2.8l4 1.4 3.5-1.4v9l-3.5 1.4-4-1.4-3.5 1.4z"/><path d="M6 2.8v9M10 4.2v9"/>',
+ Design:'<path d="M10.6 2.9 13.1 5.4 6 12.5 3 13l.5-3z"/><path d="M9.3 4.2l2.5 2.5"/>',
+ Build:'<path d="m5.5 4.5-3 3.5 3 3.5M10.5 4.5l3 3.5-3 3.5"/>',
+ Refine:'<path d="M8 2.5 9.3 6.7 13.5 8 9.3 9.3 8 13.5 6.7 9.3 2.5 8 6.7 6.7z"/>'};
+const procIco=k=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIC[k]}</svg>`;
+const PHUE=[212,262,330,28,152];
 function processBlock(){
-  const words=PROCESS.map(([k,t],i)=>`<span class="pw-step" style="--h:${[205,265,330,25,150][i]}">${k}</span> `+t.split(" ").map(w=>`<span class="pw">${esc(w)}</span>`).join(" ")).join(" ");
+  const words=PROCESS.map(([k,t],i)=>`<span class="pw-step" data-step="${i}" style="--h:${PHUE[i]}">${procIco(k)}<span>${k}</span></span> `+t.split(" ").map(w=>`<span class="pw">${esc(w)}</span>`).join(" ")).join(" ");
   return `<section class="block proc wideblock" aria-labelledby="procH">${secHead("#3d8bff","My process","How I work","A clear, shared process that keeps you in the loop from the first call to launch day.","procH")}
-    <div class="proc-card"><p class="proc-text">${words}</p><div class="proc-foot"><span>First call to launch</span><span>Five steps, one conversation</span></div></div></section>`;
+    <div class="proc-card"><p class="proc-text">${words}</p>
+      <div class="proc-rail" aria-hidden="true"><div class="pr-track"><i></i></div>${PROCESS.map(([k],i)=>`<div class="pr-node" data-node="${i}" style="--h:${PHUE[i]}"><span class="pr-key">${String(i+1).padStart(2,"0")}</span><b>${k}</b></div>`).join("")}</div>
+      <div class="proc-foot"><span>First call to launch</span><span>Five steps, one conversation</span></div></div></section>`;
 }
 const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${bentoItems().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="fitgrid">${bentoItems().map(bentoCell).join("")}</div></section>`;
 let reelIO;
@@ -3396,9 +3431,11 @@ function initFrameBg(){ document.querySelectorAll(".pgf .pgf-panel").forEach(p=>
 let procWords=[], procEl=null, procRaf=0;
 function procFrame(){ procRaf=0; if(!procEl) return; const r=procEl.getBoundingClientRect(), H=innerHeight;
   const q=clp((H*.82-r.top)/(r.height+H*.35)); const n=Math.round(q*procWords.length);
-  for(let k=0;k<procWords.length;k++) procWords[k].classList.toggle("on",k<n); }
+  for(let k=0;k<procWords.length;k++) procWords[k].classList.toggle("on",k<n);
+  const card=procEl.parentElement; let last=-1; procEl.querySelectorAll(".pw-step.on").forEach(x=>last=Math.max(last,+x.dataset.step));
+  card.style.setProperty("--pq",q.toFixed(3)); card.querySelectorAll(".pr-node").forEach(nd=>nd.classList.toggle("on",+nd.dataset.node<=last)); }
 function initProcess(){ procEl=document.querySelector(".proc-text"); procWords=procEl?[...procEl.querySelectorAll(".pw,.pw-step")]:[];
-  if(procEl&&REDUCE) procWords.forEach(w=>w.classList.add("on")); else procFrame(); }
+  if(procEl&&REDUCE){ procWords.forEach(w=>w.classList.add("on")); procEl.parentElement.style.setProperty("--pq",1); procEl.parentElement.querySelectorAll(".pr-node").forEach(n=>n.classList.add("on")); } else procFrame(); }
 addEventListener("scroll",()=>{ if(procEl&&!REDUCE&&!procRaf) procRaf=requestAnimationFrame(procFrame); },{passive:true});
 const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); initAcc(); initFrameBg(); };
 initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); initAcc(); initFrameBg();
