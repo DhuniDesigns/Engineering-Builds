@@ -26,7 +26,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&family=Dancing+Script:wght@500&family=Overlock:ital,wght@1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&family=Dancing+Script:wght@500&family=Overlock:ital,wght@1,700&family=Caveat:wght@500;600&display=swap">
 <style>
 /* Layout: one 600px reading column, centred; galleries break out to 1000px (grids) or bleed to the right edge (home strip). Dark-first, light on toggle. */
 :root{
@@ -1479,6 +1479,61 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 @media (max-width:640px){.kw{width:100vw;margin-left:calc(50% - 50vw)}.kw .stack-head{width:auto;margin:0 24px 14px}
   .kw-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 6px;scroll-padding:24px;scrollbar-width:none}.kw-row::-webkit-scrollbar{display:none}
   .kw-card{flex:0 0 86%;scroll-snap-align:start}.kw-q{font-size:14.5px}}
+/* the wall: visitors leave a note (inspo: mercyasuquo.com/about) */
+.nw{margin-top:8px}
+.nw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.nw-head h2{margin:6px 0 6px;font-size:22px;letter-spacing:-.02em;color:var(--fg)}
+.nw-head p{margin:0;color:var(--text);max-width:46ch}
+.nw-write{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;transition:scale .16s var(--ease-out)}
+.nw-write:active{scale:.96}
+.nw-write svg{width:15px;height:15px}
+.nw-meta{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px}
+.nw-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;font-size:12.5px;color:var(--text);background:var(--surface);box-shadow:inset 0 0 0 1px var(--lab-line)}
+.nw-chip i{width:6px;height:6px;border-radius:50%;background:#7ed957}
+.nw-chip b{color:var(--muted)}
+.nw-board{position:relative;width:min(88vw,1040px);margin-left:calc(50% - min(44vw,520px));height:560px;border-radius:18px;overflow:hidden;cursor:grab;touch-action:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--fg) 16%,transparent) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(180deg,var(--lab-bg),var(--lab-bg2));box-shadow:inset 0 0 0 1px var(--lab-line)}
+.nw-board.grab{cursor:grabbing}
+.nw-world{position:absolute;left:0;top:0;will-change:transform}
+.nw-note{position:absolute;width:190px;min-height:150px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;color:#2b2a26;background:var(--c,#fff3a8);
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 14px 24px -14px rgba(0,0,0,.35);transform:rotate(var(--r,0deg));font-family:"Caveat",cursive;user-select:none;-webkit-user-select:none}
+.nw-note::after{content:"";position:absolute;right:0;bottom:0;width:18px;height:18px;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.08) 50%)}
+.nw-note p{margin:0;font-size:22px;line-height:1.15;word-break:break-word;flex:1}
+.nw-note footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nw-note .who{font-size:19px}
+.nw-note .who small{font-family:var(--sans,inherit);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-left:6px}
+.nw-heart{display:inline-flex;align-items:center;gap:3px;font-family:var(--sans,inherit);font-size:12px;color:#2b2a26;padding:2px 4px;border-radius:6px;cursor:pointer}
+.nw-heart svg{width:15px;height:15px;transition:scale .25s var(--ease-out)}
+.nw-heart.on svg{fill:#ff4d6d;stroke:#ff4d6d}
+.nw-heart:active svg{scale:.8}
+.nw-tape{position:absolute;left:50%;top:-10px;width:70px;height:22px;translate:-50% 0;rotate:-3deg;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.08);backdrop-filter:blur(2px)}
+.nw-pin{position:absolute;left:50%;top:-8px;translate:-50% 0;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7b7b,#c81e1e 70%);box-shadow:0 3px 5px rgba(0,0,0,.3)}
+.nw-stk{position:absolute;right:-12px;top:-14px;font-size:30px;rotate:12deg;font-family:initial;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.nw-note.me{outline:2px dashed rgba(0,0,0,.25);outline-offset:4px}
+.nw-note.pop{animation:nw-pop .5s var(--ease-out)}
+@keyframes nw-pop{from{scale:.6;opacity:0}}
+.nw-note.host{width:260px;background:#fffdf6}
+.nw-note.host .face{width:44px;height:44px;border-radius:50%;float:left;margin:0 10px 0 0}
+.nw-hint{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:5px 10px;border-radius:999px;pointer-events:none}
+.nw-dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.nw-dlg.open{opacity:1;pointer-events:auto}
+.nw-form{width:min(380px,calc(100vw - 32px));border-radius:20px;padding:18px;background:var(--bg);box-shadow:0 0 0 1px var(--lab-line),0 30px 60px -20px rgba(0,0,0,.5);translate:0 12px;scale:.97;transition:translate .35s var(--ease-out),scale .35s var(--ease-out)}
+.nw-dlg.open .nw-form{translate:0 0;scale:1}
+.nw-form h3{margin:0 0 12px;font-size:16px;color:var(--fg)}
+.nw-paper{padding:14px;background:var(--c,#fff3a8);box-shadow:0 10px 20px -12px rgba(0,0,0,.35);rotate:-1deg}
+.nw-paper textarea{width:100%;min-height:96px;resize:none;border:0;background:transparent;font-family:"Caveat",cursive;font-size:24px;line-height:1.15;color:#2b2a26;outline:0}
+.nw-paper input{width:100%;border:0;border-top:1px dashed rgba(0,0,0,.2);padding-top:8px;background:transparent;font-family:"Caveat",cursive;font-size:20px;color:#2b2a26;outline:0}
+.nw-row{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.nw-sw{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}
+.nw-sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+.nw-st{width:34px;height:34px;border-radius:10px;font-size:18px;display:grid;place-items:center;background:var(--surface);cursor:pointer}
+.nw-st[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--fg)}
+.nw-actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.nw-actions small{color:var(--muted);font-size:12px}
+.nw-actions .go{height:38px;padding:0 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px}
+.nw-actions .go:disabled{opacity:.4}
+.nw-actions .x{font-size:14px;color:var(--text);margin-right:12px}
+@media (max-width:640px){.nw-board{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;height:460px}.nw-note{width:160px;min-height:128px}.nw-note p{font-size:20px}}
 /* interactions: a three-column wall of frames at the same width as before */
 .craft{width:min(88vw,1040px);margin-left:calc(50% - min(44vw,520px))}
 .craft .stack-head{width:min(var(--col),100%);margin:0 auto 16px calc(min(44vw,520px) - min(var(--col),100%)/2);display:flex;justify-content:space-between;align-items:baseline}
@@ -1494,6 +1549,35 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 .cf-bar{display:flex;align-items:center;justify-content:center;height:40px;margin-top:4px;border-radius:8px;background:var(--cf-bar);color:var(--cf-bar-fg);font-size:14px}
 @media (max-width:960px){.craft-grid{columns:2}}
 @media (max-width:640px){.craft{width:calc(100vw - 48px);margin-left:calc(50% - 50vw + 24px)}.craft .stack-head{width:100%;margin-left:0}.craft-grid{columns:1}}
+/* frames, take two (inspo: devsethi.me): one soft card with a hairline edge, caption underneath, no bezel */
+:root{--lab-bg:#efeeea;--lab-bg2:#e9e8e3;--lab-line:rgba(20,20,10,.07);--lab-cap:color-mix(in srgb,var(--fg) 62%,transparent)}
+:root:not([data-mode="light"]){--lab-bg:#232323;--lab-bg2:#1d1d1d;--lab-line:rgba(255,255,255,.09)}
+.cf{padding:0!important;border-radius:14px;background:linear-gradient(180deg,var(--lab-bg),var(--lab-bg2))!important;box-shadow:inset 0 0 0 1px var(--lab-line)!important;overflow:hidden}
+.cf-media{border-radius:14px;background:var(--fb,transparent)!important}
+.cf-media::after{box-shadow:inset 0 0 0 1px var(--lab-line)}
+.cf-media video,.cf-media img{padding:34px 26px 26px}
+.cf-media.cover video,.cf-media.cover img{padding:0}
+.cf-top,.cf-bar{display:none!important}
+.lab{display:block;break-inside:avoid;margin:0 0 22px}
+.lab .cf{margin:0}
+.lab-cap{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding:0 2px;font-size:13px;line-height:1.3}
+.lab-cap b{color:var(--fg)}
+.lab-cap span{color:var(--lab-cap);text-align:right}
+@media (hover:hover){a.cf:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 20%,transparent)!important}}
+.craft-grid{column-gap:16px}
+.craft .stack-head .label .n{color:var(--muted)}
+/* playground frames */
+.pgf .cf{padding:0}
+.pgf-panel{border-radius:14px;background:var(--poster) center top/cover,var(--lab-bg)}
+.pgf-panel::after{box-shadow:inset 0 0 0 1px var(--lab-line)}
+.pgf figcaption{flex-direction:row;justify-content:space-between;align-items:baseline;padding:10px 2px 0}
+.pgf figcaption b{font-size:13px}.pgf figcaption span{font-size:13px;color:var(--lab-cap)}
+.pgx{gap:24px 16px}
+/* selected works: same card, the bar becomes a quiet footer */
+.sw-card{padding:0!important;border-radius:14px;background:linear-gradient(180deg,var(--lab-bg),var(--lab-bg2))!important;box-shadow:inset 0 0 0 1px var(--lab-line),0 24px 48px -32px rgba(0,0,0,.35)!important;overflow:hidden}
+.sw-item .sw-media{border-radius:14px 14px 0 0}
+.sw-bar{margin:0;border-radius:0;background:transparent;height:46px;padding:0 16px;box-shadow:inset 0 1px 0 var(--lab-line);font-size:13.5px}
+.sw-bar .sw-bio{font-size:13.5px}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -1840,7 +1924,6 @@ ${bio()}
       <section class="block"><p class="label">Experience</p>
         <div class="jobs">${jobs.map(j=>`<div class="job"><div class="job-top"><div class="job-line">${coName(j)}<span>${j.when}</span></div><span class="role">${esc(j.role)} <span class="where">· ${esc(j.where)}</span></span></div><p>${esc(j.short)}</p></div>`).join("")}</div></section>
       ${reel()}
-      ${kindWords()}
 
     </div>
   </div>`;
@@ -1854,6 +1937,17 @@ about(){
         <div class="row shelf-meta" id="book-meta"><span class="name">${esc(BOOKS[0].status)}</span><span class="meta">${esc(BOOKS[0].title)}</span></div></section>
       <hr class="rule">
       <section class="block"><p class="label">Off the clock</p><div class="collage" id="collage" aria-label="Hobbies: photos, films, music, jewellery and clothes I love"></div></section>
+      <hr class="rule">
+      <section class="block nw" id="wall" aria-label="Leave a note on my wall"><p class="label">The wall</p>
+        <div class="nw-head"><div><h2>Leave a note on my wall.</h2><p>Every note here was left by someone who visited. Write yours, pick a colour and a sticker, and it stays on the wall.</p></div>
+          <button type="button" class="nw-write" id="nwWrite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l.6-2.6L10.8 3.2a1.4 1.4 0 0 1 2 2L5.6 12.4z"/></svg>Write a note</button></div>
+        <div class="nw-meta"><span class="nw-chip" id="nwCount">Loading the wall…</span><span id="nwChips" style="display:contents"></span></div>
+        <div class="nw-board" id="nwBoard"><div class="nw-world"></div><span class="nw-hint">Drag to explore</span></div>
+        <div class="nw-dlg" id="nwDlg" role="dialog" aria-modal="true" aria-label="Write a note"><div class="nw-form"><h3>Write a note</h3>
+          <div class="nw-paper"><textarea maxlength="140" placeholder="Say hi, leave a thought…"></textarea><input maxlength="24" placeholder="Your name"></div>
+          <div class="nw-row nw-sws"></div><div class="nw-row nw-sts"></div>
+          <div class="nw-actions"><small class="left"></small><span><button type="button" class="x">Cancel</button><button type="button" class="go">Stick it</button></span></div></div></div>
+      </section>
     </div>
   </div>`;
 },
@@ -2037,7 +2131,7 @@ function cframe(f){
   const out=f.href&&/^https?:/.test(f.href), tag=f.href?"a":"div", attrs=f.href?` href="${f.href}"${out?' target="_blank" rel="noopener"':""}`:"";
   const ar=f.ar||(f.tall||f.phone?"4/5":(f.k||1.36)>=1.5?"4/3":"1/1"), dark=f.dark||(!f.light&&!f.bg);
   const media=f.vid?vtag(f):`<img src="${f.src||IMG[f.img]}" alt="${esc(f.label)} ${esc(f.tag)}" loading="lazy" draggable="false">`;
-  return `<${tag} class="cf"${attrs}><span class="cf-media${dark?" dark":""}${f.phone?" cover":""}" style="--ar:${ar}${f.bg?`;--fb:${f.bg}`:""}">${media}<span class="cf-top"><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></span></span>${f.href?`<span class="cf-bar">${out?"Try the demo ↗":"View project"}</span>`:""}</${tag}>`;
+  return `<div class="lab"><${tag} class="cf"${attrs}><span class="cf-media${dark?" dark":""}${f.phone?" cover":""}" style="--ar:${ar}${f.bg?`;--fb:${f.bg}`:""}">${media}<span class="cf-top"><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></span></span></${tag}><div class="lab-cap"><b>${esc(f.label)}</b><span>${esc(f.tag)}${out?" ↗":""}</span></div></div>`;
 }
 const PGI=(d,label,tag,bg,ar,dark)=>({label,tag,src:`img/pg/${d}-c.webp`,bg,ar,dark,light:!dark,href:PG_LIVE+d+"/"});
 function homeCraft(){
@@ -2053,7 +2147,7 @@ const TESTI=[
   {q:"Hafsoh’s designs are not only visually refined but also incredibly easy to understand. Her attention to detail, clear design systems, and thoughtful handoff make implementation smooth and efficient. She communicates clearly and understands technical constraints, which makes collaboration seamless.",n:"Peace Abiodun",r:"Frontend Developer",a:"https://framerusercontent.com/images/f8CdaxNUcfDVnniwXeAgMz0HZU.png?width=96&height=96"},
   {q:"Hafsoh has a strong design intuition and an exceptional eye for detail. She approaches problems with clarity and always designs with the user in mind. Collaborating with her is inspiring, she brings structure, creativity, and purpose to every project.",n:"Kalu Chijioke",r:"Product Designer",a:"https://framerusercontent.com/images/RCohVe8Vh0rkOhhRSCS780BSdL0.jpg?width=96&height=128"}];
 const kindWords=()=>`<section class="kw" aria-label="What people say about working with me"><div class="stack-head"><p class="label">Kind words</p></div><div class="kw-row">${TESTI.map(t=>`<figure class="cf kw-card"><blockquote class="kw-q"><span class="kw-mark" aria-hidden="true">“</span>${esc(t.q)}</blockquote><figcaption class="cf-bar kw-by"><img src="${t.a}" alt="" width="28" height="28" loading="lazy"><b>${esc(t.n)}</b><span>${esc(t.r)}</span></figcaption></figure>`).join("")}</div></section>`;
-const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions</p><a class="u" href="#work/playground">see all</a></div><div class="craft-grid">${homeCraft().map(cframe).join("")}</div></section>`;
+const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${homeCraft().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="craft-grid">${homeCraft().map(cframe).join("")}</div></section>`;
 let reelIO;
 let cardIO;
 function initVideos(){
@@ -2963,8 +3057,71 @@ function initPGX(){
   addEventListener("resize",()=>figs.forEach(f=>f._ifr&&size(f)));
   document.querySelectorAll(".pgf.rec video").forEach(v=>{ v.muted=true; if(typeof cardIO!=="undefined"&&cardIO) cardIO.observe(v); });
 }
-const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); };
-initPeel(); initTocRail(); initPGX();
+/* ---------- the wall: visitors leave a sticky note on the About page (inspo: mercyasuquo.com) ---------- */
+const NW_COLORS=["#fff3a8","#ffd6e0","#cfe8ff","#d4f5c9","#ffe0b8","#e6dcff"], NW_STK={none:"",heart:"❤️",star:"⭐",sparkle:"✨",pin:"",tape:""};
+const NW_HEART=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>`;
+let nwState=null, nwA=Math.random()*6.28;
+function initWall(){
+  const board=document.getElementById("nwBoard"); if(!board){ nwState=null; return; }
+  const world=board.querySelector(".nw-world"), chips=document.getElementById("nwChips"), dlg=document.getElementById("nwDlg");
+  document.querySelectorAll("body > .nw-dlg").forEach(d=>d!==dlg&&d.remove()); document.body.appendChild(dlg);   // out of the animated page, so the backdrop covers the whole screen
+  let notes=[], hearts={}, online=true, ox=0, oy=0;
+  const lsGet=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))??d; }catch(_){ return d; } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} };
+  const hearted=new Set(lsGet("nw-hearted",[])), mine=new Set(lsGet("nw-mine",[]));
+  const center=()=>{ ox=board.clientWidth/2; oy=board.clientHeight/2; place(); };
+  const place=()=>{ world.style.transform=`translate(${ox}px,${oy}px)`; board.style.backgroundPosition=`${ox}px ${oy}px,0 0`; };
+  const noteHTML=n=>`<article class="nw-note${mine.has(n.id)?" me":""}" data-id="${n.id}" style="left:${n.x}px;top:${n.y}px;--c:${n.color};--r:${n.r||0}deg">
+      ${n.sticker==="tape"?'<span class="nw-tape"></span>':n.sticker==="pin"?'<span class="nw-pin"></span>':NW_STK[n.sticker]?`<span class="nw-stk" aria-hidden="true">${NW_STK[n.sticker]}</span>`:""}
+      <p>${esc(n.text)}</p><footer><span class="who">– ${esc(n.name)}${n.city?`<small>${esc(n.city)}</small>`:""}</span>
+      <button type="button" class="nw-heart${hearted.has(n.id)?" on":""}" data-heart="${n.id}" aria-label="Heart this note">${NW_HEART}<span>${hearts[n.id]||""}</span></button></footer></article>`;
+  const host=`<article class="nw-note host" style="left:-130px;top:-95px;--r:-1.5deg"><span class="nw-pin"></span><p><img class="face" src="img/avatar-192.webp?v=3" alt="">Hi, I’m Hafsoh. Thanks for stopping by!</p><p style="font-size:18px">This wall never ends. Leave a note, drag around to explore, and heart the ones you love.</p></article>`;
+  const draw=()=>{ world.innerHTML=host+notes.map(noteHTML).join("");
+    const cities={}; notes.forEach(n=>{ if(n.city) cities[n.city]=(cities[n.city]||0)+1; });
+    const top=Object.entries(cities).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    document.getElementById("nwCount").textContent=notes.length?`${notes.length} note${notes.length>1?"s":""}${top.length?` from ${Object.keys(cities).length} cit${Object.keys(cities).length>1?"ies":"y"}`:""}`:"Be the first to leave a note";
+    chips.innerHTML=top.map(([c,k])=>`<span class="nw-chip"><i></i>${esc(c)} <b>${k}</b></span>`).join(""); };
+  async function load(){
+    try{ const r=await fetch("/api/notes",{cache:"no-store"}); if(!r.ok) throw 0; const d=await r.json(); notes=d.notes||[]; hearts=d.hearts||{}; online=true; }
+    catch(_){ online=false; notes=lsGet("nw-local",[]); }
+    draw();
+  }
+  // drag to explore
+  let drag=null;
+  board.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) return; drag={x:e.clientX,y:e.clientY,ox,oy,moved:false}; board.setPointerCapture(e.pointerId); board.classList.add("grab"); });
+  board.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>3) drag.moved=true; ox=drag.ox+dx; oy=drag.oy+dy; place(); });
+  const end=()=>{ drag=null; board.classList.remove("grab"); };
+  board.addEventListener("pointerup",end); board.addEventListener("pointercancel",end);
+  board.addEventListener("click",async e=>{ const b=e.target.closest("[data-heart]"); if(!b) return; const id=b.dataset.heart; if(hearted.has(id)) return;
+    hearted.add(id); lsSet("nw-hearted",[...hearted]); hearts[id]=(hearts[id]||0)+1; b.classList.add("on"); b.querySelector("span").textContent=hearts[id];
+    if(online) try{ await fetch("/api/notes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({heart:id})}); }catch(_){} });
+  // compose
+  const ta=dlg.querySelector("textarea"), nm=dlg.querySelector("input"), go=dlg.querySelector(".go"), paper=dlg.querySelector(".nw-paper"), left=dlg.querySelector(".left");
+  let color=NW_COLORS[0], sticker="heart";
+  dlg.querySelector(".nw-sws").innerHTML=NW_COLORS.map((c,i)=>`<button type="button" class="nw-sw" style="--c:${c}" data-c="${c}" aria-label="Note colour ${i+1}" aria-pressed="${i===0}"></button>`).join("");
+  dlg.querySelector(".nw-sts").innerHTML=["heart","star","sparkle","pin","tape","none"].map(s=>`<button type="button" class="nw-st" data-s="${s}" aria-label="${s==="none"?"No sticker":s}" aria-pressed="${s===sticker}">${NW_STK[s]||({pin:"📍",tape:"🩹",none:"∅"}[s])}</button>`).join("");
+  const sync=()=>{ paper.style.setProperty("--c",color); const n=140-ta.value.length; left.textContent=online?`${n} left`:`${n} left · saved on this device for now`; go.disabled=!ta.value.trim(); };
+  dlg.addEventListener("click",e=>{ const c=e.target.closest("[data-c]"), s=e.target.closest("[data-s]");
+    if(c){ color=c.dataset.c; dlg.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b===c)); sync(); }
+    if(s){ sticker=s.dataset.s; dlg.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b===s)); }
+    if(e.target===dlg||e.target.closest(".x")) close(); });
+  ta.addEventListener("input",sync);
+  const open=()=>{ dlg.classList.add("open"); sync(); setTimeout(()=>ta.focus(),60); }, close=()=>dlg.classList.remove("open");
+  document.getElementById("nwWrite").addEventListener("click",open);
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&dlg.classList.contains("open")) close(); });
+  go.addEventListener("click",async()=>{
+    const draft={text:ta.value.trim().slice(0,140),name:nm.value.trim().slice(0,24)||"Someone",color,sticker,x:Math.round(board.clientWidth/2-ox-95+(nwA>3.14?1:-1)*Math.min(230+Math.random()*110,board.clientWidth/2-100)),y:Math.round(board.clientHeight/2-oy-75+Math.random()*220-110),r:+(Math.random()*6-3).toFixed(1)};
+    go.disabled=true; let note=null; nwA=(nwA+3.14)%6.28;
+    if(online){ try{ const r=await fetch("/api/notes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(draft)}); const d=await r.json(); if(r.ok) note=d.note; else { left.textContent=d.error||"Couldn’t save that, try again"; go.disabled=false; return; } }catch(_){ online=false; } }
+    if(!note){ note={...draft,id:"l"+Date.now().toString(36),city:"",t:Date.now()}; const loc=lsGet("nw-local",[]); loc.unshift(note); lsSet("nw-local",loc.slice(0,50)); }
+    mine.add(note.id); lsSet("nw-mine",[...mine]); notes.unshift(note); draw();
+    const el=world.querySelector(`[data-id="${note.id}"]`); el&&el.classList.add("pop");
+    ta.value=""; close();
+  });
+  addEventListener("resize",()=>{ if(nwState===board) center(); });
+  nwState=board; center(); load();
+}
+const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); };
+initPeel(); initTocRail(); initPGX(); initWall();
 
 /* ---------- music: a small Now playing card that floats, then settles into the footer; plays through a Spotify embed ---------- */
 const ART=id=>"https://i.scdn.co/image/"+id;
