@@ -1306,7 +1306,7 @@ body,body *,body *::before,body *::after{font-weight:400!important}
 .wall-pause svg{width:12px;height:12px}
 .wall-chip{position:fixed;left:0;top:0;padding:6px 10px;border-radius:999px;background:#111;color:#fff;font-size:12.5px;pointer-events:none;opacity:0;scale:.9;transition:opacity .15s,scale .2s var(--ease-out);z-index:40;white-space:nowrap}
 .wall-chip.on{opacity:1;scale:1}
-html.wall-on .dock,html.wall-on .float-call,html.wall-on .mu{opacity:0!important;pointer-events:none!important}
+html.wall-on .dock{opacity:0!important;pointer-events:none!important}
 @media (max-width:760px){.wall-center .wn{font-size:20px}.wall-pause{left:16px;bottom:20px}.wall-hint{bottom:72px}}
 
 /* floating Book a call: stays put once the intro has opened */
@@ -1328,44 +1328,55 @@ html.wall-on .dock,html.wall-on .float-call,html.wall-on .mu{opacity:0!important
 .sw-dots b.on{width:18px;opacity:1;background:var(--fg)}
 @media (max-width:640px){.sw-stage{width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px) 0}.sw-peel{height:calc(var(--n,4) * 62vh + 40vh)}}
 
-/* music (inspo: mercyasuquo.com): a small Spotify player that opens into a playlist */
-.mu{position:fixed;left:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:26;transition:opacity .3s}
-.mu-pill{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 86%,transparent);
-  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px var(--rule),0 12px 30px -14px rgba(0,0,0,.45)}
-.mu-logo{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:#1ed760;color:#000}
-.mu-logo svg{width:20px;height:20px}
-.mu-txt{display:flex;flex-direction:column;min-width:0;max-width:150px;line-height:1.2}
-.mu-txt b{color:var(--fg);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mu-txt small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mu-eq{display:flex;align-items:center;gap:2px;height:14px;margin-inline:2px}
-.mu-eq i{width:3px;height:3px;border-radius:2px;background:#1ed760;opacity:.7}
-.mu.playing .mu-eq i{animation:mu-eq .9s ease-in-out infinite alternate}
-.mu.playing .mu-eq i:nth-child(2){animation-delay:-.3s}.mu.playing .mu-eq i:nth-child(3){animation-delay:-.6s}.mu.playing .mu-eq i:nth-child(4){animation-delay:-.15s}.mu.playing .mu-eq i:nth-child(5){animation-delay:-.45s}
-@keyframes mu-eq{from{height:3px}to{height:14px}}
-.mu-btn{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:var(--fg);flex:none;transition:background-color .2s,scale .15s var(--ease-out)}
-.mu-btn:hover{background:var(--surface)}.mu-btn:active{scale:.92}
-.mu-btn svg{width:16px;height:16px}
-.mu-btn.chev svg{transition:rotate .3s var(--ease-out)}
-.mu.open .mu-btn.chev svg{rotate:180deg}
-.mu-panel{position:absolute;left:0;bottom:calc(100% + 10px);width:340px;display:flex;flex-direction:column;gap:8px;opacity:0;translate:0 8px;scale:.98;transform-origin:bottom left;pointer-events:none;
-  transition:opacity .2s ease,translate .3s var(--ease-out),scale .3s var(--ease-out)}
-.mu.open .mu-panel{opacity:1;translate:0 0;scale:1;pointer-events:auto}
-.mu-box{border-radius:20px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--rule),0 18px 40px -18px rgba(0,0,0,.45);padding:12px}
-.mu-box small.h{display:block;color:var(--muted);font-size:12px;padding:2px 8px 8px}
-.mu-list{list-style:none;margin:0;padding:0}
-.mu-list button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:12px}
-.mu-list button:hover{background:var(--surface)}
-.mu-list .n{width:16px;color:var(--muted);font-size:12px;text-align:center}
-.mu-list .t{display:flex;flex-direction:column;line-height:1.25}
-.mu-list .t b{color:var(--fg);font-size:14px}.mu-list .t span{color:var(--muted);font-size:12.5px}
-.mu-list li.on .t b,.mu-list li.on .n{color:#1ed760}
-.mu-note{font-size:12.5px;color:var(--text);line-height:1.4;padding:10px 12px}
-.mu-note a{color:#1ed760;text-decoration:underline;text-underline-offset:2px}
-.mu-embed{border-radius:12px;overflow:hidden;min-height:80px;background:var(--surface)}
-.mu-embed iframe{display:block;border:0}
-@media (max-width:640px){.mu{left:16px}.mu-pill{padding:0 8px;gap:0}.mu-txt,.mu-eq,.mu-btn.next,.mu-btn.chev{display:none}.mu-pill .mu-logo{display:none}.mu-pill{width:48px;justify-content:center}
-  .mu-panel{width:calc(100vw - 32px)}.mu.playing .mu-pill{box-shadow:0 0 0 2px #1ed760,0 12px 30px -14px rgba(0,0,0,.45)}}
-@media (prefers-reduced-motion:reduce){.mu.playing .mu-eq i{animation:none;height:10px}}
+/* music: the old Now playing card, shrunk and floating bottom right; a tray adds album, progress and the playlist (inspo: Pinterest player cards, mercyasuquo.com) */
+.np{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:26;width:280px;transition:opacity .3s}
+.np-card{border-radius:18px;background:var(--surface);overflow:hidden;box-shadow:0 0 0 1px var(--rule),0 16px 36px -18px rgba(0,0,0,.5)}
+:root[data-mode="light"] .np-card{box-shadow:0 0 0 1px rgba(30,25,10,.06),0 1px 2px rgba(60,45,20,.05),0 18px 36px -18px rgba(60,45,20,.28)}
+.np-main{position:relative;height:56px;display:flex;align-items:center;gap:10px;padding:0 8px 0 46px;background:color-mix(in srgb,var(--bg) 55%,var(--surface));border-radius:18px;box-shadow:0 1px 0 var(--rule);cursor:pointer}
+.np .vinyl{left:-24px;width:58px;height:58px;margin-top:-29px}
+.np .vinyl .disc{animation-play-state:paused}
+.np.playing .vinyl .disc{animation-play-state:running}
+@media (hover:hover){.np-main:hover .vinyl{translate:5px 0}}
+.np .now{flex:1;gap:2px}
+.np .now small{font-size:11.5px}
+.np .now span{font-size:14px;color:var(--text)}
+.np .bars{height:14px;display:flex}
+.np:not(.playing) .bars i{animation-play-state:paused;opacity:.45}
+.np-play{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--fg);color:var(--bg);transition:scale .16s var(--ease-out)}
+.np-play:active{scale:.92}
+.np-play svg{width:14px;height:14px}
+.np-tray{position:relative;display:flex;align-items:center;gap:8px;height:38px;padding:0 6px 0 14px;font-size:12px;color:var(--muted)}
+.np-tray .meta{flex:1;min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-tray .meta svg{width:12px;height:12px;flex:none;opacity:.8}
+.np-tray .meta b{color:var(--text);font-variant-numeric:tabular-nums}
+.np-prog{position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:2px;background:var(--rule);overflow:hidden;opacity:0;transition:opacity .3s}
+.np-prog i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,0));background:var(--fg);border-radius:inherit}
+.np.started .np-prog{opacity:1}
+.np-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:var(--text);flex:none;transition:background-color .2s,color .2s,scale .15s var(--ease-out)}
+.np-btn:hover{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg)}.np-btn:active{scale:.9}
+.np-btn svg{width:14px;height:14px}
+.np-btn.list svg{transition:rotate .3s var(--ease-out)}
+.np.open .np-btn.list svg{rotate:180deg}
+.np-panel{position:absolute;right:0;bottom:calc(100% + 10px);width:300px;display:flex;flex-direction:column;gap:8px;opacity:0;translate:0 8px;scale:.97;transform-origin:bottom right;pointer-events:none;
+  transition:opacity .18s ease,translate .3s var(--ease-out),scale .3s var(--ease-out)}
+.np.open .np-panel{opacity:1;translate:0 0;scale:1;pointer-events:auto}
+.np-box{border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--rule),0 18px 40px -20px rgba(0,0,0,.45);padding:8px}
+.np-box small.h{display:block;color:var(--muted);font-size:11.5px;padding:6px 8px 4px}
+.np-list{list-style:none;margin:0;padding:0}
+.np-list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:6px;border-radius:12px;transition:background-color .2s}
+.np-list button:hover{background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.np-list img{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none;background:var(--rule)}
+.np-list .t{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.np-list .t b{color:var(--fg);font-size:13.5px}.np-list .t span{color:var(--muted);font-size:12px}
+.np-list li.on .t b{color:#1ed760}
+.np-note{font-size:12px;color:var(--text);line-height:1.4;padding:10px 12px}
+.np-note a{color:var(--fg);text-decoration:underline;text-underline-offset:2px}
+.np-embed{border-radius:12px;overflow:hidden;min-height:80px;background:var(--surface);box-shadow:0 0 0 1px var(--rule)}
+.np-embed iframe{display:block;border:0}
+html.wall-on .np{opacity:0!important;pointer-events:none!important}
+@media (max-width:640px){.np{right:16px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}.np-card{border-radius:999px}.np-main{width:96px;padding:0 6px 0 0;justify-content:flex-end;border-radius:999px;box-shadow:none}.np .vinyl{left:6px;width:44px;height:44px;margin-top:-22px}
+  .np .now,.np .bars,.np-tray{display:none}.np-panel{width:calc(100vw - 32px)}}
+@media (prefers-reduced-motion:reduce){.np .vinyl .disc,.np .bars i{animation:none!important}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2729,47 +2740,63 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
 const _renderBase=render; render=function(){ _renderBase(); initPeel(); };
 initPeel();
 
-/* ---------- music: a Spotify embed driven by a small pill (inspo: mercyasuquo.com) ---------- */
-const TRACKS=[ ["7hiRlw64LXcHpGAVJ6eUzv","Gratitude","Asake"], ["5u4rozuOBse9MgrAzGspQy","Forgiveness","Asake"], ["5ZtK8XAVnoaGdBXZWCEVCY","Lonely At The Top","Asake"], ["5UwxpuGHkwiojKDaPC5ZNu","Joha","Asake"] ];
+/* ---------- music: the Now playing card, now small and floating, playing through a Spotify embed ---------- */
+const ART=id=>"https://i.scdn.co/image/"+id;
+const TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"2026",art:ART("ab67616d00001e02d9cd09fb89c473c2e6ce70b1")},
+  {id:"5u4rozuOBse9MgrAzGspQy",t:"Forgiveness",a:"Asake",al:"M$NEY",y:"2026",art:ART("ab67616d00001e02d9cd09fb89c473c2e6ce70b1")},
+  {id:"5ZtK8XAVnoaGdBXZWCEVCY",t:"Lonely At The Top",a:"Asake",al:"Work Of Art",y:"2023",art:ART("ab67616d00001e027e2b5827ffc185e44c3e6ef0")},
+  {id:"5UwxpuGHkwiojKDaPC5ZNu",t:"Joha",a:"Asake",al:"Mr. Money With The Vibe",y:"2022",art:ART("ab67616d00001e021ee6732ccb8f07bd15b33beb")} ];
 (()=>{
-  const SP=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.82 15.14a.65.65 0 0 1-.9.22c-2.46-1.5-5.56-1.85-9.2-1.01a.66.66 0 0 1-.3-1.28c3.99-.91 7.41-.52 10.18 1.17.31.19.41.59.22.9Zm1.28-2.86a.82.82 0 0 1-1.13.27c-2.82-1.73-7.11-2.23-10.44-1.22a.82.82 0 1 1-.48-1.57c3.8-1.15 8.53-.6 11.78 1.4.39.24.51.74.27 1.12Zm.11-2.98C14.83 8.8 9.27 8.62 6.04 9.6a.98.98 0 1 1-.57-1.88c3.7-1.12 9.86-.9 13.74 1.4a.98.98 0 0 1-1 1.68Z"/></svg>`;
-  const PLAY=`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.66.97 1.17.65l8.1-5.2a.77.77 0 0 0 0-1.3l-8.1-5.2a.77.77 0 0 0-1.17.65Z"/></svg>`;
-  const PAUSE=`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>`;
-  const NEXT=`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 3.3v9.4c0 .55.6.88 1.06.58L10.5 8.6a.7.7 0 0 0 0-1.2L3.56 2.72A.7.7 0 0 0 2.5 3.3Z"/><rect x="11.5" y="2.5" width="2" height="11" rx="1"/></svg>`;
-  const CHEV=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>`;
-  const mu=document.createElement("div"); mu.className="mu";
-  mu.innerHTML=`<div class="mu-panel" id="muPanel"><div class="mu-box"><small class="h">Playlist</small><ol class="mu-list">${TRACKS.map((t,i)=>`<li data-i="${i}"><button type="button"><span class="n">${i+1}</span><span class="t"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></span></button></li>`).join("")}</ol></div>
-    <div class="mu-box mu-note">Hearing 30-second clips? Spotify plays full songs once you’re <a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">logged in to Spotify</a> in this browser.</div>
-    <div class="mu-embed"><div id="muEmbed"></div></div></div>
-    <div class="mu-pill"><span class="mu-logo">${SP}</span><span class="mu-txt"><b class="mu-title"></b><small class="mu-sub">Tap to play</small></span><span class="mu-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-    <button type="button" class="mu-btn play" aria-label="Play">${PLAY}</button><button type="button" class="mu-btn next" aria-label="Next song">${NEXT}</button><button type="button" class="mu-btn chev" aria-label="Show playlist" aria-expanded="false" aria-controls="muPanel">${CHEV}</button></div>`;
-  document.body.appendChild(mu);
-  const $=s=>mu.querySelector(s), playBtn=$(".play"), chev=$(".chev");
+  const I={ play:`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.66.97 1.17.65l8.1-5.2a.77.77 0 0 0 0-1.3l-8.1-5.2a.77.77 0 0 0-1.17.65Z"/></svg>`,
+    pause:`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>`,
+    next:`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 3.3v9.4c0 .55.6.88 1.06.58L10.5 8.6a.7.7 0 0 0 0-1.2L3.56 2.72A.7.7 0 0 0 2.5 3.3Z"/><rect x="11.5" y="2.5" width="2" height="11" rx="1"/></svg>`,
+    list:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>`,
+    disc:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="1.8"/></svg>` };
+  const np=document.createElement("div"); np.className="np";
+  np.innerHTML=`<div class="np-panel" id="npPanel"><div class="np-box"><small class="h">On repeat</small><ol class="np-list">${TRACKS.map((t,i)=>`<li data-i="${i}"><button type="button"><img src="${t.art}" alt="" loading="lazy"><span class="t"><b>${esc(t.t)}</b><span>${esc(t.a)} · ${esc(t.al)}</span></span></button></li>`).join("")}</ol></div>
+    <div class="np-box np-note">Hearing 30-second clips? Spotify plays full songs once you’re <a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">logged in to Spotify</a> in this browser.</div>
+    <div class="np-embed"><div id="npEmbed"></div></div></div>
+    <div class="np-card"><div class="np-main" role="group" aria-label="Music player">
+      <span class="vinyl has-art" aria-hidden="true"><span class="disc"></span></span>
+      <div class="now"><small class="np-lab">Tap to play</small><span class="np-np"></span></div>
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <button type="button" class="np-play" aria-label="Play"></button></div>
+    <div class="np-tray"><span class="np-prog" aria-hidden="true"><i></i></span><span class="meta">${I.disc}<span class="np-meta"></span></span>
+      <button type="button" class="np-btn next" aria-label="Next song">${I.next}</button><button type="button" class="np-btn list" aria-label="Show playlist" aria-expanded="false" aria-controls="npPanel">${I.list}</button></div></div>`;
+  document.body.appendChild(np);
+  const $=s=>np.querySelector(s), playBtn=$(".np-play"), listBtn=$(".list"), vinyl=$(".vinyl"), prog=$(".np-prog");
   let cur=0, ctrl=null, loading=null, playing=false, wantPlay=false, heard=false;
-  const show=()=>{ $(".mu-title").textContent=TRACKS[cur][1]; $(".mu-sub").textContent=playing?TRACKS[cur][2]:"Tap to play";
-    mu.querySelectorAll(".mu-list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===cur));
-    playBtn.innerHTML=playing?PAUSE:PLAY; playBtn.setAttribute("aria-label",playing?"Pause":"Play"); mu.classList.toggle("playing",playing); };
+  const show=()=>{ const t=TRACKS[cur];
+    $(".np-np").innerHTML=`<span class="fg">${esc(t.t)}</span> by <span class="fg">${esc(t.a)}</span>`;
+    $(".np-lab").textContent=playing?"Now playing":heard?"Paused":"Tap to play";
+    $(".np-meta").innerHTML=`<b>${esc(t.al)}</b> · ${t.y}`;
+    vinyl.style.setProperty("--art",`url("${t.art}")`);
+    np.querySelectorAll(".np-list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===cur));
+    playBtn.innerHTML=playing?I.pause:I.play; playBtn.setAttribute("aria-label",playing?"Pause":"Play"); np.classList.toggle("playing",playing); };
   show();
   function api(){ if(ctrl) return Promise.resolve(ctrl); if(loading) return loading;
     loading=new Promise(res=>{
-      window.onSpotifyIframeApiReady=IFrameAPI=>{ IFrameAPI.createController(document.getElementById("muEmbed"),{uri:"spotify:track:"+TRACKS[cur][0],width:"100%",height:80},c=>{
-        ctrl=c; c.addListener("playback_update",e=>{ heard=true; const p=!e.data.isPaused; if(p!==playing){ playing=p; show(); } });
+      window.onSpotifyIframeApiReady=IFrameAPI=>{ IFrameAPI.createController(document.getElementById("npEmbed"),{uri:"spotify:track:"+TRACKS[cur].id,width:"100%",height:80},c=>{
+        ctrl=c; c.addListener("playback_update",e=>{ heard=true; np.classList.add("started");
+          const d=e.data, p=!d.isPaused; if(d.duration) prog.style.setProperty("--p",(d.position/d.duration).toFixed(4));
+          if(p!==playing){ playing=p; show(); } });
         c.addListener("ready",()=>{ if(wantPlay){ wantPlay=false; c.play(); } }); res(c); }); };
       const s=document.createElement("script"); s.src="https://open.spotify.com/embed/iframe-api/v1"; s.async=true; document.head.appendChild(s); });
     return loading; }
-  const nudge=()=>setTimeout(()=>{ if(!heard){ mu.classList.add("open"); chev.setAttribute("aria-expanded","true"); } },1800);
-  function play(i){ const same=i===cur; cur=i; show();
-    if(ctrl){ if(same) ctrl.togglePlay(); else { ctrl.loadUri("spotify:track:"+TRACKS[cur][0]); wantPlay=true; setTimeout(()=>{ if(wantPlay){ wantPlay=false; ctrl.play(); } },700); } }
+  const open=o=>{ np.classList.toggle("open",o); listBtn.setAttribute("aria-expanded",o); if(o) api(); };
+  const nudge=()=>setTimeout(()=>{ if(!heard) open(true); },1800);   // if the browser blocks remote play, show the embed so one more tap starts it
+  function play(i){ const same=i===cur; cur=i; prog.style.setProperty("--p",0); show();
+    if(ctrl){ if(same) ctrl.togglePlay(); else { ctrl.loadUri("spotify:track:"+TRACKS[cur].id); wantPlay=true; setTimeout(()=>{ if(wantPlay){ wantPlay=false; ctrl.play(); } },700); } }
     else { wantPlay=true; api(); }
     nudge(); }
-  playBtn.addEventListener("click",()=>play(cur));
+  playBtn.addEventListener("click",e=>{ e.stopPropagation(); play(cur); });
+  $(".np-main").addEventListener("click",()=>play(cur));
   $(".next").addEventListener("click",()=>play((cur+1)%TRACKS.length));
-  mu.querySelectorAll(".mu-list li").forEach(li=>li.querySelector("button").addEventListener("click",()=>play(+li.dataset.i)));
-  chev.addEventListener("click",()=>{ const o=mu.classList.toggle("open"); chev.setAttribute("aria-expanded",o); if(o) api(); });
-  document.addEventListener("pointerdown",e=>{ if(mu.classList.contains("open")&&!mu.contains(e.target)){ mu.classList.remove("open"); chev.setAttribute("aria-expanded","false"); } });
-  // phones: the pill is just the play button, so a tap opens the playlist as well
-  if(matchMedia("(max-width:640px)").matches) playBtn.addEventListener("click",()=>{ mu.classList.add("open"); chev.setAttribute("aria-expanded","true"); });
-  // load the player quietly once the page has settled, so the first tap plays straight away
+  np.querySelectorAll(".np-list li").forEach(li=>li.querySelector("button").addEventListener("click",()=>play(+li.dataset.i)));
+  listBtn.addEventListener("click",()=>open(!np.classList.contains("open")));
+  document.addEventListener("pointerdown",e=>{ if(np.classList.contains("open")&&!np.contains(e.target)) open(false); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&np.classList.contains("open")){ open(false); listBtn.focus(); } });
+  if(matchMedia("(max-width:640px)").matches) playBtn.addEventListener("click",()=>open(true));
   (window.requestIdleCallback||setTimeout)(()=>setTimeout(api,4000));
 })();
 
