@@ -1679,6 +1679,18 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 .wall-skip:active{transform:scale(.96)}
 .links{flex-wrap:wrap;row-gap:12px}.links > a.hl{white-space:nowrap}
 @media (max-width:760px){.wall-skip{right:16px;bottom:20px}.see-work{margin-left:0}}
+/* bio avatar: a small tactile tile with thickness, gloss and a tilt that follows the pointer */
+.brand{perspective:420px}
+.avatar{position:relative;--ax:0deg;--ay:0deg;transform-style:preserve-3d;transform:rotateX(var(--ax)) rotateY(var(--ay));
+  box-shadow:0 0 0 2.5px #fff,0 1.5px 0 2.5px #ececec,0 3.5px 0 2.5px #dcdcdc,0 4.5px 0 2.5px #cfcfcf,0 16px 22px -10px rgba(0,0,0,.45),0 4px 8px -4px rgba(0,0,0,.25);
+  transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+:root:not([data-mode="light"]) .avatar{box-shadow:0 0 0 2.5px #f2f2f2,0 1.5px 0 2.5px #cfcfcf,0 3.5px 0 2.5px #a9a9a9,0 4.5px 0 2.5px #8d8d8d,0 16px 24px -10px rgba(0,0,0,.8)}
+.avatar img{transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.06);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.avatar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 32%,rgba(255,255,255,0) 55%),radial-gradient(120% 90% at 50% 120%,rgba(0,0,0,.18),transparent 60%);mix-blend-mode:soft-light}
+@media (hover:hover) and (pointer:fine){.brand:hover .avatar{transform:rotateX(var(--ax)) rotateY(var(--ay)) translateY(-2px) scale(1.05)}}
+.brand:active .avatar{transform:rotateX(0) rotateY(0) translateY(1px) scale(.96);box-shadow:0 0 0 2.5px #fff,0 1px 0 2.5px #dcdcdc,0 8px 14px -8px rgba(0,0,0,.4);transition-duration:.16s}
+@media (prefers-reduced-motion:reduce){.avatar,.avatar img{transition:none;transform:none}}
 /* experience rows, full width */
 .xlist{display:flex;flex-direction:column}
 .xrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:32px;align-items:baseline;padding:30px 0;border-top:1px solid var(--rule)}
@@ -3091,7 +3103,7 @@ function buildWall(){
   const padTop=()=>{ const cs=getComputedStyle(document.body); sec.style.marginTop=-(parseFloat(cs.paddingTop||0)+parseFloat(cs.marginTop||0))+"px"; }; padTop(); addEventListener("resize",padTop);
   const stage=sec.querySelector(".wall-stage"), world=sec.querySelector(".wall-world"),
         hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause");
-  sec.querySelector(".wall-skip").addEventListener("click",()=>scrollTo({top:sec.offsetTop+sec.offsetHeight-8,behavior:REDUCE?"auto":"smooth"}));
+  sec.querySelector(".wall-skip").addEventListener("click",()=>scrollTo({top:sec.offsetTop+sec.offsetHeight+2,behavior:REDUCE?"auto":"smooth"}));
   const book=document.createElement("a"); book.className="wall-book"; extLink(book,BOOK_URL); book.innerHTML="<span>Book a call</span>"; document.body.appendChild(book);
   const chip=document.createElement("span"); chip.className="wall-chip"; chip.setAttribute("aria-hidden","true"); document.body.appendChild(chip);
   root.classList.add("wall-on");
@@ -3155,8 +3167,8 @@ function buildWall(){
   function frame(now){
     if(!alive) return;
     const dt=Math.min(.05,(now-last)/1000); last=now;
-    // once the intro is far above and Book a call has landed, do nothing per frame
-    if(landedNow&&scrollY>innerHeight*1.6){ raf=requestAnimationFrame(frame); return; }
+    // once Book a call has landed and the intro is fully above, take the intro out for good (until a reload)
+    if(landedNow&&sec.getBoundingClientRect().bottom<=1){ collapse(); return; }
     if(!start&&(now-t0>1200||first.every(c=>c.ready))) start=now;
     const t=start?(now-start)/1000:0;
     const r=sec.getBoundingClientRect(), H=innerHeight, W=innerWidth;
@@ -3220,6 +3232,10 @@ function buildWall(){
     link.style.opacity=landed?"":"0";
   }
   let mxS=0, myS=0;
+  function collapse(){ const hd=document.querySelector("header"), before=hd?hd.getBoundingClientRect().top:0;
+    WALLX&&WALLX.remove(); const after=hd?hd.getBoundingClientRect().top:0;
+    const html=document.documentElement, sb=html.style.scrollBehavior; html.style.scrollBehavior="auto";
+    scrollBy(0,after-before); html.style.scrollBehavior=sb; dispatchEvent(new Event("resize")); }
   raf=requestAnimationFrame(frame);
 
   WALLX={ remove(){ if(!alive) return; alive=false; cancelAnimationFrame(raf); sec.remove(); chip.remove(); book.remove(); document.querySelectorAll(".book-link").forEach(l=>l.style.opacity=""); root.classList.remove("wall-on"); WALLX=null; } };
@@ -3453,6 +3469,14 @@ function initSvcPV(){ const sec=document.getElementById("services"); if(!sec||!m
 /* See my work: scrolls to Selected works on the homepage; elsewhere it opens My work */
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-see-work]"); if(!a) return; const t=document.querySelector(".sw");
   if(t){ e.preventDefault(); scrollTo({top:t.getBoundingClientRect().top+scrollY-24,behavior:REDUCE?"auto":"smooth"}); } });
+/* bio avatar tilts gently toward the pointer */
+(function(){ const av=document.querySelector(".brand .avatar"); if(!av||REDUCE||!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  let tx=0,ty=0,x=0,y=0,raf=0; const loop=()=>{ x+=(tx-x)*.12; y+=(ty-y)*.12; av.style.setProperty("--ax",x.toFixed(2)+"deg"); av.style.setProperty("--ay",y.toFixed(2)+"deg"); av.style.setProperty("--px",(-y*.18).toFixed(2)+"px"); av.style.setProperty("--py",(x*.18).toFixed(2)+"px");
+    raf=(Math.abs(tx-x)>.02||Math.abs(ty-y)>.02)?requestAnimationFrame(loop):0; };
+  addEventListener("pointermove",e=>{ const r=av.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, d=Math.hypot(e.clientX-cx,e.clientY-cy), f=Math.max(0,1-d/700);
+    ty=Math.max(-1,Math.min(1,(e.clientX-cx)/300))*16*f; tx=Math.max(-1,Math.min(1,(cy-e.clientY)/300))*16*f; if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
+  document.addEventListener("pointerleave",()=>{ tx=ty=0; if(!raf) raf=requestAnimationFrame(loop); });
+})();
 /* services slide in one by one the first time they come into view */
 window.__afterTab=()=>{ try{ initPGX(); }catch(_){} initFrameBg(); };
 let accIO=null;
