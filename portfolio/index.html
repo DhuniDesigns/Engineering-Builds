@@ -1281,7 +1281,7 @@ body,body *,body *::before,body *::after{font-weight:400!important}
 @media (max-width:640px){.sw-panel{padding:10px 16px 16px}.sw-panel::before{width:52%;height:14px;border-top-left-radius:10px}.sw-panel::after{left:calc(52% - 1px);width:30px;height:14px}.sw-tab{padding:0;min-width:0}.sw-bio{margin-top:4px}.sw-item .sw-media{padding-bottom:58px}}
 
 /* ===== intro wall (inspo: baked.design): her work on the inside of a slowly turning cylinder; scroll opens it ===== */
-.wall{position:relative;width:100vw;height:190vh;margin:-128px 0 72px calc(50% - 50vw)}
+.wall{position:relative;width:100vw;height:100vh;height:100svh;margin:-128px 0 24px calc(50% - 50vw)}
 .wall-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
 .wall-world{position:absolute;inset:0;perspective:1100px;user-select:none;-webkit-user-select:none}
 .wall-world.grab{cursor:grabbing}
@@ -1295,7 +1295,8 @@ body,body *,body *::before,body *::after{font-weight:400!important}
 .wall-book,.float-call{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;background:#111;color:#fff;font-size:15px;white-space:nowrap;
   box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 14px 30px -12px rgba(0,0,0,.55);transition:scale .2s var(--ease-out)}
 :root:not([data-mode="light"]) .wall-book,:root:not([data-mode="light"]) .float-call{background:#fff;color:#0e0e0e}
-.wall-book{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;z-index:3}
+.wall-book{position:fixed;left:0;top:0;opacity:0;z-index:27;transform-origin:center;background:rgb(17 17 17/var(--fill,1));color:color-mix(in srgb,#fff calc(var(--fill,1)*100%),var(--fg));box-shadow:0 14px 30px -12px rgba(0,0,0,calc(.55*var(--fill,1)))}
+:root:not([data-mode="light"]) .wall-book{background:rgb(255 255 255/var(--fill,1));color:color-mix(in srgb,#0e0e0e calc(var(--fill,1)*100%),var(--fg))}
 .wall-book:active,.float-call:active{scale:.96}
 @media (hover:hover){.wall-book:hover,.float-call:hover{scale:1.03}}
 .wall-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--text);
@@ -1429,6 +1430,7 @@ const ICON_GH = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ari
 const ICON_VERCEL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 222" aria-hidden="true"><path d="m128 0l128 221.705H0z"/></svg>`;
 const ICON_COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>`;
 const EMAIL = "dhunidesigns03@gmail.com";
+const BOOK_URL = "mailto:"+EMAIL+"?subject="+encodeURIComponent("Let’s book a call");   // swap for a Cal.com or Calendly link when ready
 const BIO = "I’m Hafsoh Bashar, a product designer who designs in Figma and ships in code.";
 const LINKS={ site:"https://dhuni-designs.vercel.app" /* switch to https://dhunidesigns.com once the domain is connected */, github:"https://github.com/DhuniDesigns", linkedin:"https://www.linkedin.com/in/hafsoh-bashar/", x:"https://x.com/basharhafsoh", behance:"https://www.behance.net/dhunidesigns" };
 const IMG={ arcast:"img/arcast.webp", "th-4am-plan":"img/th/cs-4am-plan.webp?v=3", "th-4am-quests":"img/th/cs-4am-quests.webp?v=3", "th-4am-leagues":"img/th/cs-4am-leagues.webp?v=3", "th-4am-invite":"img/th/cs-4am-invite.webp?v=3", "th-4am-coach":"img/th/cs-4am-coach.webp?v=3", "th-lvl-learn":"img/th/cs-lvl-learn.webp?v=3", "th-lvl-tutor":"img/th/cs-lvl-tutor.webp?v=3", "th-lvl-community":"img/th/cs-lvl-community.webp?v=3", "th-lvl-plans":"img/th/cs-lvl-plans.webp?v=3", "th-lvl-onboard":"img/th/cs-lvl-onboard.webp?v=3", "th-bff-write":"img/th/cs-bff-write.webp?v=3", "th-bff-guided":"img/th/cs-bff-guided.webp?v=3", "th-bff-month":"img/th/cs-bff-month.webp?v=3", "th-bff-phoenix":"img/th/cs-bff-phoenix.webp?v=3", "th-bff-onboard":"img/th/cs-bff-onboard.webp?v=3", "th-bff-plans":"img/th/cs-bff-plans.webp?v=3", "th-mm-ask":"img/th/cs-mm-ask.webp?v=3", "th-mm-spaces":"img/th/cs-mm-spaces.webp?v=3", "th-mm-files":"img/th/cs-mm-files.webp?v=3", csBffGuided:"img/cs-bff-guided.webp", csBffEditor:"img/cs-bff-editor.webp", csBffLock:"img/cs-bff-lock.webp", csMmAsk:"img/cs-mm-ask.webp", csMmSpaces:"img/cs-mm-spaces.webp", csMmFiles:"img/cs-mm-files.webp", csBffOnboard:"img/cs-bff-onboard.webp", csBffWrite:"img/cs-bff-write.webp?v=3", csBffMonth:"img/cs-bff-month.webp?v=3", csBffPhoenix:"img/cs-bff-phoenix.webp", csBffPlans:"img/cs-bff-plans.webp", csLvlOnboard:"img/cs-lvl-onboard.webp", csLvlLearn:"img/cs-lvl-learn.webp", csLvlTutor:"img/cs-lvl-tutor.webp", csLvlCommunity:"img/cs-lvl-community.webp", csLvlPlans:"img/cs-lvl-plans.webp", cs4amQuests:"img/cs-4am-quests.webp", cs4amLeagues:"img/cs-4am-leagues.webp", cs4amInvite:"img/cs-4am-invite.webp", cs4amPlan:"img/cs-4am-plan.webp", cs4amCoach:"img/cs-4am-coach.webp", cs4amWeb:"img/cs-4am-web.webp", csBffJournal:"img/cs-bff-journal.webp", csBffAi:"img/cs-bff-ai.webp", csLvl:"img/cs-lvl-screens.webp", csMm:"img/cs-mm-detail.webp", mmCover:"img/matchmind-cover.webp", pixieKit:"img/pixie-kit.webp", pixieContrast:"img/pixie-contrast.webp", pixieSend:"img/pixie-send.webp", pixieLock:"img/pixie-lock.webp?v=3", sello:"img/sello.webp", pixie:"img/pixie.webp?v=3", koffi:"img/koffi-website.webp", shut2:"img/shuttlers-v2.webp", rea:"img/rea-redesign.webp", nyta:"img/nyta-agency.webp", beach:"img/beach.webp", food:"img/food.webp", ssTravel:"img/travel-app.webp", ssRideL:"img/ride-light.webp", ssRideD:"img/ride-dark.webp", ssFootball:"img/football-ai.webp", ssFoot1:"img/football-ai-1.webp", ssFoot2:"img/football-ai-2.webp", ssNews:"img/blog-app.webp", ssTasks:"img/tasks-dash.webp", ssAotD:"img/aot-dashboard.webp", ssAotP:"img/aot-phones.webp", ssWallet:"img/wallet-modes.webp", ssHelp:"img/help-menu.webp", ssDelete:"img/delete-modal.webp", outabout:"img/out-and-about.webp", meSelfie:"img/me-selfie.webp", meAvatar:"img/me-avatar.webp", meOrange:"img/me-orange.webp", meKiss:"img/me-kiss.webp", meLaugh:"img/me-laugh.webp", meSmile:"img/me-smile.webp", meOutfit:"img/me-outfit.webp", artGirl:"img/art-girl.webp", artPainting:"img/art-painting.webp", hawkins:"img/film-hawkins.webp", flatlay:"img/flatlay.webp", camera:"img/camera.webp", necklace:"img/jw-necklace.webp", cuff:"img/jw-cuff.webp", tiara:"img/jw-tiara.webp", hero4am:"img/4am-hero.webp", heroPhoenix:"img/phoenix-hero.webp", heroLvl:"img/lvlup-hero.webp", trim:"img/trim-hero.webp", trimCover:"img/trim-cover.webp", trimV01:"img/trim-v01.webp", trimPill:"img/trim-pill.webp", trimToast:"img/trim-toast.webp", trimInstalled:"img/trim-installed.webp", trimFlowDia:"img/trim-flow-diagram.webp", trimPopup:"img/trim-popup.webp", selloOnboard:"img/sello-onboarding.webp?v=4", selloFix:"img/sello-fix-steps.webp?v=4", selloHome:"img/sello-home.webp?v=4", selloShop:"img/sello-shop.webp?v=4" };
@@ -1558,7 +1560,7 @@ const row = (name, meta, href, soon) => href
   : `<li><div class="row"><span class="name">${esc(name)}</span><span class="meta${soon?" soon":""}">${esc(meta)}</span></div></li>`;
 const crumb = (here,mid) => `<div class="crumb"><a href="#home">Home</a> / ${mid?`<a href="${mid[1]}">${esc(mid[0])}</a> / `:""}<span class="fg">${esc(here)}</span></div>`;
 const dot = `<span class="dot" aria-hidden="true"></span>`;
-const contactLinks = `<span class="links"><a class="hl" style="--c:#3ddc84" href="#resume">Resume</a>${dot}<a class="hl" style="--c:#5b9dff" href="mailto:${EMAIL}" data-mail>Email</a></span>`;
+const contactLinks = `<span class="links"><a class="hl" style="--c:#3ddc84" href="#resume">Resume</a>${dot}<a class="hl" style="--c:#5b9dff" href="mailto:${EMAIL}" data-mail>Email</a>${dot}<a class="hl book-link" style="--c:#ff8a3d" href="${BOOK_URL}"${/^https?:/.test(BOOK_URL)?' target="_blank" rel="noopener"':""}>Book a call</a></span>`;
 const lyric = (text,id) => `<span class="sel"${id?` id="${id}"`:""} aria-label="${text}">${[...text].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i}">${ch===" "?"&nbsp;":ch}</span>`).join("")}<i></i><i></i><i></i><i></i></span>`;
 const pin = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`;
 const coName = j => j.url ? `<a class="co" href="${j.url}" target="_blank" rel="noopener">${esc(j.co)}<span aria-hidden="true">↗</span></a>` : `<span class="fg">${esc(j.co)}</span>`;
@@ -2520,31 +2522,23 @@ render(); boot();
 (()=>{
 const WALL=[["img/wall/w00.webp",0.625,"Trim","#trim"],["img/wall/p00.webp",0.929,"Agent composer","https://dhunidesigns.github.io/Engineering-Playground/agent-composer/"],["img/wall/w01.webp",0.808,"Trim","#trim"],["img/wall/p01.webp",1.14,"Agent cards","https://dhunidesigns.github.io/Engineering-Playground/agent-cards/"],["img/wall/w02.webp",0.735,"Trim","#trim"],["img/wall/p02.webp",1.698,"Airtime top-up","https://dhunidesigns.github.io/Engineering-Playground/airtime-topup/"],["img/wall/w03.webp",0.625,"Sello","#sello"],["img/wall/p03.webp",0.717,"Apex footer","https://dhunidesigns.github.io/Engineering-Playground/apex-footer/"],["img/wall/w04.webp",0.667,"Sello","#sello"],["img/wall/p04.webp",0.929,"Apex pricing","https://dhunidesigns.github.io/Engineering-Playground/apex-pricing/"],["img/wall/w05.webp",0.667,"Sello","#sello"],["img/wall/p05.webp",0.929,"Ata Rodo","https://dhunidesigns.github.io/Engineering-Playground/ata-rodo/"],["img/wall/w06.webp",1.7,"Sello","#sello"],["img/wall/p06.webp",1.698,"Bank transfer","https://dhunidesigns.github.io/Engineering-Playground/bank-transfer/"],["img/wall/w07.webp",0.625,"Pixie","#pixie"],["img/wall/p07.webp",1.698,"Boarding pass","https://dhunidesigns.github.io/Engineering-Playground/boarding-pass/"],["img/wall/w08.webp",0.621,"Pixie","#pixie"],["img/wall/p08.webp",0.852,"Brew timer","https://dhunidesigns.github.io/Engineering-Playground/brew-timer/"],["img/wall/w09.webp",0.867,"Pixie","#pixie"],["img/wall/p09.webp",1.698,"BVN verify","https://dhunidesigns.github.io/Engineering-Playground/bvn-verify/"],["img/wall/w10.webp",0.646,"4AM Club","#4am-club"],["img/wall/p10.webp",1.698,"Coffee dial","https://dhunidesigns.github.io/Engineering-Playground/coffee-dial/"],["img/wall/w11.webp",0.646,"4AM Club","#4am-club"],["img/wall/p11.webp",1.698,"Gift box","https://dhunidesigns.github.io/Engineering-Playground/gift-box/"],["img/wall/w12.webp",0.658,"4AM Club","#4am-club"],["img/wall/p12.webp",0.906,"Glossy buttons","https://dhunidesigns.github.io/Engineering-Playground/glossy-buttons/"],["img/wall/w13.webp",0.656,"4AM Club","#4am-club"],["img/wall/p13.webp",1.119,"Jelly keyboard","https://dhunidesigns.github.io/Engineering-Playground/jelly-keyboard/"],["img/wall/w14.webp",1.25,"4AM Club","#4am-club"],["img/wall/p14.webp",1.11,"Bedtime add-on","https://dhunidesigns.github.io/Engineering-Playground/kids-bedtime-addon-sheet/"],["img/wall/w15.webp",0.646,"BFF Journal","#phoenix"],["img/wall/p15.webp",1.11,"Bedtime paywall","https://dhunidesigns.github.io/Engineering-Playground/kids-bedtime-paywall/"],["img/wall/w16.webp",0.979,"BFF Journal","#phoenix"],["img/wall/p16.webp",1.208,"Night journal","https://dhunidesigns.github.io/Engineering-Playground/night-journal/"],["img/wall/w17.webp",0.656,"BFF Journal","#phoenix"],["img/wall/p17.webp",1.194,"Order tracking","https://dhunidesigns.github.io/Engineering-Playground/order-tracking/"],["img/wall/w18.webp",0.621,"LVL UP","#lvl-up"],["img/wall/p18.webp",1.699,"BFF Journal","#phoenix"],["img/wall/w19.webp",0.658,"LVL UP","#lvl-up"],["img/wall/p19.webp",0.929,"Ride dispatch","https://dhunidesigns.github.io/Engineering-Playground/ride-dashboard/"],["img/wall/w20.webp",1.25,"LVL UP","#lvl-up"],["img/wall/p20.webp",1.7,"Sage & Clay booking","https://dhunidesigns.github.io/Engineering-Playground/sage-clay-booking/"],["img/wall/w21.webp",0.646,"MatchMind","#matchmind"],["img/wall/p21.webp",0.819,"Signature pad","https://dhunidesigns.github.io/Engineering-Playground/signature-pad/"],["img/wall/w22.webp",0.656,"MatchMind","#matchmind"],["img/wall/p22.webp",1.698,"Split bill","https://dhunidesigns.github.io/Engineering-Playground/split-bill/"],["img/wall/w23.webp",0.917,"MatchMind","#matchmind"],["img/wall/p23.webp",1.54,"Transfer pending","https://dhunidesigns.github.io/Engineering-Playground/transfer-pending/"],["img/wall/w24.webp",0.625,"Arcast","#work/websites"],["img/wall/p24.webp",0.821,"Travel waitlist","https://dhunidesigns.github.io/Engineering-Playground/travel-waitlist/"],["img/wall/w25.webp",0.621,"Travel app","#work/playground"],["img/wall/p25.webp",1.698,"Tutor attach","https://dhunidesigns.github.io/Engineering-Playground/tutor-attach/"],["img/wall/w26.webp",0.671,"Tasks dashboard","#work/playground"],["img/wall/p26.webp",0.835,"Vision board","https://dhunidesigns.github.io/Engineering-Playground/vision-board/"],["img/wall/w27.webp",0.681,"Blog app","#work/playground"],["img/wall/w28.webp",1.0,"AOT settings","#work/playground"],["img/wall/w29.webp",1.0,"AOT settings","#work/playground"],["img/wall/w30.webp",0.633,"Ride dispatch","#work/playground"],["img/wall/w31.webp",1.25,"Guild join","#work/playground"],["img/wall/w32.webp",1.699,"Wallet","#work/playground"],["img/wall/w33.webp",0.808,"Wallet card","#work/playground"],["img/wall/w34.webp",0.833,"Download button","#work/playground"],["img/wall/w35.webp",0.833,"Unlock level","#work/playground"],["img/wall/w36.webp",0.669,"Weme","#work/websites"],["img/wall/w37.webp",0.669,"Agency hero","#work/websites"],["img/wall/w38.webp",0.71,"AOT settings","#work/playground"],["img/wall/w39.webp",0.621,"Signature","#work/playground"]];
 /* ===== Book a call, intro wall, peeling selected works and the music player ===== */
-const BOOK_URL = "mailto:"+EMAIL+"?subject="+encodeURIComponent("Let’s book a call");   // swap for a Cal.com or Calendly link when ready
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), smo=e=>e*e*(3-2*e), outCubic=e=>1-Math.pow(1-e,3);
 const isHomeRoute=()=>!location.hash||location.hash==="#"||location.hash==="#home";
 const extLink=(a,url)=>{ a.href=url; if(/^https?:/.test(url)){ a.target="_blank"; a.rel="noopener"; } };
-
-/* floating Book a call */
-const floatCall=document.createElement("a"); floatCall.className="float-call"; extLink(floatCall,BOOK_URL); floatCall.setAttribute("aria-label","Book a call");
-floatCall.innerHTML=`<span>Book a call</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
-document.body.appendChild(floatCall);
 
 /* ---------- intro wall ---------- */
 let WALLX=null;
 function buildWall(){
   const sec=document.createElement("section"); sec.className="wall"; sec.setAttribute("aria-label","Intro");
   sec.innerHTML=`<div class="wall-stage"><div class="wall-world" aria-hidden="true"></div>
-    <div class="wall-center"><img src="img/avatar-192.webp?v=3" alt="" width="64" height="64"><p class="wn">Hafsoh Bashar</p><p class="wr">Product designer and design engineer. I make AI products simpler to use and easier to trust.</p></div>
-    <a class="wall-book">Book a call</a>
     <p class="wall-hint">Move to look around, scroll to open</p>
     <button class="wall-pause" type="button"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg><span>Pause motion</span></button></div>`;
   document.body.insertBefore(sec, document.querySelector("header"));
   const padTop=()=>{ const cs=getComputedStyle(document.body); sec.style.marginTop=-(parseFloat(cs.paddingTop||0)+parseFloat(cs.marginTop||0))+"px"; }; padTop(); addEventListener("resize",padTop);
-  const stage=sec.querySelector(".wall-stage"), world=sec.querySelector(".wall-world"), center=sec.querySelector(".wall-center"),
-        book=sec.querySelector(".wall-book"), hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause");
-  extLink(book,BOOK_URL);
+  const stage=sec.querySelector(".wall-stage"), world=sec.querySelector(".wall-world"),
+        hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause");
+  const book=document.createElement("a"); book.className="wall-book"; extLink(book,BOOK_URL); book.innerHTML="<span>Book a call</span>"; document.body.appendChild(book);
   const chip=document.createElement("span"); chip.className="wall-chip"; chip.setAttribute("aria-hidden","true"); document.body.appendChild(chip);
   root.classList.add("wall-on");
 
@@ -2602,16 +2596,7 @@ function buildWall(){
   pauseBtn.addEventListener("click",()=>{ paused=!paused; pauseBtn.querySelector("span").textContent=paused?"Play motion":"Pause motion"; });
   let rz=0; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(alive) layout(); },150); });
 
-  function handoff(on){
-    root.classList.toggle("wall-on",on);
-    if(on||REDUCE) return;
-    const a=book.getBoundingClientRect(), b=floatCall.getBoundingClientRect();
-    if(!a.width||parseFloat(book.style.opacity||0)<.5) return;
-    const dx=(a.left+a.width/2)-(b.left+b.width/2), dy=(a.top+a.height/2)-(b.top+b.height/2);
-    floatCall.animate([{transform:`translate(${dx}px,${dy}px)`,opacity:1,easing:"cubic-bezier(.55,0,.9,.45)"},
-      {transform:"translate(0,0) scale(.94,1.1)",offset:.62,easing:"cubic-bezier(.2,.8,.2,1)"},
-      {transform:"translate(0,3px) scale(1.14,.82)",offset:.74},{transform:"translate(0,-4px) scale(.96,1.05)",offset:.87},{transform:"none",opacity:1}],{duration:720});
-  }
+  function handoff(on){ root.classList.toggle("wall-on",on); }
 
   function frame(now){
     if(!alive) return;
@@ -2619,7 +2604,7 @@ function buildWall(){
     if(!start&&(now-t0>1200||first.every(c=>c.ready))) start=now;
     const t=start?(now-start)/1000:0;
     const r=sec.getBoundingClientRect(), H=innerHeight, W=innerWidth;
-    const qt=clp(-r.top/(H*.9)); q=REDUCE||Math.abs(qt-q)<5e-4?qt:q+(qt-q)*(1-Math.exp(-dt/.1));
+    const qt=clp(-r.top/(H*.6)); q=REDUCE||Math.abs(qt-q)<5e-4?qt:q+(qt-q)*(1-Math.exp(-dt/.1));
     const on=r.bottom>H*.55; if(on!==wallOn){ wallOn=on; handoff(on); }
     if(r.bottom>0){
       if(!dragging){ dragV*=Math.pow(.04,dt);
@@ -2658,19 +2643,30 @@ function buildWall(){
         if(vis!==c.shown){ c.shown=vis; c.el.style.visibility=vis?"visible":"hidden"; }
         if(vis) c.el.style.opacity=op.toFixed(3);
       }
-      const cc=outCubic(clp((q-.45)/.4));
-      center.style.opacity=cc.toFixed(3); center.style.transform=`translate(-50%,calc(-50% + ${((1-cc)*14).toFixed(1)}px))`;
-      const cr=center.getBoundingClientRect(), sr=stage.getBoundingClientRect(), y1=Math.max(60,cr.bottom-(sr.top+sr.height/2)+44), by=y1*smo(q);
-      book.style.opacity=REDUCE?"1":clp((t-1.2)/.5).toFixed(3);
-      book.style.transform=`translate(-50%,calc(-50% + ${by.toFixed(1)}px))`;
+      pauseBtn.style.opacity=(1-clp(q/.6)).toFixed(3);
       hint.style.opacity=t>1.8&&q<.04?"1":"0";
     }
+    flyBook(t,W,H);
     raf=requestAnimationFrame(frame);
+  }
+  let L0=0;
+  function flyBook(t,W,H){
+    const link=document.querySelector("#app .book-link");
+    const appear=REDUCE?1:clp((t-1.2)/.5);
+    if(!link){ book.style.opacity="0"; return; }
+    const lr=link.getBoundingClientRect(); L0=lr.top+scrollY;
+    const end=H*.72, h=clp(scrollY/Math.max(1,L0-end)), e=smo(h);
+    const bw=book.offsetWidth||150, bh=book.offsetHeight||52;
+    const x=W/2+((lr.left+lr.width/2)-W/2)*e, y=H/2+((lr.top+lr.height/2)-H/2)*e, sc=1+((lr.width+12)/bw-1)*e;
+    book.style.transform=`translate(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    book.style.setProperty("--fill",(1-clp((e-.55)/.4)).toFixed(3));
+    const landed=h>=.999; book.style.opacity=landed?"0":appear.toFixed(3); book.style.pointerEvents=landed?"none":"";
+    link.style.opacity=landed?"":"0";
   }
   let mxS=0, myS=0;
   raf=requestAnimationFrame(frame);
 
-  WALLX={ remove(){ if(!alive) return; alive=false; cancelAnimationFrame(raf); sec.remove(); chip.remove(); root.classList.remove("wall-on"); WALLX=null; } };
+  WALLX={ remove(){ if(!alive) return; alive=false; cancelAnimationFrame(raf); sec.remove(); chip.remove(); book.remove(); document.querySelectorAll(".book-link").forEach(l=>l.style.opacity=""); root.classList.remove("wall-on"); WALLX=null; } };
 }
 if(isHomeRoute()&&!REDUCE) buildWall();
 addEventListener("hashchange",()=>{ if(WALLX&&!isHomeRoute()) WALLX.remove(); });
