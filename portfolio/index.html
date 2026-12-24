@@ -1328,6 +1328,18 @@ html.wall-on .dock{opacity:0!important;pointer-events:none!important}
 .sw-dots b.on{width:18px;opacity:1;background:var(--fg)}
 @media (max-width:640px){.sw-stage{width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px) 0}.sw-peel{height:calc(var(--n,4) * 62vh + 40vh)}}
 
+/* contents rail: one line that bends out for the section you're on */
+@media (min-width:1360px){
+  .toc.has-rail{position:fixed}
+  .toc.has-rail button{position:relative;padding-left:22px;transition:color .25s,translate .35s var(--ease-out)}
+  .toc.has-rail button i{display:none}
+  .toc.has-rail button.on{translate:3px 0}
+  .toc-rail{position:absolute;left:-16px;width:20px;overflow:visible;pointer-events:none}
+  .toc-rail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .toc-rail .b{stroke:var(--rule);stroke-width:1.5}
+  :root[data-mode="light"] .toc-rail .b{stroke:#d9d8d2}
+  .toc-rail .h{stroke:#ff5fb2;stroke-width:1.75}
+}
 /* music: the old Now playing card, shrunk and floating bottom right; a tray adds album, progress and the playlist (inspo: Pinterest player cards, mercyasuquo.com) */
 .np{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:26;width:280px;transition:opacity .3s}
 .np-card{border-radius:18px;background:var(--surface);overflow:hidden;box-shadow:0 0 0 1px var(--rule),0 16px 36px -18px rgba(0,0,0,.5)}
@@ -2737,8 +2749,46 @@ function peelFrame(){
 }
 addEventListener("scroll",()=>peelFrame(),{passive:true}); addEventListener("resize",()=>peelFrame());
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".sw-btn"); if(!b||!peel) return; peel.go(clp(peel.idx+ +b.dataset.sw,0,peel.n-1)); });
-const _renderBase=render; render=function(){ _renderBase(); initPeel(); };
-initPeel();
+/* ---------- case-study contents: the rail bends out at the section you're reading (inspo: @keviduk) ---------- */
+let tocRail=null;
+function initTocRail(){
+  if(tocRail){ cancelAnimationFrame(tocRail.raf); tocRail=null; }
+  const nav=document.querySelector(".toc"); if(!nav||nav.querySelector(".toc-rail")) return;
+  const btns=[...nav.querySelectorAll("button")]; if(!btns.length) return;
+  nav.classList.add("has-rail");
+  const NS="http://www.w3.org/2000/svg", svg=document.createElementNS(NS,"svg"); svg.setAttribute("class","toc-rail"); svg.setAttribute("aria-hidden","true");
+  const base=document.createElementNS(NS,"path"), hot=document.createElementNS(NS,"path"); base.setAttribute("class","b"); hot.setAttribute("class","h");
+  svg.append(base,hot); nav.appendChild(svg);
+  const X=5, H=15;   // rail x, half-height of a bend
+  const st={c1:0,a1:0,v1:0,va1:0,c2:0,a2:0,v2:0,va2:0,init:false,hover:-1};
+  btns.forEach((b,k)=>{ b.addEventListener("pointerenter",()=>st.hover=k); b.addEventListener("pointerleave",()=>{ if(st.hover===k) st.hover=-1; }); });
+  const bump=t=>{ const u=1-Math.abs(t); return u<=0?0:u*u*(3-2*u); };
+  const spring=(x,v,target,k,d,dt)=>{ const a=k*(target-x)-d*v; v+=a*dt; return [x+v*dt,v]; };
+  let last=performance.now();
+  const frame=now=>{
+    if(!nav.isConnected){ tocRail=null; return; }
+    const dt=Math.min(.033,(now-last)/1000); last=now;
+    if(nav.offsetWidth>0){
+      const top=btns[0].offsetTop, bottom=btns[btns.length-1].offsetTop+btns[btns.length-1].offsetHeight, h=bottom-top;
+      svg.style.top=top+"px"; svg.setAttribute("viewBox",`0 0 20 ${h}`); svg.style.height=h+"px";
+      const on=btns.findIndex(b=>b.classList.contains("on")), mid=k=>btns[k].offsetTop-top+btns[k].offsetHeight/2;
+      const t1=on<0?0:mid(on), ta1=on<0?0:9, hv=st.hover>=0&&st.hover!==on?st.hover:-1, t2=hv<0?st.c2:mid(hv), ta2=hv<0?0:4.5;
+      if(!st.init){ st.c1=t1; st.a1=ta1; st.c2=t2; st.init=true; }
+      if(REDUCE){ st.c1=t1; st.a1=ta1; st.c2=t2; st.a2=ta2; }
+      else{ [st.c1,st.v1]=spring(st.c1,st.v1,t1,170,22,dt); [st.a1,st.va1]=spring(st.a1,st.va1,ta1-Math.min(5,Math.abs(t1-st.c1)*.06),300,26,dt);
+        [st.c2,st.v2]=spring(st.c2,st.v2,t2,260,28,dt); [st.a2,st.va2]=spring(st.a2,st.va2,ta2,300,26,dt); }
+      const xAt=y=>X+10-st.a1*bump((y-st.c1)/H)-st.a2*bump((y-st.c2)/(H*.8));
+      let d=""; for(let y=0;y<=h;y+=1.5) d+=(d?"L":"M")+xAt(y).toFixed(2)+" "+y.toFixed(1);
+      base.setAttribute("d",d+`L${xAt(h).toFixed(2)} ${h}`);
+      let e=""; for(let y=Math.max(0,st.c1-H);y<=Math.min(h,st.c1+H);y+=1) e+=(e?"L":"M")+xAt(y).toFixed(2)+" "+y.toFixed(1);
+      hot.setAttribute("d",e); hot.style.opacity=Math.min(1,st.a1/6).toFixed(2);
+    }
+    tocRail.raf=requestAnimationFrame(frame);
+  };
+  tocRail={raf:requestAnimationFrame(frame)};
+}
+const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); };
+initPeel(); initTocRail();
 
 /* ---------- music: the Now playing card, now small and floating, playing through a Spotify embed ---------- */
 const ART=id=>"https://i.scdn.co/image/"+id;
