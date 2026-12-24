@@ -1427,7 +1427,7 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 @media (hover:hover) and (pointer:fine){.sw-item:hover .sw-card{transform:none}}
 @media (max-width:640px){.sw-item .sw-media{aspect-ratio:4/3}.sw-item .sw-cover{aspect-ratio:auto!important;position:absolute!important;inset:0!important;height:100%!important}.sw-bar{height:40px;padding:0 12px;font-size:13.5px}.sw-bar .sw-bio{display:none}}
 .sw-stage{padding-top:24px}
-.sw-peel .sw-item{top:24px;transform-origin:50% 0;transition:transform .55s var(--ease-out)}
+.sw-peel .sw-item{top:24px;transform-origin:50% 0;transition:transform .55s var(--ease-out);will-change:transform;backface-visibility:hidden}
 .sw-peel .sw-item:first-child{top:0}
 
 /* frames: small finishing touches */
@@ -1702,7 +1702,7 @@ const card = it => { const out=/^https?:/.test(it.href);
   const media = it.vid ? `<video class="cv" src="${VID[it.vid]}" poster="${POSTER[it.vid]}" muted loop playsinline preload="metadata" aria-label="${esc(it.name)} preview"></video>` : it.img ? `<img${it.tp?' class="tp"':""} src="${IMG[it.img]}" alt="${esc(it.name)} ${esc(it.meta||"")} screens" loading="lazy">` : (ART[it.art]||`<div class="pv-art pv-play"><b>${esc(it.name)}</b></div>`);
   return `<a class="card" href="${it.href}"${out?' target="_blank" rel="noopener"':""}><span class="card-media">${media}</span><div class="row"><span class="name">${esc(it.name)}${out?' <span class="arr" aria-hidden="true">↗</span>':""}</span><span class="meta">${esc(it.meta)}</span></div></a>`; };
 function workTab(t){
-  if(t==="playground") return `<div class="col tab-intro"><p class="lede">Interaction and motion studies, built in HTML, CSS and JavaScript. Every frame below is the real thing, so go ahead and play with it.</p><div class="cs-links">${ext("https://github.com/DhuniDesigns/Engineering-Playground","All source on GitHub")}</div></div>${playgroundFrames()}`;
+  if(t==="playground") return playgroundFrames();
   if(t==="screens") return `<div class="col"><div class="empty-tab"><b>App screenshots are on the way.</b><span>Full screen sets from my apps will live here soon.</span><a class="u" href="#work/apps">See my apps meanwhile</a></div></div>`;
   if(t==="screens-old") return `<div class="shots-grid">${SCREENS.map((x,i)=>`<button class="ss" data-ss="${i}" aria-label="Open ${esc(x.name)}, ${esc(x.meta)}"><img src="${IMG[x.img]}" alt="${esc(x.name)} ${esc(x.meta)}" loading="lazy"><span class="row"><span class="name">${esc(x.name)}</span><span class="meta">${esc(x.meta)}</span></span></button>`).join("")}</div>`;
   if(t==="brand") return `<div class="col"><div class="empty-tab"><b>Brand identity work is on the way.</b><span>Logos, palettes and type systems for my projects will live here soon.</span><a class="u" href="#work/apps">See my apps meanwhile</a></div></div>`;
@@ -2753,6 +2753,8 @@ function buildWall(){
   function frame(now){
     if(!alive) return;
     const dt=Math.min(.05,(now-last)/1000); last=now;
+    // once the intro is far above and Book a call has landed, do nothing per frame
+    if(landedNow&&scrollY>innerHeight*1.6){ raf=requestAnimationFrame(frame); return; }
     if(!start&&(now-t0>1200||first.every(c=>c.ready))) start=now;
     const t=start?(now-start)/1000:0;
     const r=sec.getBoundingClientRect(), H=innerHeight, W=innerWidth;
@@ -2801,7 +2803,7 @@ function buildWall(){
     flyBook(t,W,H);
     raf=requestAnimationFrame(frame);
   }
-  let L0=0;
+  let L0=0, landedNow=false;
   function flyBook(t,W,H){
     const link=document.querySelector("#app .book-link");
     const appear=REDUCE?1:clp((t-1.2)/.5);
@@ -2812,7 +2814,7 @@ function buildWall(){
     const x=W/2+((lr.left+lr.width/2)-W/2)*e, y=H/2+((lr.top+lr.height/2)-H/2)*e, sc=1+((lr.width+12)/bw-1)*e;
     book.style.transform=`translate(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px) scale(${sc.toFixed(3)})`;
     book.style.setProperty("--fill",(1-clp((e-.55)/.4)).toFixed(3));
-    const landed=h>=.999; book.style.opacity=landed?"0":appear.toFixed(3); book.style.pointerEvents=landed?"none":"";
+    const landed=h>=.999; landedNow=landed; book.style.opacity=landed?"0":appear.toFixed(3); book.style.pointerEvents=landed?"none":"";
     link.style.opacity=landed?"":"0";
   }
   let mxS=0, myS=0;
@@ -2837,52 +2839,56 @@ function initPeel(){
   flap.style.zIndex=2*n+2;
   peel={host,stage,items,n,flap,shade,dots:[...dots.children],idx:-1};
   peel.go=k=>{ const r=host.getBoundingClientRect(), sh=stage.offsetHeight, span=r.height-sh, top=(innerHeight-sh)/2;
-    const P=.04+.88*k/(n-1); scrollTo({top:scrollY+r.top-top+P*span,behavior:REDUCE?"auto":"smooth"}); };
+    const P=.04+.88*k/(n-1)+(k<n-1?.88*.04/(n-1):0); scrollTo({top:scrollY+r.top-top+P*span,behavior:REDUCE?"auto":"smooth"}); };
   peelFrame();
 }
 // clip a polygon to the half-plane f(p)<=0 (Sutherland–Hodgman, one edge)
 function clipHalf(poly,f){ const out=[]; for(let i=0;i<poly.length;i++){ const a=poly[i], b=poly[(i+1)%poly.length], fa=f(a), fb=f(b);
   if(fa<=0) out.push(a); if((fa<0&&fb>0)||(fa>0&&fb<0)){ const t=fa/(fa-fb); out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]); } } return out; }
 const poly=(pts,dx=0,dy=0)=>`polygon(${pts.map(p=>`${(p[0]+dx).toFixed(1)}px ${(p[1]+dy).toFixed(1)}px`).join(",")})`;
+function peelMeasure(){ if(!peel) return; const it=peel.items[0]; peel.W=it.offsetWidth; peel.H=it.offsetHeight; peel.sh=peel.stage.offsetHeight;
+  peel.top=Math.max(16,Math.round((innerHeight-peel.sh)/2)); peel.host.style.setProperty("--st",peel.top+"px"); peel.vw=innerWidth; peel.vh=innerHeight; }
+function peelTop(){ peelMeasure(); }
+let peelRAF=0;
+const peelReq=()=>{ if(!peelRAF) peelRAF=requestAnimationFrame(()=>{ peelRAF=0; peelFrame(); }); };
 function peelFrame(){
   if(!peel) return;
-  const {host,stage,items,n,flap,shade}=peel;
-  const sh=stage.offsetHeight; if(peel.top==null) peelTop();
-  const r=host.getBoundingClientRect(), top=peel.top, span=r.height-sh;
-  const P=clp((top-r.top)/span), QT=clp((P-.04)/.88)*(n-1);
-  if(peel.q==null||REDUCE) peel.q=QT; peel.qt=QT; const Q=peel.q;
-  const idx=Math.min(n-1,Math.round(Q)); if(idx!==peel.idx){ peel.idx=idx; peel.dots.forEach((d,k)=>d.classList.toggle("on",k===idx));
-    document.querySelectorAll(".sw-btn").forEach(b=>b.disabled=(+b.dataset.sw<0?idx<=0:idx>=n-1)); }
+  const {host,items,n,flap,shade}=peel;
+  if(peel.W==null) peelMeasure();
+  // read once, then write: no layout is read back after a style change, so the browser never has to recalculate mid-frame
+  const r=host.getBoundingClientRect(), span=r.height-peel.sh;
+  const Q=clp((clp((peel.top-r.top)/span)-.04)/.88)*(n-1);
+  const idx=Math.min(n-1,Math.round(Q)); if(idx!==peel.idx){ peel.idx=idx; peel.dots.forEach((d,k)=>d.classList.toggle("on",k===idx)); }
+  // each project rests for a moment before its page starts to turn
+  const turn=k=>smo(clp((Q-k-.12)/.76));
   let active=-1;
-  items.forEach((it,k)=>{ const p=clp(Q-k);
-    if(REDUCE){ it.style.opacity=(1-p).toFixed(3); it.style.visibility=p>=1?"hidden":""; return; }
-    it.style.visibility=p>=1?"hidden":""; if(p>0&&p<1) active=k; else it.style.clipPath="";
-    const T=Math.floor(Q+1e-4), d=Math.min(2,Math.max(0,k-T-(Q-T>.001?1:0))), tf=d>0?`translateY(${-12*d}px) scale(${1-.04*d})`:"";
+  items.forEach((it,k)=>{ const p=turn(k);
+    if(REDUCE){ const o=(1-p).toFixed(3); if(it._o!==o){ it._o=o; it.style.opacity=o; } return; }
+    const vis=p>=1?"hidden":""; if(it._v!==vis){ it._v=vis; it.style.visibility=vis; }
+    if(p>0&&p<1) active=k; else if(it._cp){ it._cp=""; it.style.clipPath=""; }
+    const T=Math.floor(Q+1e-4), d=Math.min(2,Math.max(0,k-T-(turn(T)>.001?1:0))), tf=d>0?`translateY(${-12*d}px) scale(${1-.04*d})`:"";
     if(it._tf!==tf){ it._tf=tf; it.style.transform=tf; } });
-  if(REDUCE||active<0||active>=n-1){ flap.style.visibility="hidden"; shade.style.visibility="hidden"; return; }
-  const it=items[active], W=it.offsetWidth, H=it.offsetHeight, e=smo(clp(Q-active));
-  const C=[W,H], Pp=[W-2.15*W*e, H-2.15*H*e-Math.sin(Math.PI*e)*.16*H];
-  const M=[(C[0]+Pp[0])/2,(C[1]+Pp[1])/2]; let nx=C[0]-Pp[0], ny=C[1]-Pp[1]; const nl=Math.hypot(nx,ny)||1; nx/=nl; ny/=nl;
+  if(REDUCE||active<0||active>=n-1){ if(peel._on){ peel._on=false; flap.style.visibility="hidden"; shade.style.visibility="hidden"; } return; }
+  peel._on=true;
+  const it=items[active], W=peel.W, H=peel.H, e=turn(active);
+  const Pp=[W-2.15*W*e, H-2.15*H*e-Math.sin(Math.PI*e)*.16*H];
+  const M=[(W+Pp[0])/2,(H+Pp[1])/2]; let nx=W-Pp[0], ny=H-Pp[1]; const nl=Math.hypot(nx,ny)||1; nx/=nl; ny/=nl;
   const f=p=>(p[0]-M[0])*nx+(p[1]-M[1])*ny, rect=[[0,0],[W,0],[W,H],[0,H]];
   const kept=clipHalf(rect,f), gone=clipHalf(rect,p=>-f(p)), back=gone.map(p=>{ const d=f(p); return [p[0]-2*d*nx,p[1]-2*d*ny]; });
-  it.style.clipPath=kept.length>2?poly(kept):"polygon(0 0,0 0,0 0)";
-  // shade on the next page, darkest along the fold
+  it._cp=kept.length>2?poly(kept):"polygon(0 0,0 0,0 0)"; it.style.clipPath=it._cp;
   const ang=Math.atan2(nx,-ny)*180/Math.PI, L=Math.abs(W*nx)+Math.abs(H*ny), s0=((M[0]-W/2)*nx+(M[1]-H/2)*ny)/L+.5;
   shade.style.zIndex=2*(n-active)-1; shade.style.visibility="visible";
   const si=shade.firstChild; si.style.clipPath=gone.length>2?poly(gone):"none";
-  si.style.background=`linear-gradient(${ang.toFixed(1)}deg,rgba(0,0,0,${(.34*(1-e*.6)).toFixed(3)}) ${(s0*100).toFixed(2)}%,rgba(0,0,0,0) ${((s0+.22)*100).toFixed(2)}%)`;
-  // the back of the page
-  const light=root.dataset.mode==="light", paper=light?"#f6f5f1":"#262626", crease=light?"#d9d6cc":"#141414", far=light?"#e9e7e0":"#1e1e1e";
+  si.style.background=`linear-gradient(${ang.toFixed(1)}deg,rgba(0,0,0,${(.3*(1-e*.6)).toFixed(3)}) ${(s0*100).toFixed(2)}%,rgba(0,0,0,0) ${((s0+.22)*100).toFixed(2)}%)`;
+  // back of the page, with its own soft shadow painted in (a filter here repaints a huge layer every frame)
+  const light=root.dataset.mode==="light", paper=light?"#f6f5f1":"#262626", crease=light?"#d6d3c9":"#121212", far=light?"#e7e5de":"#1d1d1d";
   const L3=L*3, b0=((M[0]-W/2)*-nx+(M[1]-H/2)*-ny)/L3+.5;
   flap.style.visibility="visible"; flap.style.opacity=(1-smo(clp((e-.72)/.28))).toFixed(3);
-  flap.style.filter=`drop-shadow(${(-nx*14).toFixed(1)}px ${(-ny*14+6).toFixed(1)}px 16px rgba(0,0,0,${light?.18:.45}))`;
   const fi=flap.firstChild; fi.style.clipPath=back.length>2?poly(back,W,H):"none";
   fi.style.background=`linear-gradient(${(ang+180).toFixed(1)}deg,${crease} ${(b0*100).toFixed(2)}%,${paper} ${((b0+.012)*100).toFixed(2)}%,${paper} ${((b0+.08)*100).toFixed(2)}%,${far} ${((b0+.2)*100).toFixed(2)}%)`;
 }
-function peelTop(){ if(!peel) return; const sh=peel.stage.offsetHeight; peel.top=Math.max(16,Math.round((innerHeight-sh)/2)); peel.host.style.setProperty("--st",peel.top+"px"); peel.vw=innerWidth; peel.vh=innerHeight; }
-addEventListener("scroll",()=>peelFrame(),{passive:true});
-addEventListener("resize",()=>{ if(peel&&(innerWidth!==peel.vw||Math.abs(innerHeight-peel.vh)>140)) peelTop(); peelFrame(); });   // mobile toolbars resize the viewport while scrolling; ignore those
-(function peelLoop(){ if(peel&&peel.qt!=null){ const d=peel.qt-peel.q; if(Math.abs(d)>.0004){ peel.q+=d*.16; peelFrame(); } } requestAnimationFrame(peelLoop); })();
+addEventListener("scroll",peelReq,{passive:true});
+addEventListener("resize",()=>{ if(peel&&(innerWidth!==peel.vw||Math.abs(innerHeight-peel.vh)>140)) peelMeasure(); peelReq(); });   // mobile toolbars resize the viewport while scrolling; ignore those
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".sw-btn"); if(!b||!peel) return; peel.go(clp(peel.idx+ +b.dataset.sw,0,peel.n-1)); });
 /* ---------- case-study contents: the rail bends out at the section you're reading (inspo: @keviduk) ---------- */
 let tocRail=null;
