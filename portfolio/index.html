@@ -1644,6 +1644,42 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 .rv{opacity:0;translate:0 18px;transition:opacity .7s cubic-bezier(.23,1,.32,1),translate .8s cubic-bezier(.23,1,.32,1);transition-delay:var(--rvd,0ms)}
 .rv.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}}
+
+/* services + process */
+.svc h2,.proc h2{font:500 28px/1.15 var(--sans);color:var(--fg);margin:6px 0 0;letter-spacing:-.01em}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.svc-side p{margin:0;line-height:1.5}
+.svc-cta{display:inline-flex;gap:6px;align-items:center;margin-top:16px;padding:10px 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:500;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .2s}
+.svc-cta:hover{opacity:.88}.svc-cta:active{transform:scale(.97)}
+.svc-list{list-style:none;margin:12px 0 0;padding:0}
+.svc-item{border-bottom:1px solid var(--rule)}
+.svc-row{width:100%;display:grid;grid-template-columns:44px 1fr 32px;align-items:center;gap:8px;padding:20px 0;text-align:left}
+.svc-n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.svc-t{font-size:20px;color:var(--text);transition:color .25s}
+.svc-item.open .svc-t,.svc-row:hover .svc-t{color:var(--fg)}
+.svc-pm{position:relative;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);transition:background-color .25s,border-color .25s}
+.svc-pm::before,.svc-pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--fg);translate:-50% -50%;border-radius:1px;transition:rotate .3s cubic-bezier(.23,1,.32,1)}
+.svc-pm::after{rotate:90deg}
+.svc-item.open .svc-pm::after{rotate:0deg}
+.svc-row:hover .svc-pm{border-color:var(--muted)}
+.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.23,1,.32,1)}
+.svc-body>div{overflow:hidden;padding-left:52px}
+.svc-item.open .svc-body{grid-template-rows:1fr}
+.svc-body p{margin:0 0 14px;line-height:1.5;opacity:0;translate:0 -4px;transition:opacity .3s,translate .3s}
+.svc-item.open .svc-body p{opacity:1;translate:0 0;transition-delay:.06s}
+.svc-tags{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:22px}
+.svc-tags span{font-size:14px;padding:7px 14px;border-radius:999px;background:var(--surface);color:var(--text)}
+.proc-card{margin-top:12px;padding:36px 36px 22px;border-radius:24px;background:var(--surface)}
+.proc-text{margin:0;font:500 26px/1.38 var(--sans);letter-spacing:-.01em}
+.pw{color:var(--muted);opacity:.55;transition:color .35s,opacity .35s}
+.pw.on{color:var(--fg);opacity:1}
+.pw-step{display:inline-block;vertical-align:.2em;font-size:12px;font-weight:500;line-height:1;padding:6px 10px;border-radius:999px;color:hsl(var(--h) 70% 45%);background:hsl(var(--h) 80% 55% / .12);opacity:.45;scale:.92;transition:opacity .35s,scale .35s cubic-bezier(.34,1.56,.64,1)}
+:root:not([data-mode="light"]) .pw-step{color:hsl(var(--h) 80% 70%)}
+.pw-step.on{opacity:1;scale:1}
+.proc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+.home-work .tabs{margin-top:4px}
+@media (max-width:640px){.svc-head{grid-template-columns:1fr;gap:12px}.svc h2,.proc h2{font-size:24px}.svc-t{font-size:18px}.svc-row{grid-template-columns:34px 1fr 30px}.svc-body>div{padding-left:42px}.proc-card{padding:24px 20px 18px;border-radius:20px}.proc-foot{font-size:13px;flex-wrap:wrap}.proc-foot span{white-space:nowrap}.proc-text{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.svc-body,.svc-body p,.pw,.pw-step{transition:none}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -1985,15 +2021,14 @@ ${bio()}
       </a>
     </div></div>
     <div class="sections">
-      <section class="block"><div class="head"><p class="label">My work</p><a class="u" href="#work">see all</a></div>
-        <ul class="list">${builds.map(b=>row(b.name,b.meta,"#work/"+b.tab,b.soon)).join("")}</ul></section>
-      <hr class="rule">
+      ${servicesBlock()}
+      ${processBlock()}
       <section class="block"><p class="label">Experience</p>
         <div class="jobs">${jobs.map(j=>`<div class="job"><div class="job-top"><div class="job-line">${coName(j)}<span>${j.when}</span></div><span class="role">${esc(j.role)} <span class="where">· ${esc(j.where)}</span></span></div><p>${esc(j.short)}</p></div>`).join("")}</div></section>
-      ${reel()}
-
+      <section class="block home-work" id="home-work"><p class="label">My work</p>
+        <div class="tabs" role="tablist" data-home-tabs>${tabs.map(([id,l])=>`<button class="tab" role="tab" data-set-tab="${id}" aria-selected="${id===activeTab}">${l}</button>`).join("")}</div></section>
     </div>
-  </div>`;
+  </div><div id="build-grid">${workTab(activeTab)}</div>`;
 },
 about(){
   return `<div class="col">${crumb("About")}
@@ -2233,6 +2268,32 @@ function bentoCell(f){
   const wrapOpen=!live&&f.href?`<a class="fx-link" href="${f.href}"${out?' target="_blank" rel="noopener"':""} aria-label="${esc(f.label)}">`:"", wrapClose=wrapOpen?"</a>":"";
   return `<figure class="bx fx"${live?` data-src="${f.href}?embed" data-name="${esc(f.label)}"`:""}><div class="rf">${wrapOpen}${panel}${wrapClose}<figcaption class="fx-cap"><span><b>${esc(f.label)}</b><i>${esc(f.tag)}</i></span>${go}</figcaption></div></figure>`;
 }
+
+/* ---- Services and How I work (homepage) ---- */
+const SERVICES=[
+ ["Product design (UI/UX)","Web and mobile products that are clear to use and grounded in what the business needs.",["Web apps","Mobile apps","SaaS","Dashboards"]],
+ ["AI product design","Interfaces for AI features people can trust: prompts, agents, streaming answers and the states in between.",["Chat & agents","Prompt UX","Loading & error states"]],
+ ["Design engineering","I take designs from Figma to a live, responsive build, so what ships is what was designed.",["Front-end builds","Interactions & motion","Launch & hosting"]],
+ ["Websites & landing pages","Sites that explain what you do quickly and give visitors a clear next step.",["Landing pages","Marketing sites","Portfolios"]],
+ ["Redesign & UX audit","I find where people get stuck in an existing product and fix it with focused changes.",["UX review","Interface redesign","User journeys"]],
+ ["MVP design","For founders with an early idea: I help shape it into a first version worth putting in front of users.",["Discovery","User flows","Wireframes","High fidelity"]]
+];
+function servicesBlock(){
+  return `<section class="block svc" aria-labelledby="svcH"><div class="svc-head"><div><p class="label">My services</p><h2 id="svcH">What I can help you with</h2></div>
+    <div class="svc-side"><p>I work with founders, startups and product teams to shape new ideas, improve products that already exist, and build them for real.</p><a class="svc-cta" href="${BOOK_URL}">Book a call <span aria-hidden="true">↗</span></a></div></div>
+    <ol class="svc-list">${SERVICES.map(([t,d,tags],i)=>`<li class="svc-item${i===0?" open":""}"><button type="button" class="svc-row" aria-expanded="${i===0}" aria-controls="svc${i}"><span class="svc-n">${String(i+1).padStart(2,"0")}</span><span class="svc-t">${esc(t)}</span><span class="svc-pm" aria-hidden="true"></span></button>
+      <div class="svc-body" id="svc${i}" role="region"><div><p>${esc(d)}</p><div class="svc-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div></li>`).join("")}</ol></section>`;
+}
+const PROCESS=[["Listen","I start by listening: your goals, your users and what already exists."],
+ ["Map","Then we turn what we learn into clear problems, flows and priorities we both agree on."],
+ ["Design","I design in Figma and share early, so there are no surprises at the end."],
+ ["Build","Because I also code, the design becomes a real prototype or build you can click through."],
+ ["Refine","We test it together, I fold every round of feedback back in, and I stay close through launch."]];
+function processBlock(){
+  const words=PROCESS.map(([k,t],i)=>`<span class="pw-step" style="--h:${[205,265,330,25,150][i]}">${k}</span> `+t.split(" ").map(w=>`<span class="pw">${esc(w)}</span>`).join(" ")).join(" ");
+  return `<section class="block proc" aria-labelledby="procH"><div class="svc-head"><div><p class="label">My process</p><h2 id="procH">How I work</h2></div><div class="svc-side"><p>A clear, shared process that keeps you in the loop from the first call to launch day.</p></div></div>
+    <div class="proc-card"><p class="proc-text">${words}</p><div class="proc-foot"><span>First call to launch</span><span>Five steps, one conversation</span></div></div></section>`;
+}
 const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${bentoItems().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="fitgrid">${bentoItems().map(bentoCell).join("")}</div></section>`;
 let reelIO;
 let cardIO;
@@ -2408,7 +2469,7 @@ document.addEventListener("click", e=>{
     activeTab = st.dataset.setTab; document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", b===st));
     moveInd(); sfx.tab();
     const bg=document.getElementById("build-grid"); if(bg){ bg.innerHTML=workTab(activeTab); initVideos(); }
-    history.replaceState({y:0},"","#work/"+activeTab); lastRoute=location.hash;
+    if(!st.closest("[data-home-tabs]")){ history.replaceState({y:0},"","#work/"+activeTab); lastRoute=location.hash; }
     document.querySelectorAll(".grid > *").forEach((c,k)=>{c.classList.remove("rise");c.offsetWidth;c.style.setProperty("--i",k);c.classList.add("rise");});
     return; }
   const em=e.target.closest("[data-copy-email]"); if(em){ copyEmail(em); return; }
@@ -3225,8 +3286,20 @@ function initReveal(){
   rvIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); rvIO.unobserve(e.target); } }),{rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll("#app .bx, #app .pgf, #app .kw-card, #app .nw-board").forEach((el,i)=>{ if(el.getBoundingClientRect().top<innerHeight*.9) return; el.classList.add("rv"); el.style.setProperty("--rvd",(i%2)*90+"ms"); rvIO.observe(el); });
 }
-const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); };
-initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal();
+
+/* services accordion + process words fill in as you scroll */
+document.addEventListener("click",e=>{ const b=e.target.closest(".svc-row"); if(!b) return; const li=b.parentElement, on=!li.classList.contains("open");
+  li.parentElement.querySelectorAll(".svc-item.open").forEach(x=>{ if(x!==li){ x.classList.remove("open"); x.querySelector(".svc-row").setAttribute("aria-expanded","false"); } });
+  li.classList.toggle("open",on); b.setAttribute("aria-expanded",on); });
+let procWords=[], procEl=null, procRaf=0;
+function procFrame(){ procRaf=0; if(!procEl) return; const r=procEl.getBoundingClientRect(), H=innerHeight;
+  const q=clp((H*.82-r.top)/(r.height+H*.35)); const n=Math.round(q*procWords.length);
+  for(let k=0;k<procWords.length;k++) procWords[k].classList.toggle("on",k<n); }
+function initProcess(){ procEl=document.querySelector(".proc-text"); procWords=procEl?[...procEl.querySelectorAll(".pw,.pw-step")]:[];
+  if(procEl&&REDUCE) procWords.forEach(w=>w.classList.add("on")); else procFrame(); }
+addEventListener("scroll",()=>{ if(procEl&&!REDUCE&&!procRaf) procRaf=requestAnimationFrame(procFrame); },{passive:true});
+const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); };
+initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess();
 
 /* ---------- music: a small Now playing card that floats, then settles into the footer; plays through a Spotify embed ---------- */
 const ART=id=>"https://i.scdn.co/image/"+id;
