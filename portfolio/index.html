@@ -1761,7 +1761,7 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
   box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px hsl(var(--h) 55% 80% / .7),0 1px 0 hsl(var(--h) 55% 78%),0 3px 0 hsl(var(--h) 45% 72%),0 12px 18px -10px hsl(var(--h) 60% 35% / .5)}
 :root:not([data-mode="light"]) .pr-node.on .pr-key{color:hsl(var(--h) 85% 78%);background:linear-gradient(180deg,hsl(var(--h) 30% 26%),hsl(var(--h) 35% 17%));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #000,0 12px 18px -10px rgba(0,0,0,.7)}
 .pr-node.on b{color:var(--fg)}
-.proc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+.proc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
 @media (max-width:640px){.proc-card{padding:28px 22px 18px;border-radius:22px}.proc-text{font-size:21px;line-height:1.55}.pw-step{height:26px;font-size:12px;padding:0 10px 0 8px;border-radius:9px}.pw-step svg{width:12px;height:12px}
   .proc-rail{margin-top:32px}.pr-key{width:30px;height:30px;border-radius:9px;font-size:11px}.pr-track{top:18px}.pr-node b{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.pw-step,.pr-key,.pr-track i{transition:none}}
@@ -2421,7 +2421,6 @@ function processBlock(){
   const words=PROCESS.map(([k,t],i)=>`<span class="pw-step" data-step="${i}" style="--h:${PHUE[i]}">${procIco(k)}<span>${k}</span></span> `+t.split(" ").map(w=>`<span class="pw">${esc(w)}</span>`).join(" ")).join(" ");
   return `<section class="block proc wideblock" aria-labelledby="procH">${secHead("#3d8bff","My process","How I work","A clear, shared process that keeps you in the loop from the first call to launch day.","procH")}
     <div class="proc-card"><p class="proc-text">${words}</p>
-      <div class="proc-rail" aria-hidden="true"><div class="pr-track"><i></i></div>${PROCESS.map(([k],i)=>`<div class="pr-node" data-node="${i}" style="--h:${PHUE[i]}"><span class="pr-key">${String(i+1).padStart(2,"0")}</span><b>${k}</b></div>`).join("")}</div>
       <div class="proc-foot"><span>First call to launch</span><span>Five steps, one conversation</span></div></div></section>`;
 }
 const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${bentoItems().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="fitgrid">${bentoItems().map(bentoCell).join("")}</div></section>`;
