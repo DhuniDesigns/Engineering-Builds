@@ -1279,6 +1279,92 @@ body,body *,body *::before,body *::after{font-weight:400!important}
 .sw-tab::after{display:none}
 .sw-bio{margin-top:6px}
 @media (max-width:640px){.sw-panel{padding:10px 16px 16px}.sw-panel::before{width:52%;height:14px;border-top-left-radius:10px}.sw-panel::after{left:calc(52% - 1px);width:30px;height:14px}.sw-tab{padding:0;min-width:0}.sw-bio{margin-top:4px}.sw-item .sw-media{padding-bottom:58px}}
+
+/* ===== intro wall (inspo: baked.design): her work on the inside of a slowly turning cylinder; scroll opens it ===== */
+.wall{position:relative;width:100vw;height:190vh;margin:-128px 0 72px calc(50% - 50vw)}
+.wall-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
+.wall-world{position:absolute;inset:0;perspective:1100px;user-select:none;-webkit-user-select:none}
+.wall-world.grab{cursor:grabbing}
+.wall-card{position:absolute;left:50%;top:50%;border-radius:12px;overflow:hidden;background:var(--surface);visibility:hidden;opacity:0;will-change:transform,opacity;
+  box-shadow:0 0 0 1px rgba(0,0,0,.05),0 18px 40px -22px rgba(0,0,0,.35);-webkit-user-drag:none}
+.wall-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
+.wall-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;pointer-events:none;width:min(560px,86vw)}
+.wall-center img{width:64px;height:64px;border-radius:18px;box-shadow:0 0 0 1px var(--rule),0 12px 28px -14px rgba(0,0,0,.4);margin:0 auto 18px;display:block}
+.wall-center .wn{color:var(--fg);font-size:22px;letter-spacing:-.02em;line-height:1.2;margin:0}
+.wall-center .wr{color:var(--text);font-size:16px;margin:8px 0 0}
+.wall-book,.float-call{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;background:#111;color:#fff;font-size:15px;white-space:nowrap;
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 14px 30px -12px rgba(0,0,0,.55);transition:scale .2s var(--ease-out)}
+:root:not([data-mode="light"]) .wall-book,:root:not([data-mode="light"]) .float-call{background:#fff;color:#0e0e0e}
+.wall-book{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;z-index:3}
+.wall-book:active,.float-call:active{scale:.96}
+@media (hover:hover){.wall-book:hover,.float-call:hover{scale:1.03}}
+.wall-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--text);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--rule);opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+.wall-pause{position:absolute;left:24px;bottom:28px;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;color:var(--fg);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--rule);z-index:3}
+.wall-pause svg{width:12px;height:12px}
+.wall-chip{position:fixed;left:0;top:0;padding:6px 10px;border-radius:999px;background:#111;color:#fff;font-size:12.5px;pointer-events:none;opacity:0;scale:.9;transition:opacity .15s,scale .2s var(--ease-out);z-index:40;white-space:nowrap}
+.wall-chip.on{opacity:1;scale:1}
+html.wall-on .dock,html.wall-on .float-call,html.wall-on .mu{opacity:0!important;pointer-events:none!important}
+@media (max-width:760px){.wall-center .wn{font-size:20px}.wall-pause{left:16px;bottom:20px}.wall-hint{bottom:72px}}
+
+/* floating Book a call: stays put once the intro has opened */
+.float-call{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:26;height:48px;padding:0 22px;transition:opacity .3s,scale .2s var(--ease-out)}
+.float-call svg{display:none;width:20px;height:20px}
+@media (max-width:640px){.float-call{right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:48px;padding:0}.float-call span{display:none}.float-call svg{display:block}}
+
+/* selected works: each project is a page; scrolling peels the top one back from the corner */
+.sw-peel{position:relative;height:calc(var(--n,4) * 70vh + 40vh);width:100vw;margin-left:calc(50% - 50vw);overflow-x:clip}
+.sw-stage{position:sticky;top:var(--st,15vh);width:min(88vw,1040px);margin-inline:calc(50% - min(44vw,520px)) 0}
+.sw-peel .sw-item{position:absolute;left:0;top:0;width:100%}
+.sw-peel .sw-item:first-child{position:relative}
+.sw-flap{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.sw-flap i{position:absolute;left:-100%;top:-100%;width:300%;height:300%}
+.sw-shade{position:absolute;inset:0;border-radius:var(--sw-r);overflow:hidden;pointer-events:none;visibility:hidden}
+.sw-shade i{position:absolute;inset:0}
+.sw-dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.sw-dots b{width:6px;height:6px;border-radius:9px;background:var(--muted);opacity:.5;transition:width .3s var(--ease-out),opacity .3s}
+.sw-dots b.on{width:18px;opacity:1;background:var(--fg)}
+@media (max-width:640px){.sw-stage{width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px) 0}.sw-peel{height:calc(var(--n,4) * 62vh + 40vh)}}
+
+/* music (inspo: mercyasuquo.com): a small Spotify player that opens into a playlist */
+.mu{position:fixed;left:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:26;transition:opacity .3s}
+.mu-pill{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px var(--rule),0 12px 30px -14px rgba(0,0,0,.45)}
+.mu-logo{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:#1ed760;color:#000}
+.mu-logo svg{width:20px;height:20px}
+.mu-txt{display:flex;flex-direction:column;min-width:0;max-width:150px;line-height:1.2}
+.mu-txt b{color:var(--fg);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-txt small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-eq{display:flex;align-items:center;gap:2px;height:14px;margin-inline:2px}
+.mu-eq i{width:3px;height:3px;border-radius:2px;background:#1ed760;opacity:.7}
+.mu.playing .mu-eq i{animation:mu-eq .9s ease-in-out infinite alternate}
+.mu.playing .mu-eq i:nth-child(2){animation-delay:-.3s}.mu.playing .mu-eq i:nth-child(3){animation-delay:-.6s}.mu.playing .mu-eq i:nth-child(4){animation-delay:-.15s}.mu.playing .mu-eq i:nth-child(5){animation-delay:-.45s}
+@keyframes mu-eq{from{height:3px}to{height:14px}}
+.mu-btn{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:var(--fg);flex:none;transition:background-color .2s,scale .15s var(--ease-out)}
+.mu-btn:hover{background:var(--surface)}.mu-btn:active{scale:.92}
+.mu-btn svg{width:16px;height:16px}
+.mu-btn.chev svg{transition:rotate .3s var(--ease-out)}
+.mu.open .mu-btn.chev svg{rotate:180deg}
+.mu-panel{position:absolute;left:0;bottom:calc(100% + 10px);width:340px;display:flex;flex-direction:column;gap:8px;opacity:0;translate:0 8px;scale:.98;transform-origin:bottom left;pointer-events:none;
+  transition:opacity .2s ease,translate .3s var(--ease-out),scale .3s var(--ease-out)}
+.mu.open .mu-panel{opacity:1;translate:0 0;scale:1;pointer-events:auto}
+.mu-box{border-radius:20px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--rule),0 18px 40px -18px rgba(0,0,0,.45);padding:12px}
+.mu-box small.h{display:block;color:var(--muted);font-size:12px;padding:2px 8px 8px}
+.mu-list{list-style:none;margin:0;padding:0}
+.mu-list button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:12px}
+.mu-list button:hover{background:var(--surface)}
+.mu-list .n{width:16px;color:var(--muted);font-size:12px;text-align:center}
+.mu-list .t{display:flex;flex-direction:column;line-height:1.25}
+.mu-list .t b{color:var(--fg);font-size:14px}.mu-list .t span{color:var(--muted);font-size:12.5px}
+.mu-list li.on .t b,.mu-list li.on .n{color:#1ed760}
+.mu-note{font-size:12.5px;color:var(--text);line-height:1.4;padding:10px 12px}
+.mu-note a{color:#1ed760;text-decoration:underline;text-underline-offset:2px}
+.mu-embed{border-radius:12px;overflow:hidden;min-height:80px;background:var(--surface)}
+.mu-embed iframe{display:block;border:0}
+@media (max-width:640px){.mu{left:16px}.mu-pill{padding:0 8px;gap:0}.mu-txt,.mu-eq,.mu-btn.next,.mu-btn.chev{display:none}.mu-pill .mu-logo{display:none}.mu-pill{width:48px;justify-content:center}
+  .mu-panel{width:calc(100vw - 32px)}.mu.playing .mu-pill{box-shadow:0 0 0 2px #1ed760,0 12px 30px -14px rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:reduce){.mu.playing .mu-eq i{animation:none;height:10px}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -1571,7 +1657,7 @@ home(){
     <p class="crumb label" style="margin-top:80px"><span class="hello" id="hello" aria-label="Hello"><span>Hello</span></span></p>
 ${bio()}
     <section class="sw"><div class="sw-head"><p class="label">Selected works</p><div class="sw-nav"><button type="button" class="sw-btn" data-sw="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button><button type="button" class="sw-btn" data-sw="1" aria-label="Next project"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div></section>
-    <div class="sw-rail" id="swRail"><div class="sw-track">
+    <div class="sw-peel" id="swPeel"><div class="sw-stage">
       <a class="sw-item" href="#trim">
         <div class="sw-card">
           <div class="sw-media"><img class="sw-cover" src="img/trim-card.webp" alt="Trim brand cover: the Trim wordmark beside the preview panel and pill"><div class="sw-panel"><b class="sw-tab">Trim</b><span class="sw-bio">Trims your Claude prompt before you send it</span></div></div>
@@ -2428,6 +2514,270 @@ function boot(){
 }
 
 render(); boot();
+</script>
+
+<script>
+(()=>{
+const WALL=[["img/wall/w00.webp",0.625,"Trim","#trim"],["img/wall/w01.webp",0.808,"Trim","#trim"],["img/wall/w02.webp",0.735,"Trim","#trim"],["img/wall/w03.webp",0.625,"Sello","#sello"],["img/wall/w04.webp",0.667,"Sello","#sello"],["img/wall/w05.webp",0.667,"Sello","#sello"],["img/wall/w06.webp",1.700,"Sello","#sello"],["img/wall/w07.webp",0.625,"Pixie","#pixie"],["img/wall/w08.webp",0.621,"Pixie","#pixie"],["img/wall/w09.webp",0.867,"Pixie","#pixie"],["img/wall/w10.webp",0.646,"4AM Club","#4am-club"],["img/wall/w11.webp",0.646,"4AM Club","#4am-club"],["img/wall/w12.webp",0.658,"4AM Club","#4am-club"],["img/wall/w13.webp",0.656,"4AM Club","#4am-club"],["img/wall/w14.webp",1.250,"4AM Club","#4am-club"],["img/wall/w15.webp",0.646,"BFF Journal","#phoenix"],["img/wall/w16.webp",0.979,"BFF Journal","#phoenix"],["img/wall/w17.webp",0.656,"BFF Journal","#phoenix"],["img/wall/w18.webp",0.621,"LVL UP","#lvl-up"],["img/wall/w19.webp",0.658,"LVL UP","#lvl-up"],["img/wall/w20.webp",1.250,"LVL UP","#lvl-up"],["img/wall/w21.webp",0.646,"MatchMind","#matchmind"],["img/wall/w22.webp",0.656,"MatchMind","#matchmind"],["img/wall/w23.webp",0.917,"MatchMind","#matchmind"],["img/wall/w24.webp",0.625,"Arcast","#work/websites"],["img/wall/w25.webp",0.621,"Travel app","#work/playground"],["img/wall/w26.webp",0.671,"Tasks dashboard","#work/playground"],["img/wall/w27.webp",0.681,"Blog app","#work/playground"],["img/wall/w28.webp",1.000,"AOT settings","#work/playground"],["img/wall/w29.webp",1.000,"AOT settings","#work/playground"],["img/wall/w30.webp",0.633,"Ride dispatch","#work/playground"],["img/wall/w31.webp",1.250,"Guild join","#work/playground"],["img/wall/w32.webp",1.699,"Wallet","#work/playground"],["img/wall/w33.webp",0.808,"Wallet card","#work/playground"],["img/wall/w34.webp",0.833,"Download button","#work/playground"],["img/wall/w35.webp",0.833,"Unlock level","#work/playground"],["img/wall/w36.webp",0.669,"Weme","#work/websites"],["img/wall/w37.webp",0.669,"Agency hero","#work/websites"],["img/wall/w38.webp",0.710,"AOT settings","#work/playground"],["img/wall/w39.webp",0.621,"Signature","#work/playground"]];
+/* ===== Book a call, intro wall, peeling selected works and the music player ===== */
+const BOOK_URL = "mailto:"+EMAIL+"?subject="+encodeURIComponent("Let’s book a call");   // swap for a Cal.com or Calendly link when ready
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), smo=e=>e*e*(3-2*e), outCubic=e=>1-Math.pow(1-e,3);
+const isHomeRoute=()=>!location.hash||location.hash==="#"||location.hash==="#home";
+const extLink=(a,url)=>{ a.href=url; if(/^https?:/.test(url)){ a.target="_blank"; a.rel="noopener"; } };
+
+/* floating Book a call */
+const floatCall=document.createElement("a"); floatCall.className="float-call"; extLink(floatCall,BOOK_URL); floatCall.setAttribute("aria-label","Book a call");
+floatCall.innerHTML=`<span>Book a call</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
+document.body.appendChild(floatCall);
+
+/* ---------- intro wall ---------- */
+let WALLX=null;
+function buildWall(){
+  const sec=document.createElement("section"); sec.className="wall"; sec.setAttribute("aria-label","Intro");
+  sec.innerHTML=`<div class="wall-stage"><div class="wall-world" aria-hidden="true"></div>
+    <div class="wall-center"><img src="img/avatar-192.webp?v=3" alt="" width="64" height="64"><p class="wn">Hafsoh Bashar</p><p class="wr">Product designer and design engineer. I make AI products simpler to use and easier to trust.</p></div>
+    <a class="wall-book">Book a call</a>
+    <p class="wall-hint">Move to look around, scroll to open</p>
+    <button class="wall-pause" type="button"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg><span>Pause motion</span></button></div>`;
+  document.body.insertBefore(sec, document.querySelector("header"));
+  const padTop=()=>{ const cs=getComputedStyle(document.body); sec.style.marginTop=-(parseFloat(cs.paddingTop||0)+parseFloat(cs.marginTop||0))+"px"; }; padTop(); addEventListener("resize",padTop);
+  const stage=sec.querySelector(".wall-stage"), world=sec.querySelector(".wall-world"), center=sec.querySelector(".wall-center"),
+        book=sec.querySelector(".wall-book"), hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause");
+  extLink(book,BOOK_URL);
+  const chip=document.createElement("span"); chip.className="wall-chip"; chip.setAttribute("aria-hidden","true"); document.body.appendChild(chip);
+  root.classList.add("wall-on");
+
+  let G, cols=[], cards=[], first=[];
+  function layout(){
+    world.textContent=""; cards=[]; cols=[];
+    const mob=innerWidth<760, k=Math.max(1,innerWidth/1440);
+    G=mob?{W:150,R:560,Z:330,P:760,GAP:22}:{W:Math.round(250*Math.min(k,1.35)),R:Math.round(900*k),Z:Math.round(540*k),P:Math.round(1100*k),GAP:Math.round(34*Math.min(k,1.35))};
+    world.style.perspective=G.P+"px";
+    const n=Math.round(360/((G.W+G.GAP+14)/G.R*180/Math.PI)), len=mob?Math.max(1100,innerHeight*2.4):2300*k, N=WALL.length;
+    for(let c=0;c<n;c++){
+      let y=0,row=0; const list=[];
+      while(y<len){ const it=WALL[(c*5+row*11+c*c)%N], h=Math.round(G.W*it[1]);
+        list.push({it,y,h}); y+=h+G.GAP; row++; }
+      cols.push({phi:360/n*c,L:y,off:(c*173)%400});
+      list.forEach(o=>{
+        const a=document.createElement("a"); a.className="wall-card"; a.href=o.it[3]; a.tabIndex=-1; a.draggable=false;
+        a.style.width=G.W+"px"; a.style.height=o.h+"px";
+        const im=new Image(); im.src=o.it[0]; im.alt=""; im.decoding="async"; im.draggable=false; a.appendChild(im);
+        const card={el:a,col:c,y:o.y,h:o.h,name:o.it[2],shown:false,lift:0,ready:0};
+        const ok=()=>{ card.ready||=performance.now(); };
+        if(im.complete&&im.naturalWidth) im.decode().then(ok,ok); else { im.addEventListener("load",()=>im.decode().then(ok,ok),{once:true}); im.addEventListener("error",ok,{once:true}); }
+        a.addEventListener("pointerenter",e=>{ if(e.pointerType!=="mouse") return; hover=card; chip.textContent=card.name; chip.classList.add("on"); moveChip(e); });
+        a.addEventListener("pointerleave",()=>{ if(hover===card) hover=null; chip.classList.remove("on"); });
+        a.addEventListener("click",e=>{ if(dragged>6) e.preventDefault(); });
+        world.appendChild(a); cards.push(card);
+      });
+    }
+    // the cards nearest the middle decide when the show starts
+    const dist=c=>{ const col=cols[c.col], dx=Math.min(c.col,n-c.col)*(G.W+G.GAP), dy=((c.y+col.off)%col.L+col.L)%col.L-col.L/2+c.h/2; return dx*dx+dy*dy; };
+    first=[...cards].sort((a,b)=>dist(a)-dist(b)).slice(0,mob?8:14);
+  }
+  layout();
+  const moveChip=e=>{ chip.style.transform=`translate(${e.clientX+14}px,${e.clientY+14}px)`; };
+
+  let rot=0, drift=0, spin=1, dragV=0, edge=0, mxT=0, myT=0, mx=0, my=0, mouseT=-1e9, mouseIn=false, hover=null;
+  let dragging=false, dragged=0, lastX=0, axis=0, sx=0, sy=0, touch=false, paused=false;
+  let t0=performance.now(), start=0, last=t0, q=0, wallOn=true, raf=0, alive=true;
+
+  stage.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
+    mx=e.clientX/innerWidth*2-1; const yy=e.clientY/innerHeight*2-1; if(!dragging){ mxT=mx*24; myT=yy; }
+    mouseIn=true; mouseT=performance.now(); if(hover) moveChip(e); });
+  const leave=()=>{ mouseIn=false; mxT=0; myT=0; edge=0; chip.classList.remove("on"); };
+  stage.addEventListener("pointerleave",leave); addEventListener("blur",leave);
+  stage.addEventListener("wheel",e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){ dragV-=e.deltaX*.9; e.preventDefault(); } },{passive:false});
+  world.addEventListener("pointerdown",e=>{ dragging=true; dragged=0; lastX=sx=e.clientX; sy=e.clientY; dragV=0; touch=e.pointerType!=="mouse"; axis=touch?0:1; });
+  world.addEventListener("pointermove",e=>{ if(!dragging) return;
+    if(!axis){ const ax=Math.abs(e.clientX-sx), ay=Math.abs(e.clientY-sy); if(ax+ay<8) return; axis=ax>ay*1.2?1:-1; lastX=e.clientX; }
+    if(axis<0) return;
+    const dx=e.clientX-lastX; lastX=e.clientX; dragged+=Math.abs(dx);
+    if(dragged>6&&!world.hasPointerCapture(e.pointerId)){ try{ world.setPointerCapture(e.pointerId); }catch(_){} world.classList.add("grab"); }
+    rot+=dx*.09; dragV+=(dx*6-dragV)*(touch?.35:1); });
+  const up=()=>{ dragging=false; world.classList.remove("grab"); };
+  world.addEventListener("pointerup",up); world.addEventListener("pointercancel",up);
+  pauseBtn.addEventListener("click",()=>{ paused=!paused; pauseBtn.querySelector("span").textContent=paused?"Play motion":"Pause motion"; });
+  let rz=0; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(alive) layout(); },150); });
+
+  function handoff(on){
+    root.classList.toggle("wall-on",on);
+    if(on||REDUCE) return;
+    const a=book.getBoundingClientRect(), b=floatCall.getBoundingClientRect();
+    if(!a.width||parseFloat(book.style.opacity||0)<.5) return;
+    const dx=(a.left+a.width/2)-(b.left+b.width/2), dy=(a.top+a.height/2)-(b.top+b.height/2);
+    floatCall.animate([{transform:`translate(${dx}px,${dy}px)`,opacity:1,easing:"cubic-bezier(.55,0,.9,.45)"},
+      {transform:"translate(0,0) scale(.94,1.1)",offset:.62,easing:"cubic-bezier(.2,.8,.2,1)"},
+      {transform:"translate(0,3px) scale(1.14,.82)",offset:.74},{transform:"translate(0,-4px) scale(.96,1.05)",offset:.87},{transform:"none",opacity:1}],{duration:720});
+  }
+
+  function frame(now){
+    if(!alive) return;
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    if(!start&&(now-t0>1200||first.every(c=>c.ready))) start=now;
+    const t=start?(now-start)/1000:0;
+    const r=sec.getBoundingClientRect(), H=innerHeight, W=innerWidth;
+    const qt=clp(-r.top/(H*.9)); q=REDUCE||Math.abs(qt-q)<5e-4?qt:q+(qt-q)*(1-Math.exp(-dt/.1));
+    const on=r.bottom>H*.55; if(on!==wallOn){ wallOn=on; handoff(on); }
+    if(r.bottom>0){
+      if(!dragging){ dragV*=Math.pow(.04,dt);
+        const recent=now-mouseT<900; spin+=((hover?0:recent?.35:1)-spin)*(1-Math.pow(.05,dt));
+        const pushing=mouseIn&&now-mouseT>450&&Math.abs(mx)>.78&&!hover;
+        edge+=((pushing?Math.sign(mx)*14*Math.min(1,(Math.abs(mx)-.78)/.2):0)-edge)*(1-Math.pow(.02,dt));
+        rot+=((paused?0:7)*spin+dragV+edge)*dt; }
+      if(!paused) drift+=22*spin*dt;
+      const k=1-Math.pow(4e-4,dt); mxS+=(mxT-mxS)*k; myS+=(myT-myS)*k;
+      world.style.perspectiveOrigin=`50% ${(50+myS*9).toFixed(2)}%`;
+      const o=rot-mxS, py=-myS*70, {R,Z,P}=G, lim=G.W===150?null:1000*R/900;
+      for(let i=0;i<cards.length;i++){
+        const c=cards[i], col=cols[c.col], ang=((col.phi+o)%360+540)%360-180;
+        let vis=Math.abs(ang)<=82&&q<1, op=0;
+        if(vis){
+          const a=ang*Math.PI/180; let x=R*Math.sin(a); const zc=Z-R*Math.cos(a);
+          let y=((c.y+col.off-drift)%col.L+col.L)%col.L-col.L/2+c.h/2+py;
+          if(Math.abs(y)>(lim??col.L/2+200)) vis=false;
+          else{
+            const kk=P/(P-zc), px=x*kk, pyy=y*kk, m=Math.hypot(px,pyy);
+            const dir=m<40?((Math.sin((i+13)*78.233)*43758.5453)%1)*Math.PI*2:Math.atan2(pyy,px);
+            const b=smo(clp((q-Math.min(1,m/900)*.3)/.7));
+            if(b>.995) vis=false;
+            else{
+              const s=Math.abs(ang)/82+Math.abs(y)/1400, p=REDUCE?1:outCubic(clp((t-.1-s*.9)/.9));
+              const push=(Math.max(0,Math.hypot(W,H)/1.7-m)+250)/kk*b;
+              x+=Math.cos(dir)*push; y+=Math.sin(dir)*push;
+              c.lift+=(+(hover===c&&q<.2)-c.lift)*(1-Math.pow(.001,dt));
+              const z=zc-(1-p)*500+160*b+c.lift*70;
+              if(z>P*.7) vis=false;
+              else{ op=p*Math.min(1,(P*.7-z)/250)*(c.ready?clp((now-c.ready)/220):0);
+                c.el.style.transform=`translate3d(${(x-G.W/2).toFixed(1)}px,${(y-c.h/2).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-ang).toFixed(2)}deg)`; }
+            }
+          }
+        }
+        if(vis!==c.shown){ c.shown=vis; c.el.style.visibility=vis?"visible":"hidden"; }
+        if(vis) c.el.style.opacity=op.toFixed(3);
+      }
+      const cc=outCubic(clp((q-.45)/.4));
+      center.style.opacity=cc.toFixed(3); center.style.transform=`translate(-50%,calc(-50% + ${((1-cc)*14).toFixed(1)}px))`;
+      const cr=center.getBoundingClientRect(), sr=stage.getBoundingClientRect(), y1=Math.max(60,cr.bottom-(sr.top+sr.height/2)+44), by=y1*smo(q);
+      book.style.opacity=REDUCE?"1":clp((t-1.2)/.5).toFixed(3);
+      book.style.transform=`translate(-50%,calc(-50% + ${by.toFixed(1)}px))`;
+      hint.style.opacity=t>1.8&&q<.04?"1":"0";
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  let mxS=0, myS=0;
+  raf=requestAnimationFrame(frame);
+
+  WALLX={ remove(){ if(!alive) return; alive=false; cancelAnimationFrame(raf); sec.remove(); chip.remove(); root.classList.remove("wall-on"); WALLX=null; } };
+}
+if(isHomeRoute()&&!REDUCE) buildWall();
+addEventListener("hashchange",()=>{ if(WALLX&&!isHomeRoute()) WALLX.remove(); });
+
+/* ---------- selected works: scroll peels each project back like a page ---------- */
+let peel=null;
+function initPeel(){
+  const host=document.getElementById("swPeel"); if(!host){ peel=null; return; }
+  const stage=host.querySelector(".sw-stage"), items=[...stage.querySelectorAll(".sw-item")], n=items.length;
+  host.style.setProperty("--n",n);
+  const flap=document.createElement("div"); flap.className="sw-flap"; flap.innerHTML="<i></i>";
+  const shade=document.createElement("div"); shade.className="sw-shade"; shade.innerHTML="<i></i>";
+  stage.append(flap,shade);
+  const dots=document.createElement("div"); dots.className="sw-dots"; dots.setAttribute("aria-hidden","true"); dots.innerHTML=items.map(()=>"<b></b>").join(""); host.after(dots);
+  items.forEach((it,k)=>{ it.style.zIndex=2*(n-k); it.addEventListener("focus",()=>peel&&peel.go(k)); });
+  flap.style.zIndex=2*n+2;
+  peel={host,stage,items,n,flap,shade,dots:[...dots.children],idx:-1};
+  peel.go=k=>{ const r=host.getBoundingClientRect(), sh=stage.offsetHeight, span=r.height-sh, top=(innerHeight-sh)/2;
+    const P=.04+.88*k/(n-1); scrollTo({top:scrollY+r.top-top+P*span,behavior:REDUCE?"auto":"smooth"}); };
+  peelFrame();
+}
+// clip a polygon to the half-plane f(p)<=0 (Sutherland–Hodgman, one edge)
+function clipHalf(poly,f){ const out=[]; for(let i=0;i<poly.length;i++){ const a=poly[i], b=poly[(i+1)%poly.length], fa=f(a), fb=f(b);
+  if(fa<=0) out.push(a); if((fa<0&&fb>0)||(fa>0&&fb<0)){ const t=fa/(fa-fb); out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]); } } return out; }
+const poly=(pts,dx=0,dy=0)=>`polygon(${pts.map(p=>`${(p[0]+dx).toFixed(1)}px ${(p[1]+dy).toFixed(1)}px`).join(",")})`;
+function peelFrame(){
+  if(!peel) return;
+  const {host,stage,items,n,flap,shade}=peel;
+  const sh=stage.offsetHeight; host.style.setProperty("--st",Math.max(16,(innerHeight-sh)/2)+"px");
+  const r=host.getBoundingClientRect(), top=Math.max(16,(innerHeight-sh)/2), span=r.height-sh;
+  const P=clp((top-r.top)/span), Q=clp((P-.04)/.88)*(n-1);
+  const idx=Math.min(n-1,Math.round(Q)); if(idx!==peel.idx){ peel.idx=idx; peel.dots.forEach((d,k)=>d.classList.toggle("on",k===idx));
+    document.querySelectorAll(".sw-btn").forEach(b=>b.disabled=(+b.dataset.sw<0?idx<=0:idx>=n-1)); }
+  let active=-1;
+  items.forEach((it,k)=>{ const p=clp(Q-k);
+    if(REDUCE){ it.style.opacity=(1-p).toFixed(3); it.style.visibility=p>=1?"hidden":""; return; }
+    it.style.visibility=p>=1?"hidden":""; if(p>0&&p<1) active=k; else it.style.clipPath=""; });
+  if(REDUCE||active<0||active>=n-1){ flap.style.visibility="hidden"; shade.style.visibility="hidden"; return; }
+  const it=items[active], W=it.offsetWidth, H=it.offsetHeight, e=smo(clp(Q-active));
+  const C=[W,H], Pp=[W-2.15*W*e, H-2.15*H*e-Math.sin(Math.PI*e)*.16*H];
+  const M=[(C[0]+Pp[0])/2,(C[1]+Pp[1])/2]; let nx=C[0]-Pp[0], ny=C[1]-Pp[1]; const nl=Math.hypot(nx,ny)||1; nx/=nl; ny/=nl;
+  const f=p=>(p[0]-M[0])*nx+(p[1]-M[1])*ny, rect=[[0,0],[W,0],[W,H],[0,H]];
+  const kept=clipHalf(rect,f), gone=clipHalf(rect,p=>-f(p)), back=gone.map(p=>{ const d=f(p); return [p[0]-2*d*nx,p[1]-2*d*ny]; });
+  it.style.clipPath=kept.length>2?poly(kept):"polygon(0 0,0 0,0 0)";
+  // shade on the next page, darkest along the fold
+  const ang=Math.atan2(nx,-ny)*180/Math.PI, L=Math.abs(W*nx)+Math.abs(H*ny), s0=((M[0]-W/2)*nx+(M[1]-H/2)*ny)/L+.5;
+  shade.style.zIndex=2*(n-active)-1; shade.style.visibility="visible";
+  const si=shade.firstChild; si.style.clipPath=gone.length>2?poly(gone):"none";
+  si.style.background=`linear-gradient(${ang.toFixed(1)}deg,rgba(0,0,0,${(.34*(1-e*.6)).toFixed(3)}) ${(s0*100).toFixed(2)}%,rgba(0,0,0,0) ${((s0+.22)*100).toFixed(2)}%)`;
+  // the back of the page
+  const light=root.dataset.mode==="light", paper=light?"#f6f5f1":"#262626", crease=light?"#d9d6cc":"#141414", far=light?"#e9e7e0":"#1e1e1e";
+  const L3=L*3, b0=((M[0]-W/2)*-nx+(M[1]-H/2)*-ny)/L3+.5;
+  flap.style.visibility="visible"; flap.style.opacity=(1-smo(clp((e-.72)/.28))).toFixed(3);
+  flap.style.filter=`drop-shadow(${(-nx*14).toFixed(1)}px ${(-ny*14+6).toFixed(1)}px 16px rgba(0,0,0,${light?.18:.45}))`;
+  const fi=flap.firstChild; fi.style.clipPath=back.length>2?poly(back,W,H):"none";
+  fi.style.background=`linear-gradient(${(ang+180).toFixed(1)}deg,${crease} ${(b0*100).toFixed(2)}%,${paper} ${((b0+.012)*100).toFixed(2)}%,${paper} ${((b0+.08)*100).toFixed(2)}%,${far} ${((b0+.2)*100).toFixed(2)}%)`;
+}
+addEventListener("scroll",()=>peelFrame(),{passive:true}); addEventListener("resize",()=>peelFrame());
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".sw-btn"); if(!b||!peel) return; peel.go(clp(peel.idx+ +b.dataset.sw,0,peel.n-1)); });
+const _renderBase=render; render=function(){ _renderBase(); initPeel(); };
+initPeel();
+
+/* ---------- music: a Spotify embed driven by a small pill (inspo: mercyasuquo.com) ---------- */
+const TRACKS=[ ["7hiRlw64LXcHpGAVJ6eUzv","Gratitude","Asake"], ["5u4rozuOBse9MgrAzGspQy","Forgiveness","Asake"], ["5ZtK8XAVnoaGdBXZWCEVCY","Lonely At The Top","Asake"], ["5UwxpuGHkwiojKDaPC5ZNu","Joha","Asake"] ];
+(()=>{
+  const SP=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.82 15.14a.65.65 0 0 1-.9.22c-2.46-1.5-5.56-1.85-9.2-1.01a.66.66 0 0 1-.3-1.28c3.99-.91 7.41-.52 10.18 1.17.31.19.41.59.22.9Zm1.28-2.86a.82.82 0 0 1-1.13.27c-2.82-1.73-7.11-2.23-10.44-1.22a.82.82 0 1 1-.48-1.57c3.8-1.15 8.53-.6 11.78 1.4.39.24.51.74.27 1.12Zm.11-2.98C14.83 8.8 9.27 8.62 6.04 9.6a.98.98 0 1 1-.57-1.88c3.7-1.12 9.86-.9 13.74 1.4a.98.98 0 0 1-1 1.68Z"/></svg>`;
+  const PLAY=`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.66.97 1.17.65l8.1-5.2a.77.77 0 0 0 0-1.3l-8.1-5.2a.77.77 0 0 0-1.17.65Z"/></svg>`;
+  const PAUSE=`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>`;
+  const NEXT=`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 3.3v9.4c0 .55.6.88 1.06.58L10.5 8.6a.7.7 0 0 0 0-1.2L3.56 2.72A.7.7 0 0 0 2.5 3.3Z"/><rect x="11.5" y="2.5" width="2" height="11" rx="1"/></svg>`;
+  const CHEV=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>`;
+  const mu=document.createElement("div"); mu.className="mu";
+  mu.innerHTML=`<div class="mu-panel" id="muPanel"><div class="mu-box"><small class="h">Playlist</small><ol class="mu-list">${TRACKS.map((t,i)=>`<li data-i="${i}"><button type="button"><span class="n">${i+1}</span><span class="t"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></span></button></li>`).join("")}</ol></div>
+    <div class="mu-box mu-note">Hearing 30-second clips? Spotify plays full songs once you’re <a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">logged in to Spotify</a> in this browser.</div>
+    <div class="mu-embed"><div id="muEmbed"></div></div></div>
+    <div class="mu-pill"><span class="mu-logo">${SP}</span><span class="mu-txt"><b class="mu-title"></b><small class="mu-sub">Tap to play</small></span><span class="mu-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <button type="button" class="mu-btn play" aria-label="Play">${PLAY}</button><button type="button" class="mu-btn next" aria-label="Next song">${NEXT}</button><button type="button" class="mu-btn chev" aria-label="Show playlist" aria-expanded="false" aria-controls="muPanel">${CHEV}</button></div>`;
+  document.body.appendChild(mu);
+  const $=s=>mu.querySelector(s), playBtn=$(".play"), chev=$(".chev");
+  let cur=0, ctrl=null, loading=null, playing=false, wantPlay=false, heard=false;
+  const show=()=>{ $(".mu-title").textContent=TRACKS[cur][1]; $(".mu-sub").textContent=playing?TRACKS[cur][2]:"Tap to play";
+    mu.querySelectorAll(".mu-list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===cur));
+    playBtn.innerHTML=playing?PAUSE:PLAY; playBtn.setAttribute("aria-label",playing?"Pause":"Play"); mu.classList.toggle("playing",playing); };
+  show();
+  function api(){ if(ctrl) return Promise.resolve(ctrl); if(loading) return loading;
+    loading=new Promise(res=>{
+      window.onSpotifyIframeApiReady=IFrameAPI=>{ IFrameAPI.createController(document.getElementById("muEmbed"),{uri:"spotify:track:"+TRACKS[cur][0],width:"100%",height:80},c=>{
+        ctrl=c; c.addListener("playback_update",e=>{ heard=true; const p=!e.data.isPaused; if(p!==playing){ playing=p; show(); } });
+        c.addListener("ready",()=>{ if(wantPlay){ wantPlay=false; c.play(); } }); res(c); }); };
+      const s=document.createElement("script"); s.src="https://open.spotify.com/embed/iframe-api/v1"; s.async=true; document.head.appendChild(s); });
+    return loading; }
+  const nudge=()=>setTimeout(()=>{ if(!heard){ mu.classList.add("open"); chev.setAttribute("aria-expanded","true"); } },1800);
+  function play(i){ const same=i===cur; cur=i; show();
+    if(ctrl){ if(same) ctrl.togglePlay(); else { ctrl.loadUri("spotify:track:"+TRACKS[cur][0]); wantPlay=true; setTimeout(()=>{ if(wantPlay){ wantPlay=false; ctrl.play(); } },700); } }
+    else { wantPlay=true; api(); }
+    nudge(); }
+  playBtn.addEventListener("click",()=>play(cur));
+  $(".next").addEventListener("click",()=>play((cur+1)%TRACKS.length));
+  mu.querySelectorAll(".mu-list li").forEach(li=>li.querySelector("button").addEventListener("click",()=>play(+li.dataset.i)));
+  chev.addEventListener("click",()=>{ const o=mu.classList.toggle("open"); chev.setAttribute("aria-expanded",o); if(o) api(); });
+  document.addEventListener("pointerdown",e=>{ if(mu.classList.contains("open")&&!mu.contains(e.target)){ mu.classList.remove("open"); chev.setAttribute("aria-expanded","false"); } });
+  // phones: the pill is just the play button, so a tap opens the playlist as well
+  if(matchMedia("(max-width:640px)").matches) playBtn.addEventListener("click",()=>{ mu.classList.add("open"); chev.setAttribute("aria-expanded","true"); });
+  // load the player quietly once the page has settled, so the first tap plays straight away
+  (window.requestIdleCallback||setTimeout)(()=>setTimeout(api,4000));
+})();
+
+})();
 </script>
 
 </html>
