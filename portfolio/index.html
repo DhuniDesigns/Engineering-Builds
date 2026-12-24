@@ -1589,6 +1589,37 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 @media (hover:none){.pgf.rec .pgf-open{opacity:1;scale:1}}
 .pgf-still.phone video,.pgf-still.phone img{padding:22px 0;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.18))}
 .pgf-still.phone video{border-radius:0}
+/* interactions: a bento of Rauno-style frames (inspo: rauno.me/craft) with a little depth */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:236px;grid-auto-flow:dense;gap:10px}
+.bx{margin:0;min-width:0;position:relative}
+.bx-big{grid-column:span 2;grid-row:span 2}.bx-tall{grid-row:span 2}.bx-wide{grid-column:span 2}
+.rf{position:relative;height:100%;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:14px;background:var(--cf-frame);
+  box-shadow:0 0 0 1px var(--cf-line),inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.04),0 18px 36px -28px rgba(0,0,0,.3);
+  transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:box-shadow .45s var(--ease-out),scale .2s var(--ease-out)}
+:root:not([data-mode="light"]) .rf{box-shadow:0 0 0 1px var(--cf-line),inset 0 1px 0 rgba(255,255,255,.05),0 18px 36px -24px rgba(0,0,0,.7)}
+.bx.hot .rf{box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 14%,transparent),inset 0 1px 0 rgba(255,255,255,.6),0 30px 50px -30px rgba(0,0,0,.42)}
+.rf::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 45%)}
+.bx.hot .rf::before{opacity:1}
+.rf-panel{position:relative;flex:1;min-height:0;display:block;border-radius:10px;overflow:hidden;background:var(--fb,var(--surface));isolation:isolate;aspect-ratio:auto!important}
+.rf-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);pointer-events:none;z-index:4}
+.rf-panel.pgf-panel{background:var(--poster) center/cover,var(--fb)}
+.rf-still img,.rf-still video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:44px 18px 16px;transition:scale .9s var(--ease-out)}
+.rf-still.phone img,.rf-still.phone video{padding:42px 0 12px;filter:drop-shadow(0 16px 22px rgba(0,0,0,.18))}
+.bx.hot .rf-still img,.bx.hot .rf-still video{scale:1.03}
+.rf-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;gap:10px;padding:13px 15px;font-size:13px;line-height:1.2;color:#1b1b1a;pointer-events:none}
+.rf-top span:last-child{color:#7a7973}
+.rf-still.dark .rf-top{color:#f1f1f1}.rf-still.dark .rf-top span:last-child{color:#9b9b9b}
+.rf-bar{flex:none;height:38px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;background:var(--cf-bar);color:var(--cf-bar-fg);font-size:13.5px;transition:background-color .25s,color .25s}
+.rf-bar span{transition:translate .35s var(--ease-out)}
+@media (hover:hover){.rf-bar:hover{background:color-mix(in srgb,var(--cf-bar) 82%,var(--fg) 9%);color:var(--fg)}.rf-bar:hover span{translate:3px 0}}
+.rf-bar:active{scale:.98}
+@media (max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}}
+@media (max-width:640px){.bento{grid-template-columns:1fr;grid-auto-rows:auto;gap:12px}.bx-big,.bx-wide,.bx-tall{grid-column:auto;grid-row:auto}
+  .rf{height:auto}.rf-panel{flex:none}.bx-big .rf-panel{aspect-ratio:1/1!important}.bx-tall .rf-panel{aspect-ratio:4/5!important}.bx-wide .rf-panel,.bx-sq .rf-panel{aspect-ratio:4/3!important}}
+@media (prefers-reduced-motion:reduce){.rf{transform:none}.rf::before{display:none}}
+.rf-panel.pgf-panel .rf-top{background:linear-gradient(color-mix(in srgb,var(--fb) 96%,transparent) 45%,transparent);padding-bottom:26px}
+.rf-panel.pgf-panel.dark .rf-top{color:#f1f1f1}.rf-panel.pgf-panel.dark .rf-top span:last-child{color:#9b9b9b}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -1776,8 +1807,9 @@ const PGX_REC=[["download","Download app","Button morph"],["unlock","Unlock leve
 const OPEN_SVG=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>`;
 const pgPoster=d=>d.startsWith("glass-slider/")?POSTER[{volume:"pgVolume","text-size":"pgTextSize",speed:"pgSpeed"}[d.split("/")[1]]]:d.startsWith("/")?POSTER.aotSettings:`img/pg/${d}.webp`;
 const pgURL=d=>d.startsWith("/")?d:PG_LIVE+d+"/";
+const pgEmbed=d=>d.startsWith("/")?d:PG_LIVE+d+"/?embed";
 function playgroundFrames(){
-  return `<div class="pgx">${PGX.map(([d,n,m])=>`<figure class="pgf" data-src="${pgURL(d)}" data-name="${esc(n)}"><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><span class="pgf-tag">Live demo</span><a class="pgf-open" href="${pgURL(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} in a new tab">${OPEN_SVG}</a></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}
+  return `<div class="pgx">${PGX.map(([d,n,m])=>`<figure class="pgf" data-src="${pgEmbed(d)}" data-name="${esc(n)}"><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><a class="pgf-open" href="${pgURL(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} in a new tab">${OPEN_SVG}</a></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}
   ${PGX_REC.map(([v,n,m])=>`<figure class="pgf rec"><div class="cf"><div class="pgf-panel"><video class="cv" src="${VID[v]}" poster="${POSTER[v]}" muted loop playsinline preload="metadata" aria-label="${esc(n)} recording"></video><span class="pgf-tag">Recording</span></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}</div>`;
 }
 const jobs = [
@@ -2161,14 +2193,25 @@ const kindWords=()=>`<section class="kw" aria-label="What people say about worki
 function homeFrame(f){
   const live=f.href&&f.href.startsWith(PG_LIVE), d=live?f.href.slice(PG_LIVE.length).replace(/\/$/,""):"", out=f.href&&/^https?:/.test(f.href);
   const open=f.href?`<a class="pgf-open" href="${f.href}"${out?' target="_blank" rel="noopener"':""} aria-label="Open ${esc(f.label)}">${OPEN_SVG}</a>`:"";
-  if(live) return `<figure class="pgf" data-src="${f.href}" data-name="${esc(f.label)}"><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><span class="pgf-tag">Live demo</span>${open}</div></div><figcaption><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></figcaption></figure>`;
+  if(live) return `<figure class="pgf" data-src="${f.href}" data-name="${esc(f.label)}"><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div>${open}</div></div><figcaption><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></figcaption></figure>`;
   const media=f.vid?`<video class="cv" src="${VID[f.vid]}" poster="${POSTER[f.vid]}" muted loop playsinline preload="metadata" aria-label="${esc(f.label)} recording"></video>`:`<img src="${f.src||IMG[f.img]}" alt="${esc(f.label)} ${esc(f.tag)}" loading="lazy" draggable="false">`;
   const inner=`<div class="cf"><div class="pgf-panel pgf-still${f.phone?" phone":""}" style="--fb:${f.bg||"var(--lab-bg)"}">${media}${f.href?`<span class="pgf-tag">Case study</span>`:""}${open}</div></div><figcaption><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></figcaption>`;
   return `<figure class="pgf rec">${inner}</figure>`;
 }
-const HOME_PICK=["Subscription flow","Gift box","BFF Journal","Agent composer","Wallet","Boarding pass","LVL UP onboarding","Night journal","MatchMind","Vision board","Ride dispatch","Coffee dial"];
-function homeFrames(){ const all=homeCraft(), seen=new Set(); return HOME_PICK.map(n=>all.find(f=>f.label===n&&!seen.has(f)&&(seen.add(f),1))).filter(Boolean); }
-const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${homeFrames().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="pgx">${homeFrames().map(homeFrame).join("")}</div></section>`;
+/* home: the interactions as a bento of Rauno-style frames. Live demos play inside; stills and recordings link to their case study. */
+const BENTO=[["Gift box","big"],["Subscription flow","tall"],["BFF Journal","wide"],["Download app","sq"],["Night journal","tall"],["Agent composer","big"],
+  ["Wallet","tall"],["MatchMind","wide"],["Boarding pass","tall"],["Unlock level","sq"],["Vision board","big"],["Coffee dial","tall"],["LVL UP","wide"],["LVL UP onboarding","tall"],["Multi-currency wallet","sq"],["Ride dispatch","wide"],["4AM Club","sq"]];
+function bentoItems(){ const all=homeCraft(), seen=new Set(); return BENTO.map(([n,size])=>{ const f=all.find(x=>x.label===n&&!seen.has(x)); if(!f) return null; seen.add(f); return {...f,size}; }).filter(Boolean); }
+function bentoCell(f){
+  const live=f.href&&f.href.startsWith(PG_LIVE), d=live?f.href.slice(PG_LIVE.length).replace(/\/$/,""):"", out=f.href&&/^https?:/.test(f.href);
+  const dark=f.dark||(!f.light&&!f.bg);
+  const top=`<span class="rf-top"><span>${esc(f.label)}</span><span>${esc(f.tag)}</span></span>`;
+  const bar=f.href?`<a class="rf-bar" href="${f.href}"${out?' target="_blank" rel="noopener"':""}>${live?"Open demo":"View project"}<span aria-hidden="true">${out?"↗":"→"}</span></a>`:"";
+  const panel=live?`<span class="rf-panel pgf-panel${dark?" dark":""}" style="--poster:url('${pgPoster(d)}');--fb:${f.bg||"#f4f4f2"}"><span class="pgf-vp"></span>${top}</span>`
+    :`<span class="rf-panel rf-still${f.phone?" phone":""}${dark?" dark":""}" style="--fb:${f.bg||"var(--lab-bg)"}">${f.vid?`<video class="cv" src="${VID[f.vid]}" poster="${POSTER[f.vid]}" muted loop playsinline preload="metadata" aria-label="${esc(f.label)} recording"></video>`:`<img src="${f.src||IMG[f.img]}" alt="${esc(f.label)} ${esc(f.tag)}" loading="lazy" draggable="false">`}${top}</span>`;
+  return `<figure class="bx bx-${f.size}"${live?` data-src="${f.href}?embed" data-name="${esc(f.label)}"`:""}><div class="rf">${panel}${bar}</div></figure>`;
+}
+const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${bentoItems().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="bento">${bentoItems().map(bentoCell).join("")}</div></section>`;
 let reelIO;
 let cardIO;
 function initVideos(){
@@ -3067,9 +3110,9 @@ function initTocRail(){
 let pgxIO=null;
 function initPGX(){
   if(pgxIO){ pgxIO.disconnect(); pgxIO=null; }
-  const figs=[...document.querySelectorAll(".pgf[data-src]")]; if(!figs.length) return;
+  const figs=[...document.querySelectorAll(".pgf[data-src],.bx[data-src]")]; if(!figs.length) return;
   const size=f=>{ const p=f.querySelector(".pgf-panel"), vp=f.querySelector(".pgf-vp"), w=p.clientWidth, h=p.clientHeight; if(!w) return;
-    const VW=w<560?700:1200, s=w/VW; vp.style.width=VW+"px"; vp.style.height=(h/s)+"px"; vp.style.transform=`scale(${s})`; };
+    const s=Math.min(w/700,h/900,1); vp.style.width=(w/s)+"px"; vp.style.height=(h/s)+"px"; vp.style.transform=`scale(${s})`; };
   const mount=f=>{ if(f._ifr) return; size(f); const fr=document.createElement("iframe"); fr.src=f.dataset.src; fr.title=f.dataset.name+" live demo"; fr.setAttribute("scrolling","no");
     fr.setAttribute("allow","clipboard-write"); fr.addEventListener("load",()=>f.classList.add("loaded"),{once:true}); f.querySelector(".pgf-vp").appendChild(fr); f._ifr=fr; };
   const unmount=f=>{ if(!f._ifr) return; f._ifr.remove(); f._ifr=null; f.classList.remove("loaded"); };
@@ -3141,8 +3184,20 @@ function initWall(){
   addEventListener("resize",()=>{ if(nwState===board) center(); });
   nwState=board; center(); load();
 }
-const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); };
-initPeel(); initTocRail(); initPGX(); initWall();
+/* bento frames: tilt toward the pointer with a soft sheen, eased so it feels physical */
+function initBento(){
+  if(REDUCE||!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  document.querySelectorAll(".bx").forEach(bx=>{
+    const rf=bx.querySelector(".rf"); let tx=0,ty=0,x=0,y=0,raf=0;
+    const tick=()=>{ x+=(tx-x)*.14; y+=(ty-y)*.14; rf.style.setProperty("--rx",(y*-5).toFixed(2)+"deg"); rf.style.setProperty("--ry",(x*6).toFixed(2)+"deg");
+      raf=Math.abs(tx-x)+Math.abs(ty-y)>.002?requestAnimationFrame(tick):0; };
+    bx.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return; const r=bx.getBoundingClientRect(); const px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      tx=px-.5; ty=py-.5; rf.style.setProperty("--mx",(px*100).toFixed(1)+"%"); rf.style.setProperty("--my",(py*100).toFixed(1)+"%"); bx.classList.add("hot"); if(!raf) raf=requestAnimationFrame(tick); });
+    bx.addEventListener("pointerleave",()=>{ tx=0; ty=0; bx.classList.remove("hot"); if(!raf) raf=requestAnimationFrame(tick); });
+  });
+}
+const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); };
+initPeel(); initTocRail(); initPGX(); initWall(); initBento();
 
 /* ---------- music: a small Now playing card that floats, then settles into the footer; plays through a Spotify embed ---------- */
 const ART=id=>"https://i.scdn.co/image/"+id;
