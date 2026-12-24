@@ -1669,6 +1669,16 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 .np.swap .np-txt{animation:npSwap .5s cubic-bezier(.22,1,.36,1)}
 @keyframes npSwap{from{opacity:0;transform:translateY(4px);filter:blur(2px)}}
 @media (prefers-reduced-motion:reduce){.np.live .np-sub::before,.np.swap .np-txt{animation:none}}
+/* See my work + Skip intro */
+.see-work{display:inline-flex;align-items:center;gap:6px;align-self:center;margin-left:8px;height:34px;padding:0 14px 0 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:500;line-height:1;white-space:nowrap;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .2s}
+.see-work span{display:inline-block;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.see-work:hover{opacity:.9}.see-work:hover span{transform:translateY(2px)}}
+.see-work:active{transform:scale(.97)}
+.wall-skip{position:absolute;right:24px;bottom:28px;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;color:var(--fg);border:0;cursor:pointer;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--rule);z-index:3;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.wall-skip:active{transform:scale(.96)}
+.links{flex-wrap:wrap;row-gap:12px}.links > a.hl{white-space:nowrap}
+@media (max-width:760px){.wall-skip{right:16px;bottom:20px}.see-work{margin-left:0}}
 /* experience rows, full width */
 .xlist{display:flex;flex-direction:column}
 .xrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:32px;align-items:baseline;padding:30px 0;border-top:1px solid var(--rule)}
@@ -1996,9 +2006,9 @@ function playgroundFrames(){
   ${PGX_REC.map(([v,n,m])=>`<figure class="pgf rec"><div class="cf"><div class="pgf-panel"><video class="cv" src="${VID[v]}" poster="${POSTER[v]}" muted loop playsinline preload="metadata" aria-label="${esc(n)} recording"></video><span class="pgf-tag">Recording</span></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}</div>`;
 }
 const jobs = [
-  {co:"Malkain Designs", url:"https://www.malkain.com", where:"New Jersey, US · Remote", role:"Product Designer", when:"2026",
-   short:"I lead design for client web and mobile products, from first sketch to launch, and prototype them in code so clients test the real thing early.",
-   bullets:["Lead design for client web and mobile products from first sketch to launch, owning flows, UI and the final handoff.","Run discovery with clients: stakeholder interviews, competitor audits and journey maps that shape each brief.","Turn designs into working prototypes in code with Claude and Framer, so clients test the real thing early.","Set up design systems, tokens and theming that keep each product consistent as it grows.","Design micro-interactions and motion that make products feel finished, and document them for engineers.","Work side by side with developers through build, reviewing implementation until it matches the design."]},
+  {co:"Malkain Designs", url:"https://www.malkain.com", where:"New Jersey, US · Remote", role:"Product Designer", when:"Until Nov 2026",
+   short:"I led design for client web and mobile products, from first sketch to launch, and prototyped them in code so clients could test the real thing early.",
+   bullets:["Led design for client web and mobile products from first sketch to launch, owning flows, UI and the final handoff.","Ran discovery with clients: stakeholder interviews, competitor audits and journey maps that shaped each brief.","Turned designs into working prototypes in code with Claude and Framer, so clients could test the real thing early.","Set up design systems, tokens and theming that kept each product consistent as it grew.","Designed micro-interactions and motion that made products feel finished, and documented them for engineers.","Worked side by side with developers through build, reviewing implementation until it matched the design."]},
   {co:"Alphanexttech Agency", where:"Dubai, UAE · Remote", role:"Digital Designer", when:"2024 – 2026",
    short:"I led design for multiple web and mobile products across fintech, AI, wellness and education, and built the design systems behind them.",
    bullets:["Led design for multiple web and mobile products across fintech, AI, wellness and education.","Took products from research and wireframes to high-fidelity UI and clickable prototypes.","Built and maintained design systems and component libraries that cut handoff time for engineers.","Planned and ran usability tests, then turned the findings into clear design changes.","Shaped brand identities and marketing sites for new products at launch.","Mentored junior designers, ran design reviews and set up the team’s Figma file standards."]},
@@ -2017,7 +2027,7 @@ const row = (name, meta, href, soon) => href
   : `<li><div class="row"><span class="name">${esc(name)}</span><span class="meta${soon?" soon":""}">${esc(meta)}</span></div></li>`;
 const crumb = (here,mid) => `<div class="crumb"><a href="#home">Home</a> / ${mid?`<a href="${mid[1]}">${esc(mid[0])}</a> / `:""}<span class="fg">${esc(here)}</span></div>`;
 const dot = `<span class="dot" aria-hidden="true"></span>`;
-const contactLinks = `<span class="links"><a class="hl" style="--c:#3ddc84" href="#resume">Resume</a>${dot}<a class="hl" style="--c:#5b9dff" href="mailto:${EMAIL}" data-mail>Email</a>${dot}<a class="hl book-link" style="--c:#ff8a3d" href="${BOOK_URL}"${/^https?:/.test(BOOK_URL)?' target="_blank" rel="noopener"':""}>Book a call</a></span>`;
+const contactLinks = `<span class="links"><a class="hl" style="--c:#3ddc84" href="#resume">Resume</a>${dot}<a class="hl" style="--c:#5b9dff" href="mailto:${EMAIL}" data-mail>Email</a>${dot}<a class="hl book-link" style="--c:#ff8a3d" href="${BOOK_URL}"${/^https?:/.test(BOOK_URL)?' target="_blank" rel="noopener"':""}>Book a call</a><a class="see-work" href="#work" data-see-work>See my work<span aria-hidden="true">↓</span></a></span>`;
 const lyric = (text,id) => `<span class="sel"${id?` id="${id}"`:""} aria-label="${text}">${[...text].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i}">${ch===" "?"&nbsp;":ch}</span>`).join("")}<i></i><i></i><i></i><i></i></span>`;
 const pin = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`;
 const coName = j => j.url ? `<a class="co" href="${j.url}" target="_blank" rel="noopener">${esc(j.co)}<span aria-hidden="true">↗</span></a>` : `<span class="fg">${esc(j.co)}</span>`;
@@ -3075,11 +3085,13 @@ function buildWall(){
   const sec=document.createElement("section"); sec.className="wall"; sec.setAttribute("aria-label","Intro");
   sec.innerHTML=`<div class="wall-stage"><div class="wall-world" aria-hidden="true"></div>
     <p class="wall-hint">Move to look around, scroll to open</p>
+    <button class="wall-skip" type="button">Skip intro<span aria-hidden="true">↓</span></button>
     <button class="wall-pause" type="button"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg><span>Pause motion</span></button></div>`;
   document.body.insertBefore(sec, document.querySelector("header"));
   const padTop=()=>{ const cs=getComputedStyle(document.body); sec.style.marginTop=-(parseFloat(cs.paddingTop||0)+parseFloat(cs.marginTop||0))+"px"; }; padTop(); addEventListener("resize",padTop);
   const stage=sec.querySelector(".wall-stage"), world=sec.querySelector(".wall-world"),
         hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause");
+  sec.querySelector(".wall-skip").addEventListener("click",()=>scrollTo({top:sec.offsetTop+sec.offsetHeight-8,behavior:REDUCE?"auto":"smooth"}));
   const book=document.createElement("a"); book.className="wall-book"; extLink(book,BOOK_URL); book.innerHTML="<span>Book a call</span>"; document.body.appendChild(book);
   const chip=document.createElement("span"); chip.className="wall-chip"; chip.setAttribute("aria-hidden","true"); document.body.appendChild(chip);
   root.classList.add("wall-on");
@@ -3438,6 +3450,9 @@ function initSvcPV(){ const sec=document.getElementById("services"); if(!sec||!m
   addEventListener("scroll",()=>{ if(on){ on=false; pv.classList.remove("show"); shown=-1; } },{passive:true});
   svcPV={stop(){ cancelAnimationFrame(raf); pv.remove(); }};
 }
+/* See my work: scrolls to Selected works on the homepage; elsewhere it opens My work */
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-see-work]"); if(!a) return; const t=document.querySelector(".sw");
+  if(t){ e.preventDefault(); scrollTo({top:t.getBoundingClientRect().top+scrollY-24,behavior:REDUCE?"auto":"smooth"}); } });
 /* services slide in one by one the first time they come into view */
 window.__afterTab=()=>{ try{ initPGX(); }catch(_){} initFrameBg(); };
 let accIO=null;
