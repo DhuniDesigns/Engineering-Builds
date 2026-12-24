@@ -1645,41 +1645,104 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 .rv.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}}
 
-/* services + process */
-.svc h2,.proc h2{font:500 28px/1.15 var(--sans);color:var(--fg);margin:6px 0 0;letter-spacing:-.01em}
-.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.svc-side p{margin:0;line-height:1.5}
-.svc-cta{display:inline-flex;gap:6px;align-items:center;margin-top:16px;padding:10px 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:500;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .2s}
-.svc-cta:hover{opacity:.88}.svc-cta:active{transform:scale(.97)}
-.svc-list{list-style:none;margin:12px 0 0;padding:0}
-.svc-item{border-bottom:1px solid var(--rule)}
-.svc-row{width:100%;display:grid;grid-template-columns:44px 1fr 32px;align-items:center;gap:8px;padding:20px 0;text-align:left}
-.svc-n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.svc-t{font-size:20px;color:var(--text);transition:color .25s}
-.svc-item.open .svc-t,.svc-row:hover .svc-t{color:var(--fg)}
-.svc-pm{position:relative;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);transition:background-color .25s,border-color .25s}
-.svc-pm::before,.svc-pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--fg);translate:-50% -50%;border-radius:1px;transition:rotate .3s cubic-bezier(.23,1,.32,1)}
-.svc-pm::after{rotate:90deg}
-.svc-item.open .svc-pm::after{rotate:0deg}
-.svc-row:hover .svc-pm{border-color:var(--muted)}
-.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.23,1,.32,1)}
-.svc-body>div{overflow:hidden;padding-left:52px}
-.svc-item.open .svc-body{grid-template-rows:1fr}
-.svc-body p{margin:0 0 14px;line-height:1.5;opacity:0;translate:0 -4px;transition:opacity .3s,translate .3s}
-.svc-item.open .svc-body p{opacity:1;translate:0 0;transition-delay:.06s}
-.svc-tags{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:22px}
-.svc-tags span{font-size:14px;padding:7px 14px;border-radius:999px;background:var(--surface);color:var(--text)}
-.proc-card{margin-top:12px;padding:36px 36px 22px;border-radius:24px;background:var(--surface)}
-.proc-text{margin:0;font:500 26px/1.38 var(--sans);letter-spacing:-.01em}
-.pw{color:var(--muted);opacity:.55;transition:color .35s,opacity .35s}
+/* ===== homepage sections: shared heads + spacing ===== */
+:root{--ease-s:cubic-bezier(.22,1,.36,1);--panel:#e3e3de;--ring:rgba(0,0,0,.06)}
+:root:not([data-mode="light"]){--panel:#171717;--ring:rgba(255,255,255,.06)}
+.view .sections{gap:120px}
+.sw + .sw-peel + .sections, .sw-peel + .sections{margin-top:120px}
+.wideblock{width:min(calc(100vw - 32px),1000px);margin-left:calc(50% - min(50vw - 16px,500px))}
+.sec-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:32px;align-items:end;margin-bottom:40px}
+.exp .sec-head{grid-template-columns:1fr;margin-bottom:12px}
+.eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--d);box-shadow:0 0 0 3px color-mix(in srgb,var(--d) 18%,transparent)}
+.sec-head h2{margin:0;font:500 28px/1.15 var(--sans);color:var(--fg);letter-spacing:-.02em}
+.sec-side p{margin:0;line-height:1.55;color:var(--text)}
+.home-work .sec-head{margin-bottom:20px}
+.home-work .tabs{margin-top:0}
+/* ===== services accordion (Mercy's pattern) ===== */
+.acc{display:flex;flex-direction:column}
+.acc-item{border-top:1px solid var(--rule)}
+.acc-item:first-child{border-top:0}
+.acc-btn{width:100%;display:grid;grid-template-columns:1fr 32px;gap:32px;align-items:center;text-align:left;padding:30px 0;cursor:pointer;transition:padding .55s var(--ease-s)}
+.acc-item:first-child .acc-btn{padding-top:0}
+.acc-item.open .acc-btn{padding-bottom:8px}
+.acc-head{display:grid;grid-template-columns:92px 1fr;align-items:baseline}
+.acc-num{font-weight:500;font-size:14px;line-height:1.5;color:var(--text);font-variant-numeric:tabular-nums}
+.acc-title{font-weight:500;font-size:20px;line-height:1.15;letter-spacing:-.02em;color:var(--fg);transition:transform .45s var(--ease-s),opacity .4s var(--ease-s)}
+.acc-btn:hover .acc-title{transform:translateX(6px)}
+.acc-item:not(.open) .acc-num,.acc-item:not(.open) .acc-title{opacity:.42;transition:opacity .4s var(--ease-s),transform .45s var(--ease-s)}
+.acc-item:not(.open) .acc-btn:hover .acc-num,.acc-item:not(.open) .acc-btn:hover .acc-title{opacity:.78}
+.acc-tog{width:32px;height:32px;border-radius:50%;position:relative;box-shadow:inset 0 0 0 1px var(--rule);transition:transform .45s var(--ease-s),background-color .3s}
+:root:not([data-mode="light"]) .acc-tog{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.acc-tog i{position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;border-radius:2px;background:var(--fg);transition:transform .5s var(--ease-s)}
+.acc-tog i:last-child{transform:rotate(90deg)}
+.acc-item.open .acc-tog{transform:rotate(180deg);background:var(--surface)}
+.acc-item.open .acc-tog i:last-child{transform:rotate(0)}
+.acc-btn:hover .acc-tog{background:var(--surface)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-s)}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-in{overflow:hidden;min-height:0}
+.svc-body{display:grid;grid-template-columns:92px minmax(0,420px) 1fr 32px;align-items:start;padding-bottom:32px}
+.svc-body p{grid-column:2;margin:0;line-height:1.55;color:var(--text);opacity:0;transition:opacity .4s .05s}
+.acc-item.open .svc-body p{opacity:1;transition-delay:.1s}
+.svc-body .tags{grid-column:3;margin-left:70px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;max-width:330px}
+.tag{background:var(--surface);border-radius:50px;padding:8px 16px;font-weight:500;font-size:14px;line-height:1.5;color:var(--text);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--ease-s)}
+.acc-item.open .tag{opacity:1;transform:none;transition-delay:calc(.12s + var(--i) * 50ms)}
+.acc.pre .acc-item{opacity:0;translate:-48px 0}
+.acc.pre.in .acc-item{opacity:1;translate:0 0;transition:opacity .7s var(--ease-s),translate .8s var(--ease-s);transition-delay:calc(var(--sd,0) * 90ms + .1s)}
+@media (max-width:1120px){.svc-body{grid-template-columns:92px 1fr;row-gap:18px}.svc-body .tags{grid-column:2;margin:0;max-width:none}}
+@media (hover:none){.acc-btn:active .acc-head{opacity:.6}}
+/* ===== process ===== */
+.proc-card{padding:44px 48px 24px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ring)}
+.proc-text{margin:0;font:500 30px/1.36 var(--sans);letter-spacing:-.02em;max-width:880px}
+.pw{color:var(--muted);opacity:.5;transition:color .35s,opacity .35s}
 .pw.on{color:var(--fg);opacity:1}
-.pw-step{display:inline-block;vertical-align:.2em;font-size:12px;font-weight:500;line-height:1;padding:6px 10px;border-radius:999px;color:hsl(var(--h) 70% 45%);background:hsl(var(--h) 80% 55% / .12);opacity:.45;scale:.92;transition:opacity .35s,scale .35s cubic-bezier(.34,1.56,.64,1)}
-:root:not([data-mode="light"]) .pw-step{color:hsl(var(--h) 80% 70%)}
+.pw-step{display:inline-block;vertical-align:.25em;font-size:12px;font-weight:500;line-height:1;padding:6px 10px;border-radius:999px;color:hsl(var(--h) 70% 42%);background:hsl(var(--h) 80% 55% / .13);opacity:.45;scale:.92;transition:opacity .35s,scale .4s cubic-bezier(.34,1.56,.64,1)}
+:root:not([data-mode="light"]) .pw-step{color:hsl(var(--h) 80% 72%)}
 .pw-step.on{opacity:1;scale:1}
-.proc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
-.home-work .tabs{margin-top:4px}
-@media (max-width:640px){.svc-head{grid-template-columns:1fr;gap:12px}.svc h2,.proc h2{font-size:24px}.svc-t{font-size:18px}.svc-row{grid-template-columns:34px 1fr 30px}.svc-body>div{padding-left:42px}.proc-card{padding:24px 20px 18px;border-radius:20px}.proc-foot{font-size:13px;flex-wrap:wrap}.proc-foot span{white-space:nowrap}.proc-text{font-size:20px}}
-@media (prefers-reduced-motion:reduce){.svc-body,.svc-body p,.pw,.pw-step{transition:none}}
+.proc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+/* ===== frames: one system for Websites, Apps and Playground ===== */
+#build-grid .grid.wide,#build-grid .pgx{width:min(calc(100vw - 32px),1000px);margin:28px 0 0 calc(50% - min(50vw - 16px,500px));display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid.wide a.card,.pgx .pgf{height:auto;display:flex;flex-direction:column;padding:8px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ring);transition:transform .45s var(--ease-s),box-shadow .45s var(--ease-s);margin:0}
+.grid.wide a.card .card-media,.pgx .pgf .pgf-panel{position:relative;inset:auto;aspect-ratio:16/11;border-radius:16px;overflow:hidden;display:block;background:var(--fb,var(--panel))}
+.grid.wide a.card .card-media{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--panel) 55%,#fff 45%),var(--panel));box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+:root:not([data-mode="light"]) .grid.wide a.card .card-media{background:radial-gradient(120% 90% at 50% 0%,#202020,var(--panel))}
+.grid.wide a.card .card-media > img,.grid.wide a.card .card-media > video.cv,.grid.wide a.card .card-media > .pv-art{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;max-width:calc(100% - 64px);max-height:calc(100% - 56px);width:auto;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 4px rgba(0,0,0,.05),0 18px 36px -14px rgba(0,0,0,.28);transition:scale .6s var(--ease-s),box-shadow .6s var(--ease-s)}
+.grid.wide a.card .card-media > img.tp{box-shadow:none!important;border-radius:0!important;filter:drop-shadow(0 16px 24px rgba(0,0,0,.22))}
+.grid.wide a.card .row,.pgx .pgf figcaption{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 10px 6px;flex-direction:row}
+.grid.wide a.card .row .name,.pgx .pgf figcaption b{color:var(--fg);font-size:15px;font-weight:500;letter-spacing:-.01em}
+.grid.wide a.card .row .meta,.pgx .pgf figcaption span{color:var(--muted);font-size:14px}
+.pgx .pgf .cf{padding:0;background:none;box-shadow:none;border-radius:16px}
+.pgx .pgf .pgf-panel{background:var(--fb,var(--panel))}
+.pgx .pgf .pgf-panel::after{box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.pgx .pgf .pgf-vp{top:0}
+.pgx .pgf.rec .pgf-panel video{object-fit:contain;background:var(--fb,var(--panel))}
+@media (hover:hover){
+  .grid.wide a.card:hover,.pgx .pgf:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--ring),0 24px 40px -28px rgba(0,0,0,.35)}
+  .grid.wide a.card:hover .card-media > img,.grid.wide a.card:hover .card-media > video.cv{scale:1.03;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 4px 8px rgba(0,0,0,.06),0 28px 48px -16px rgba(0,0,0,.34)}
+}
+.grid.wide a.card:active{transform:scale(.985);transition-duration:.16s}
+@media (max-width:760px){
+  #build-grid .grid.wide,#build-grid .pgx{grid-template-columns:1fr;gap:14px;margin-top:20px}
+  .grid.wide a.card,.pgx .pgf{border-radius:22px;padding:7px}
+  .grid.wide a.card .card-media,.pgx .pgf .pgf-panel{border-radius:15px}
+  .pgx .pgf .pgf-panel{aspect-ratio:1/1}
+  .grid.wide a.card .card-media > img,.grid.wide a.card .card-media > video.cv{max-width:calc(100% - 36px);max-height:calc(100% - 36px)}
+}
+@media (max-width:640px){
+  .view .sections{gap:80px}
+  .sw-peel + .sections{margin-top:80px}
+  .sec-head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
+  .sec-head h2{font-size:24px}
+  .acc-head,.svc-body{grid-template-columns:48px 1fr}
+  .acc-btn{gap:16px;padding:24px 0}
+  .acc-title{font-size:18px}
+  .proc-card{padding:26px 22px 18px;border-radius:22px}
+  .proc-text{font-size:21px}
+  .proc-foot{font-size:13px;flex-wrap:wrap}.proc-foot span{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.acc-btn,.acc-title,.acc-tog,.acc-tog i,.acc-body,.svc-body p,.tag,.pw,.pw-step,.grid.wide a.card,.pgx .pgf{transition:none!important}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2023,9 +2086,9 @@ ${bio()}
     <div class="sections">
       ${servicesBlock()}
       ${processBlock()}
-      <section class="block"><p class="label">Experience</p>
+      <section class="block exp">${secHead("#22b07d","Experience","Where I've worked")}
         <div class="jobs">${jobs.map(j=>`<div class="job"><div class="job-top"><div class="job-line">${coName(j)}<span>${j.when}</span></div><span class="role">${esc(j.role)} <span class="where">· ${esc(j.where)}</span></span></div><p>${esc(j.short)}</p></div>`).join("")}</div></section>
-      <section class="block home-work" id="home-work"><p class="label">My work</p>
+      <section class="block home-work wideblock" id="home-work">${secHead("#c86bff","My work","Things I've designed and built")}
         <div class="tabs" role="tablist" data-home-tabs>${tabs.map(([id,l])=>`<button class="tab" role="tab" data-set-tab="${id}" aria-selected="${id===activeTab}">${l}</button>`).join("")}</div></section>
     </div>
   </div><div id="build-grid">${workTab(activeTab)}</div>`;
@@ -2271,27 +2334,28 @@ function bentoCell(f){
 
 /* ---- Services and How I work (homepage) ---- */
 const SERVICES=[
- ["Product design (UI/UX)","Web and mobile products that are clear to use and grounded in what the business needs.",["Web apps","Mobile apps","SaaS","Dashboards"]],
- ["AI product design","Interfaces for AI features people can trust: prompts, agents, streaming answers and the states in between.",["Chat & agents","Prompt UX","Loading & error states"]],
- ["Design engineering","I take designs from Figma to a live, responsive build, so what ships is what was designed.",["Front-end builds","Interactions & motion","Launch & hosting"]],
- ["Websites & landing pages","Sites that explain what you do quickly and give visitors a clear next step.",["Landing pages","Marketing sites","Portfolios"]],
- ["Redesign & UX audit","I find where people get stuck in an existing product and fix it with focused changes.",["UX review","Interface redesign","User journeys"]],
- ["MVP design","For founders with an early idea: I help shape it into a first version worth putting in front of users.",["Discovery","User flows","Wireframes","High fidelity"]]
+ ["Product design (UI/UX)","Web and mobile products, from the first flow to the final screen. I've designed for fintech, AI, wellness and education teams in the US and UAE.",["Web apps","Mobile apps","SaaS","Dashboards"]],
+ ["AI and agent interfaces","AI features people can follow and trust: what the AI is doing, what it got wrong, and how to put it right.",["Chat & agents","Streaming & states","Prompt UX"]],
+ ["Design engineering","I build what I design with Claude and Framer, so you test real interactions instead of static frames, and launch exactly what was designed.",["Coded prototypes","Website builds","Launch & hosting"]],
+ ["Websites & landing pages","Sites that say what you do in a few seconds and give visitors one clear next step.",["Landing pages","Marketing sites","Product launches"]],
+ ["Design systems","Components, tokens and theming that keep a product consistent as it grows, and make handoff easier for engineers.",["Components","Design tokens","Light & dark themes"]],
+ ["Motion & micro-interactions","Small moments of feedback that make a product feel finished: loading, success, errors and the moves between screens.",["Micro-interactions","Transitions","Motion specs"]],
+ ["Redesign & UX audit","I find where people get stuck in a product you already have, and fix it with focused changes instead of a rebuild.",["UX review","Interface redesign","User journeys"]]
 ];
+const secHead=(dot,label,title,side="",id="")=>`<div class="sec-head"><div><p class="eyebrow"><span class="dot" style="--d:${dot}" aria-hidden="true"></span>${label}</p><h2${id?` id="${id}"`:""}>${title}</h2></div>${side?`<div class="sec-side"><p>${side}</p></div>`:""}</div>`;
 function servicesBlock(){
-  return `<section class="block svc" aria-labelledby="svcH"><div class="svc-head"><div><p class="label">My services</p><h2 id="svcH">What I can help you with</h2></div>
-    <div class="svc-side"><p>I work with founders, startups and product teams to shape new ideas, improve products that already exist, and build them for real.</p><a class="svc-cta" href="${BOOK_URL}">Book a call <span aria-hidden="true">↗</span></a></div></div>
-    <ol class="svc-list">${SERVICES.map(([t,d,tags],i)=>`<li class="svc-item${i===0?" open":""}"><button type="button" class="svc-row" aria-expanded="${i===0}" aria-controls="svc${i}"><span class="svc-n">${String(i+1).padStart(2,"0")}</span><span class="svc-t">${esc(t)}</span><span class="svc-pm" aria-hidden="true"></span></button>
-      <div class="svc-body" id="svc${i}" role="region"><div><p>${esc(d)}</p><div class="svc-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div></li>`).join("")}</ol></section>`;
+  return `<section class="block svc wideblock" id="services" aria-labelledby="svcH">${secHead("#ff8a3d","My services","What I can help you with","I work with founders, startups and product teams. I design products people find easy to use, and I can build them too, so what ships matches what was designed.","svcH")}
+    <div class="acc">${SERVICES.map(([t,d,tags],i)=>`<div class="acc-item${i===0?" open":""}" style="--sd:${i}"><button type="button" class="acc-btn" aria-expanded="${i===0}" aria-controls="svc${i}"><span class="acc-head"><span class="acc-num">${String(i+1).padStart(2,"0")}</span><span class="acc-title">${esc(t)}</span></span><span class="acc-tog" aria-hidden="true"><i></i><i></i></span></button>
+      <div class="acc-body" id="svc${i}" role="region" aria-label="${esc(t)}"><div class="acc-in"><div class="svc-body"><p>${esc(d)}</p><div class="tags">${tags.map((x,k)=>`<span class="tag" style="--i:${k}">${esc(x)}</span>`).join("")}</div></div></div></div></div>`).join("")}</div></section>`;
 }
 const PROCESS=[["Listen","I start by listening: your goals, your users and what already exists."],
  ["Map","Then we turn what we learn into clear problems, flows and priorities we both agree on."],
- ["Design","I design in Figma and share early, so there are no surprises at the end."],
- ["Build","Because I also code, the design becomes a real prototype or build you can click through."],
- ["Refine","We test it together, I fold every round of feedback back in, and I stay close through launch."]];
+ ["Design","I design in Figma and share early, so nothing surprises you at the end."],
+ ["Build","Because I also code, the design becomes a real prototype you can click through."],
+ ["Refine","We test it together, every round of feedback goes back in, and I stay close through launch."]];
 function processBlock(){
   const words=PROCESS.map(([k,t],i)=>`<span class="pw-step" style="--h:${[205,265,330,25,150][i]}">${k}</span> `+t.split(" ").map(w=>`<span class="pw">${esc(w)}</span>`).join(" ")).join(" ");
-  return `<section class="block proc" aria-labelledby="procH"><div class="svc-head"><div><p class="label">My process</p><h2 id="procH">How I work</h2></div><div class="svc-side"><p>A clear, shared process that keeps you in the loop from the first call to launch day.</p></div></div>
+  return `<section class="block proc wideblock" aria-labelledby="procH">${secHead("#3d8bff","My process","How I work","A clear, shared process that keeps you in the loop from the first call to launch day.","procH")}
     <div class="proc-card"><p class="proc-text">${words}</p><div class="proc-foot"><span>First call to launch</span><span>Five steps, one conversation</span></div></div></section>`;
 }
 const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${bentoItems().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="fitgrid">${bentoItems().map(bentoCell).join("")}</div></section>`;
@@ -2468,7 +2532,7 @@ document.addEventListener("click", e=>{
   if(st){ if(st.getAttribute("aria-selected")==="true") return;
     activeTab = st.dataset.setTab; document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", b===st));
     moveInd(); sfx.tab();
-    const bg=document.getElementById("build-grid"); if(bg){ bg.innerHTML=workTab(activeTab); initVideos(); }
+    const bg=document.getElementById("build-grid"); if(bg){ bg.innerHTML=workTab(activeTab); initVideos(); if(window.__afterTab) window.__afterTab(); }
     if(!st.closest("[data-home-tabs]")){ history.replaceState({y:0},"","#work/"+activeTab); lastRoute=location.hash; }
     document.querySelectorAll(".grid > *").forEach((c,k)=>{c.classList.remove("rise");c.offsetWidth;c.style.setProperty("--i",k);c.classList.add("rise");});
     return; }
@@ -3195,7 +3259,7 @@ function initPGX(){
   if(pgxIO){ pgxIO.disconnect(); pgxIO=null; }
   const figs=[...document.querySelectorAll(".pgf[data-src],.bx[data-src]")]; if(!figs.length) return;
   const size=f=>{ const p=f.querySelector(".pgf-panel"), vp=f.querySelector(".pgf-vp"), w=p.clientWidth, h=p.clientHeight; if(!w) return;
-    const s=Math.min(w/720,h/1100,1); vp.style.width=(w/s)+"px"; vp.style.height=(h/s)+"px"; vp.style.transform=`scale(${s})`; };
+    const s=Math.min(w/720,h/1100,1), vw=Math.min(w/s,p.classList.contains("dark")?1100:1e9); vp.style.width=vw+"px"; vp.style.height=(h/s)+"px"; vp.style.left=((w-vw*s)/2)+"px"; vp.style.transform=`scale(${s})`; };
   const mount=f=>{ if(f._ifr) return; size(f); const fr=document.createElement("iframe"); fr.src=f.dataset.src; fr.title=f.dataset.name+" live demo"; fr.setAttribute("scrolling","no");
     fr.setAttribute("allow","clipboard-write"); fr.addEventListener("load",()=>f.classList.add("loaded"),{once:true}); f.querySelector(".pgf-vp").appendChild(fr); f._ifr=fr; };
   const unmount=f=>{ if(!f._ifr) return; f._ifr.remove(); f._ifr=null; f.classList.remove("loaded"); };
@@ -3288,9 +3352,22 @@ function initReveal(){
 }
 
 /* services accordion + process words fill in as you scroll */
-document.addEventListener("click",e=>{ const b=e.target.closest(".svc-row"); if(!b) return; const li=b.parentElement, on=!li.classList.contains("open");
-  li.parentElement.querySelectorAll(".svc-item.open").forEach(x=>{ if(x!==li){ x.classList.remove("open"); x.querySelector(".svc-row").setAttribute("aria-expanded","false"); } });
+document.addEventListener("click",e=>{ const b=e.target.closest(".acc-btn"); if(!b) return; const li=b.parentElement, on=!li.classList.contains("open");
+  li.parentElement.querySelectorAll(".acc-item.open").forEach(x=>{ if(x!==li){ x.classList.remove("open"); x.querySelector(".acc-btn").setAttribute("aria-expanded","false"); } });
   li.classList.toggle("open",on); b.setAttribute("aria-expanded",on); });
+/* services slide in one by one the first time they come into view */
+window.__afterTab=()=>{ try{ initPGX(); }catch(_){} initFrameBg(); };
+let accIO=null;
+function initAcc(){ const a=document.querySelector("#services .acc"); if(!a) return; if(REDUCE){ a.classList.add("in"); return; }
+  if(a.getBoundingClientRect().top<innerHeight*.85){ a.classList.add("in"); return; }
+  a.classList.add("pre"); accIO&&accIO.disconnect(); accIO=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ a.classList.add("in"); accIO.disconnect(); } },{rootMargin:"0px 0px -15% 0px"}); accIO.observe(a); }
+/* frames take their background from the design inside, so edges blend */
+const fbCache={};
+function fbOf(src,cb){ if(fbCache[src]) return cb(fbCache[src]); const im=new Image(); im.onload=()=>{ try{ const c=document.createElement("canvas"); c.width=c.height=16; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0,16,16); const d=x.getImageData(0,0,16,16).data;
+    let r=0,g=0,b=0,n=0; for(const [px,py] of [[0,0],[15,0],[0,15],[15,15],[8,0],[0,8],[15,8]]){ const k=(py*16+px)*4; r+=d[k];g+=d[k+1];b+=d[k+2];n++; }
+    const v=`rgb(${r/n|0},${g/n|0},${b/n|0})`; fbCache[src]=v; cb(v); }catch(_){} }; im.src=src; }
+function initFrameBg(){ document.querySelectorAll(".pgf .pgf-panel").forEach(p=>{ const m=(p.getAttribute("style")||"").match(/url\('([^']+)'\)/); const v=p.querySelector("video"); const src=m?m[1]:(v&&v.getAttribute("poster")); if(!src) return;
+    fbOf(src,c=>{ p.style.setProperty("--fb",c); const [r,g,b]=c.match(/\d+/g).map(Number); p.classList.toggle("dark",(r*299+g*587+b*114)/1000<110); window.dispatchEvent(new Event("resize")); }); }); }
 let procWords=[], procEl=null, procRaf=0;
 function procFrame(){ procRaf=0; if(!procEl) return; const r=procEl.getBoundingClientRect(), H=innerHeight;
   const q=clp((H*.82-r.top)/(r.height+H*.35)); const n=Math.round(q*procWords.length);
@@ -3298,8 +3375,8 @@ function procFrame(){ procRaf=0; if(!procEl) return; const r=procEl.getBoundingC
 function initProcess(){ procEl=document.querySelector(".proc-text"); procWords=procEl?[...procEl.querySelectorAll(".pw,.pw-step")]:[];
   if(procEl&&REDUCE) procWords.forEach(w=>w.classList.add("on")); else procFrame(); }
 addEventListener("scroll",()=>{ if(procEl&&!REDUCE&&!procRaf) procRaf=requestAnimationFrame(procFrame); },{passive:true});
-const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); };
-initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess();
+const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); initAcc(); initFrameBg(); };
+initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); initAcc(); initFrameBg();
 
 /* ---------- music: a small Now playing card that floats, then settles into the footer; plays through a Spotify embed ---------- */
 const ART=id=>"https://i.scdn.co/image/"+id;
