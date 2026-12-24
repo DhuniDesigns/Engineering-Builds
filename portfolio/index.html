@@ -1663,6 +1663,12 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 /* music: just the player card, no tray underneath */
 .np-tray,.np-panel{display:none!important}
 .np-card{background:var(--np-top)}
+/* music card: live state */
+.np.live .np-sub::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#1ed760;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 rgba(30,215,96,.5);animation:npLive 1.8s ease-out infinite}
+@keyframes npLive{0%{box-shadow:0 0 0 0 rgba(30,215,96,.45)}70%,100%{box-shadow:0 0 0 6px rgba(30,215,96,0)}}
+.np.swap .np-txt{animation:npSwap .5s cubic-bezier(.22,1,.36,1)}
+@keyframes npSwap{from{opacity:0;transform:translateY(4px);filter:blur(2px)}}
+@media (prefers-reduced-motion:reduce){.np.live .np-sub::before,.np.swap .np-txt{animation:none}}
 /* experience rows, full width */
 .xlist{display:flex;flex-direction:column}
 .xrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:32px;align-items:baseline;padding:30px 0;border-top:1px solid var(--rule)}
@@ -3399,7 +3405,7 @@ initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); ini
 
 /* ---------- music: a small Now playing card that floats, then settles into the footer; plays through a Spotify embed ---------- */
 const ART=id=>"https://i.scdn.co/image/"+id;
-const TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"2026",art:ART("ab67616d00001e02d9cd09fb89c473c2e6ce70b1")},
+let TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"2026",art:ART("ab67616d00001e02d9cd09fb89c473c2e6ce70b1")},
   {id:"5u4rozuOBse9MgrAzGspQy",t:"Forgiveness",a:"Asake",al:"M$NEY",y:"2026",art:ART("ab67616d00001e02d9cd09fb89c473c2e6ce70b1")},
   {id:"5ZtK8XAVnoaGdBXZWCEVCY",t:"Lonely At The Top",a:"Asake",al:"Work Of Art",y:"2023",art:ART("ab67616d00001e027e2b5827ffc185e44c3e6ef0")},
   {id:"5UwxpuGHkwiojKDaPC5ZNu",t:"Joha",a:"Asake",al:"Mr. Money With The Vibe",y:"2022",art:ART("ab67616d00001e021ee6732ccb8f07bd15b33beb")} ];
@@ -3423,9 +3429,10 @@ const TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y
       <span class="np-prog" aria-hidden="true"><i></i></span></div></div>`;
   document.body.appendChild(np);
   const $=s=>np.querySelector(s), playBtn=$(".np-play"), listBtn=$(".list"), prog=$(".np-prog");
-  let cur=0, ctrl=null, loading=null, playing=false, wantPlay=false, heard=false;
+  let cur=0, ctrl=null, loading=null, playing=false, wantPlay=false, heard=false, loadedId=null, live=null;
   const show=()=>{ const t=TRACKS[cur];
-    $(".np-title").textContent=t.t; $(".np-sub").textContent=`${t.a} · ${playing?"Now playing":heard?"Paused":"Tap to play"}`;
+    const status=playing?"Now playing":heard?"Paused":(live&&cur===0)?(live.nowPlaying?"Hafsoh's listening now":"Hafsoh last played"):"Tap to play";
+    $(".np-title").textContent=t.t; $(".np-sub").textContent=`${t.a} · ${status}`; np.classList.toggle("live",!!(live&&live.nowPlaying&&cur===0&&!playing));
     $(".np-meta").innerHTML=`<b>${esc(t.al)}</b> · ${t.y}`;
     np.style.setProperty("--art",`url("${t.art}")`);
     np.querySelectorAll(".np-list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===cur));
@@ -3433,7 +3440,7 @@ const TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y
   show();
   function api(){ if(ctrl) return Promise.resolve(ctrl); if(loading) return loading;
     loading=new Promise(res=>{
-      window.onSpotifyIframeApiReady=IFrameAPI=>{ IFrameAPI.createController(document.getElementById("npEmbed"),{uri:"spotify:track:"+TRACKS[cur].id,width:"100%",height:80},c=>{
+      window.onSpotifyIframeApiReady=IFrameAPI=>{ IFrameAPI.createController(document.getElementById("npEmbed"),{uri:"spotify:track:"+TRACKS[cur].id,width:"100%",height:80},c=>{ loadedId=TRACKS[cur].id;
         ctrl=c; c.addListener("playback_update",e=>{ heard=true; np.classList.add("started");
           const d=e.data, p=!d.isPaused; if(d.duration) prog.style.setProperty("--p",(d.position/d.duration).toFixed(4));
           if(p!==playing){ playing=p; show(); } });
@@ -3442,8 +3449,8 @@ const TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y
     return loading; }
   const open=o=>{ np.classList.toggle("open",o); listBtn.setAttribute("aria-expanded",o); if(o) api(); };
   const nudge=()=>setTimeout(()=>{ if(!heard) open(true); },1800);
-  function play(i){ const same=i===cur; cur=i; prog.style.setProperty("--p",0); show();
-    if(ctrl){ if(same) ctrl.togglePlay(); else { ctrl.loadUri("spotify:track:"+TRACKS[cur].id); wantPlay=true; setTimeout(()=>{ if(wantPlay){ wantPlay=false; ctrl.play(); } },700); } }
+  function play(i){ cur=i; const same=ctrl&&loadedId===TRACKS[cur].id; if(!same) prog.style.setProperty("--p",0); show();
+    if(ctrl){ if(same) ctrl.togglePlay(); else { loadedId=TRACKS[cur].id; ctrl.loadUri("spotify:track:"+TRACKS[cur].id); wantPlay=true; setTimeout(()=>{ if(wantPlay){ wantPlay=false; ctrl.play(); } },700); } }
     else { wantPlay=true; api(); }
     nudge(); }
   playBtn.addEventListener("click",e=>{ e.stopPropagation(); play(cur); if(!np.classList.contains("docked")&&matchMedia("(max-width:640px)").matches) open(true); });
@@ -3454,6 +3461,17 @@ const TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y
   document.addEventListener("pointerdown",e=>{ if(np.classList.contains("open")&&!np.contains(e.target)) open(false); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&np.classList.contains("open")){ open(false); listBtn.focus(); } });
   (window.requestIdleCallback||setTimeout)(()=>setTimeout(api,4000));
+  // live: what Hafsoh is playing on Spotify right now (or last played), checked every 45s; never interrupts a visitor who's listening
+  const LIVE_URL=/claudeusercontent|claude\.ai|localhost/.test(location.host)?"":"/api/now-playing";
+  async function pull(){ if(!LIVE_URL||document.hidden) return;
+    try{ const r=await fetch(LIVE_URL,{cache:"no-store"}); if(r.status!==200) return; const d=await r.json(); if(!d||!d.track||!d.track.id) return;
+      const busy=playing||wantPlay; live=d;
+      if(busy){ show(); return; }
+      const list=[d.track,...(d.recent||[])].filter(t=>t.id).map(t=>({id:t.id,t:t.t,a:t.a,al:t.al,y:t.y,art:t.art||TRACKS[0].art}));
+      const changed=list.map(t=>t.id).join()!==TRACKS.map(t=>t.id).join();
+      TRACKS=list; cur=0; if(changed){ np.classList.add("swap"); setTimeout(()=>np.classList.remove("swap"),500); }
+      show(); }catch(_){} }
+  pull(); setInterval(pull,45000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); });
 
   // floating while you read; settles into the footer, where the old player lived, once you reach it
   const foot=document.querySelector("footer"), slot=document.createElement("div"); slot.className="np-slot"; foot.insertBefore(slot,foot.firstChild);
