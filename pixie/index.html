@@ -572,6 +572,27 @@ input,textarea{caret-color:#F0237E}
 @media (max-width:980px){.em-in{grid-template-columns:minmax(0,1fr);margin:0 auto}.deck{width:min(100%,380px)}.em-r{margin-top:14px}}
 @media (max-width:700px){.em-in{padding:28px 20px 40px}.deck{aspect-ratio:auto;max-height:none}.kc3[data-pos="0"]{position:relative}}
 @media (prefers-reduced-motion:reduce){.kc3,.kc3 > *,.kc3-scale i,.deck-peek{transition:none}}
+
+/* home: spacing on one 8pt scale, columns share a centre line, deck controls */
+.em-in{align-items:center;gap:clamp(32px,5vw,72px)}
+.em-eyebrow{margin-bottom:20px}
+.em-h{margin:0 0 16px}
+.em-a{margin:28px 0 32px}
+.em-flow{gap:20px;width:100%}
+.em-flow li{padding-top:14px}
+.em-r{gap:16px;padding-top:8px}
+.deck{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck.dragging .kc3[data-pos="0"]{cursor:grabbing}
+.kc3{padding:24px;gap:16px}
+.kc3-top{gap:12px}
+.kc3-type{padding:12px 16px}
+.kc3[data-pos="1"],.kc3[data-pos="2"]{cursor:pointer}
+@media (hover:hover){.kc3[data-pos="1"]:hover{transform:translate3d(26px,-20px,-60px) rotate(6deg);opacity:.9}}
+.deck-ctl{display:flex;align-items:center;gap:12px}
+.deck-nav{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--win);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line-2);transition:background-color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.deck-nav svg{width:16px;height:16px}
+.deck-nav:hover{background:var(--hover)}.deck-nav:active{transform:scale(.92)}
+@media (max-height:700px) and (min-width:981px){.em-eyebrow{margin-bottom:14px}.em-a{margin:20px 0 24px}.kc3{padding:20px;gap:12px}}
 </style>
 
 
@@ -600,15 +621,15 @@ input,textarea{caret-color:#F0237E}
           <p class="em-p">Pixie turns one line about your brand into a ready-to-use Figma kit: colours, fonts, icons and illustrations, all accessible and all connected. Made for founders, designers and developers.</p>
           <div class="em-a"><button class="btn btn-dark" data-new-kit><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15"/></g></svg>New brand kit</button><button class="btn btn-line" data-example>Try an example</button></div>
           <ol class="em-flow">
-            <li><i>01</i><b>Describe your brand</b><span>A name, what it does, a personality.</span></li>
+            <li><i>01</i><b>Describe your brand</b><span>Its name, what it does, its mood.</span></li>
             <li><i>02</i><b>Lock what you love</b><span>Regenerate the rest, or prompt a style.</span></li>
-            <li><i>03</i><b>Send it to Figma</b><span>Variables and components, ready to use.</span></li>
+            <li><i>03</i><b>Send it to Figma</b><span>As variables and components.</span></li>
           </ol>
           <div id="emptyRecent"></div>
         </div>
         <div class="em-r" aria-label="Example kits">
           <div class="deck" id="deck"></div>
-          <div class="deck-dots" id="deckDots" role="tablist" aria-label="Example kits"></div>
+          <div class="deck-ctl"><button class="deck-nav" data-deck-step="-1" aria-label="Previous example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="deck-dots" id="deckDots" role="tablist" aria-label="Example kits"></div><button class="deck-nav" data-deck-step="1" aria-label="Next example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         </div>
       </div>
     </section>
@@ -1320,6 +1341,30 @@ function initDeck(){const el=$('deck');if(!el||el.dataset.ready)return;el.datase
   deckSet(0);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tick=()=>{clearInterval(deckT);if(!reduce)deckT=setInterval(()=>{if(S.mode==='empty'&&!el.matches(':hover'))deckSet(deckI+1)},4200)};tick();
   $('deckDots').addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(b){deckSet(+b.dataset.deck);tick()}});
+  el.parentElement.querySelectorAll('[data-deck-step]').forEach(b=>b.addEventListener('click',()=>{flip(+b.dataset.deckStep);tick()}));
+  // throw the front card off to the side, then it slides to the back of the deck
+  const flip=(dir,fromX=0)=>{const front=el.querySelector('.kc3[data-pos="0"]');if(!front||el.classList.contains('flipping'))return;
+    if(reduce){deckSet(deckI+dir);return}
+    el.classList.add('flipping');front.style.transition='transform .38s cubic-bezier(.32,.72,0,1),opacity .3s';
+    front.style.transform=`translate3d(${dir*-115}%,${-8}px,0) rotate(${dir*-14}deg)`;front.style.opacity='0';
+    setTimeout(()=>{front.style.transition='none';deckSet(deckI+dir);requestAnimationFrame(()=>{front.style.transform='';front.style.opacity='';requestAnimationFrame(()=>{front.style.transition='';el.classList.remove('flipping')})})},330)};
+  // clicking a card that peeks out behind brings it forward instead of opening it
+  let dragged=false;
+  el.addEventListener('click',e=>{const c=e.target.closest('.kc3');if(!c)return;
+    if(dragged){e.stopPropagation();e.preventDefault();dragged=false;return}
+    if(c.dataset.pos!=='0'){e.stopPropagation();e.preventDefault();deckSet(+c.dataset.i);tick()}},true);
+  // swipe or drag the front card
+  let sx=0,sy=0,st=0,dx=0,drag=null;
+  el.addEventListener('pointerdown',e=>{const c=e.target.closest('.kc3[data-pos="0"]');if(!c||e.button>0)return;drag=c;sx=e.clientX;sy=e.clientY;st=performance.now();dx=0;dragged=false});
+  addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;const dy=e.clientY-sy;
+    if(!dragged&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){dragged=true;drag.setPointerCapture&&drag.setPointerCapture(e.pointerId);drag.style.transition='none';el.classList.add('dragging')}
+    if(dragged){const damp=dx/(1+Math.abs(dx)/600);drag.style.transform=`translate3d(${damp}px,0,0) rotate(${damp*.04}deg)`}});
+  const end=()=>{if(!drag)return;const c=drag;drag=null;el.classList.remove('dragging');if(!dragged)return;
+    const v=Math.abs(dx)/Math.max(1,performance.now()-st);
+    if(Math.abs(dx)>70||v>.45){c.style.transition='';flip(dx<0?1:-1)}else{c.style.transition='';c.style.transform=''}
+    tick();setTimeout(()=>{dragged=false},50)};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  el.parentElement.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){flip(1);tick();e.preventDefault()}else if(e.key==='ArrowLeft'){flip(-1);tick();e.preventDefault()}});
   if(!reduce&&matchMedia('(hover:hover)').matches){const wrap=el.parentElement;
     wrap.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--rx',(((e.clientY-r.top)/r.height-.5)*-7).toFixed(2)+'deg');el.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*9).toFixed(2)+'deg')});
     wrap.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})}}
