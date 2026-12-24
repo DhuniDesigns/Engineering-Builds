@@ -1691,6 +1691,13 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 @media (hover:hover) and (pointer:fine){.brand:hover .avatar{transform:rotateX(var(--ax)) rotateY(var(--ay)) translateY(-2px) scale(1.05)}}
 .brand:active .avatar{transform:rotateX(0) rotateY(0) translateY(1px) scale(.96);box-shadow:0 0 0 2.5px #fff,0 1px 0 2.5px #dcdcdc,0 8px 14px -8px rgba(0,0,0,.4);transition-duration:.16s}
 @media (prefers-reduced-motion:reduce){.avatar,.avatar img{transition:none;transform:none}}
+/* See my work: sits beside Book a call on the opening wall */
+.wall-see{position:fixed;left:0;top:0;z-index:27;opacity:0;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-size:15px;white-space:nowrap;
+  color:var(--fg);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--rule),0 10px 30px -12px rgba(0,0,0,.35);transition:scale .2s cubic-bezier(.23,1,.32,1)}
+.wall-see span{display:inline-block;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.wall-see:hover{scale:1.03}.wall-see:hover span{transform:translateY(2px)}}
+.wall-see:active{scale:.96}
+
 /* experience rows, full width */
 .xlist{display:flex;flex-direction:column}
 .xrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:32px;align-items:baseline;padding:30px 0;border-top:1px solid var(--rule)}
@@ -2039,7 +2046,7 @@ const row = (name, meta, href, soon) => href
   : `<li><div class="row"><span class="name">${esc(name)}</span><span class="meta${soon?" soon":""}">${esc(meta)}</span></div></li>`;
 const crumb = (here,mid) => `<div class="crumb"><a href="#home">Home</a> / ${mid?`<a href="${mid[1]}">${esc(mid[0])}</a> / `:""}<span class="fg">${esc(here)}</span></div>`;
 const dot = `<span class="dot" aria-hidden="true"></span>`;
-const contactLinks = `<span class="links"><a class="hl" style="--c:#3ddc84" href="#resume">Resume</a>${dot}<a class="hl" style="--c:#5b9dff" href="mailto:${EMAIL}" data-mail>Email</a>${dot}<a class="hl book-link" style="--c:#ff8a3d" href="${BOOK_URL}"${/^https?:/.test(BOOK_URL)?' target="_blank" rel="noopener"':""}>Book a call</a><a class="see-work" href="#work" data-see-work>See my work<span aria-hidden="true">↓</span></a></span>`;
+const contactLinks = `<span class="links"><a class="hl" style="--c:#3ddc84" href="#resume">Resume</a>${dot}<a class="hl" style="--c:#5b9dff" href="mailto:${EMAIL}" data-mail>Email</a>${dot}<a class="hl book-link" style="--c:#ff8a3d" href="${BOOK_URL}"${/^https?:/.test(BOOK_URL)?' target="_blank" rel="noopener"':""}>Book a call</a></span>`;
 const lyric = (text,id) => `<span class="sel"${id?` id="${id}"`:""} aria-label="${text}">${[...text].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i}">${ch===" "?"&nbsp;":ch}</span>`).join("")}<i></i><i></i><i></i><i></i></span>`;
 const pin = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`;
 const coName = j => j.url ? `<a class="co" href="${j.url}" target="_blank" rel="noopener">${esc(j.co)}<span aria-hidden="true">↗</span></a>` : `<span class="fg">${esc(j.co)}</span>`;
@@ -3105,6 +3112,10 @@ function buildWall(){
         hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause");
   sec.querySelector(".wall-skip").addEventListener("click",()=>scrollTo({top:sec.offsetTop+sec.offsetHeight+2,behavior:REDUCE?"auto":"smooth"}));
   const book=document.createElement("a"); book.className="wall-book"; extLink(book,BOOK_URL); book.innerHTML="<span>Book a call</span>"; document.body.appendChild(book);
+  const see=document.createElement("button"); see.type="button"; see.className="wall-see"; see.innerHTML='See my work<span aria-hidden="true">↓</span>'; document.body.appendChild(see);
+  see.addEventListener("click",()=>{ sec.style.transition="opacity .3s"; sec.style.opacity="0"; book.style.opacity="0"; see.style.opacity="0";
+    setTimeout(()=>{ WALLX&&WALLX.remove(); const html=document.documentElement, sb=html.style.scrollBehavior; html.style.scrollBehavior="auto"; scrollTo(0,0); html.style.scrollBehavior=sb; dispatchEvent(new Event("resize"));
+      requestAnimationFrame(()=>{ const t=document.getElementById("home-work")||document.querySelector(".sw"); if(t) scrollTo({top:t.getBoundingClientRect().top+scrollY-24,behavior:REDUCE?"auto":"smooth"}); }); },REDUCE?0:300); });
   const chip=document.createElement("span"); chip.className="wall-chip"; chip.setAttribute("aria-hidden","true"); document.body.appendChild(chip);
   root.classList.add("wall-on");
 
@@ -3225,7 +3236,9 @@ function buildWall(){
     const lr=link.getBoundingClientRect(); L0=lr.top+scrollY;
     const end=H*.72, h=clp(scrollY/Math.max(1,L0-end)), e=smo(h);
     const bw=book.offsetWidth||150, bh=book.offsetHeight||52;
-    const x=W/2+((lr.left+lr.width/2)-W/2)*e, y=H/2+((lr.top+lr.height/2)-H/2)*e, sc=1+((lr.width+12)/bw-1)*e;
+    const sw=see.offsetWidth||150, gap=10, gx=W/2-(bw+gap+sw)/2, bx0=gx+bw/2, sx0=gx+bw+gap+sw/2;
+    const x=bx0+((lr.left+lr.width/2)-bx0)*e, y=H/2+((lr.top+lr.height/2)-H/2)*e, sc=1+((lr.width+12)/bw-1)*e;
+    const so=appear*(1-clp(e*2.6)); see.style.transform=`translate(${(sx0-sw/2).toFixed(1)}px,${(H/2-(see.offsetHeight||52)/2).toFixed(1)}px)`; see.style.opacity=so.toFixed(3); see.style.pointerEvents=so>.2?"":"none";
     book.style.transform=`translate(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px) scale(${sc.toFixed(3)})`;
     book.style.setProperty("--fill",(1-clp((e-.55)/.4)).toFixed(3));
     const landed=h>=.999; landedNow=landed; book.style.opacity=landed?"0":appear.toFixed(3); book.style.pointerEvents=landed?"none":"";
@@ -3238,7 +3251,7 @@ function buildWall(){
     scrollBy(0,after-before); html.style.scrollBehavior=sb; dispatchEvent(new Event("resize")); }
   raf=requestAnimationFrame(frame);
 
-  WALLX={ remove(){ if(!alive) return; alive=false; cancelAnimationFrame(raf); sec.remove(); chip.remove(); book.remove(); document.querySelectorAll(".book-link").forEach(l=>l.style.opacity=""); root.classList.remove("wall-on"); WALLX=null; } };
+  WALLX={ remove(){ if(!alive) return; alive=false; cancelAnimationFrame(raf); sec.remove(); chip.remove(); book.remove(); see.remove(); document.querySelectorAll(".book-link").forEach(l=>l.style.opacity=""); root.classList.remove("wall-on"); WALLX=null; } };
 }
 if(isHomeRoute()&&!REDUCE) buildWall();
 addEventListener("hashchange",()=>{ if(WALLX&&!isHomeRoute()) WALLX.remove(); });
