@@ -1464,6 +1464,21 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 .pgf figcaption span{color:var(--muted);font-size:14px}
 @media (max-width:760px){.pgx{grid-template-columns:1fr;width:calc(100vw - 48px);margin-left:calc(50% - 50vw + 24px);gap:28px}.pgf-panel{aspect-ratio:4/5}}
 
+/* kind words: testimonials in the same frames */
+.kw{width:min(88vw,1040px);margin:72px 0 0 calc(50% - min(44vw,520px))}
+.kw .stack-head{width:min(var(--col),100%);margin:0 auto 16px calc(min(44vw,520px) - min(var(--col),100%)/2)}
+.kw-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
+.cf.kw-card{margin:0;display:flex;flex-direction:column}
+.kw-q{position:relative;flex:1;margin:0;padding:44px 20px 22px;border-radius:8px;background:var(--np-top);box-shadow:inset 0 0 0 1px var(--cf-line);color:var(--text);font-size:15px;line-height:1.6;text-wrap:pretty}
+.kw-mark{position:absolute;left:18px;top:8px;font-size:40px;line-height:1;color:var(--muted);opacity:.5;font-family:Georgia,serif}
+.kw-by{justify-content:flex-start;gap:10px;padding:0 12px;height:48px}
+.kw-by img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--cf-line)}
+.kw-by b{color:var(--fg);font-size:14px;white-space:nowrap}
+.kw-by span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:960px){.kw-row{grid-template-columns:1fr 1fr}.kw-row .kw-card:last-child{grid-column:1/-1}}
+@media (max-width:640px){.kw{width:100vw;margin-left:calc(50% - 50vw)}.kw .stack-head{width:auto;margin:0 24px 14px}
+  .kw-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 6px;scroll-padding:24px;scrollbar-width:none}.kw-row::-webkit-scrollbar{display:none}
+  .kw-card{flex:0 0 86%;scroll-snap-align:start}.kw-q{font-size:14.5px}}
 /* interactions: a three-column wall of frames at the same width as before */
 .craft{width:min(88vw,1040px);margin-left:calc(50% - min(44vw,520px))}
 .craft .stack-head{width:min(var(--col),100%);margin:0 auto 16px calc(min(44vw,520px) - min(var(--col),100%)/2);display:flex;justify-content:space-between;align-items:baseline}
@@ -1825,6 +1840,7 @@ ${bio()}
       <section class="block"><p class="label">Experience</p>
         <div class="jobs">${jobs.map(j=>`<div class="job"><div class="job-top"><div class="job-line">${coName(j)}<span>${j.when}</span></div><span class="role">${esc(j.role)} <span class="where">· ${esc(j.where)}</span></span></div><p>${esc(j.short)}</p></div>`).join("")}</div></section>
       ${reel()}
+      ${kindWords()}
 
     </div>
   </div>`;
@@ -2032,6 +2048,11 @@ function homeCraft(){
     PGI("order-tracking","Order tracking","Live status","#f5f5f5","4/5"),PGI("jelly-keyboard","Jelly keyboard","Squishy keys","#fafafa","1/1"),PGI("sage-clay-booking","Sage & Clay","Booking flow","#eaeaea","4/5")];
   const out=[]; for(let i=0;i<Math.max(base.length,extra.length);i++){ if(base[i]) out.push(base[i]); if(extra[i]) out.push(extra[i]); } return out;
 }
+const TESTI=[
+  {q:"Working with Hafsoh has been truly amazing. She consistently delivers top-notch, user-centered designs and thinks deeply about both the product vision and execution. She’s proactive, detail-oriented, and always open to feedback. I would confidently recommend her to any team looking for a designer who truly elevates the product.",n:"Temilola Okedigba",r:"Product Manager",a:"https://framerusercontent.com/images/fSRPWnT5CeUaS41QSV1DjYPf1I.png?width=96&height=96"},
+  {q:"Hafsoh’s designs are not only visually refined but also incredibly easy to understand. Her attention to detail, clear design systems, and thoughtful handoff make implementation smooth and efficient. She communicates clearly and understands technical constraints, which makes collaboration seamless.",n:"Peace Abiodun",r:"Frontend Developer",a:"https://framerusercontent.com/images/f8CdaxNUcfDVnniwXeAgMz0HZU.png?width=96&height=96"},
+  {q:"Hafsoh has a strong design intuition and an exceptional eye for detail. She approaches problems with clarity and always designs with the user in mind. Collaborating with her is inspiring, she brings structure, creativity, and purpose to every project.",n:"Kalu Chijioke",r:"Product Designer",a:"https://framerusercontent.com/images/RCohVe8Vh0rkOhhRSCS780BSdL0.jpg?width=96&height=128"}];
+const kindWords=()=>`<section class="kw" aria-label="What people say about working with me"><div class="stack-head"><p class="label">Kind words</p></div><div class="kw-row">${TESTI.map(t=>`<figure class="cf kw-card"><blockquote class="kw-q"><span class="kw-mark" aria-hidden="true">“</span>${esc(t.q)}</blockquote><figcaption class="cf-bar kw-by"><img src="${t.a}" alt="" width="28" height="28" loading="lazy"><b>${esc(t.n)}</b><span>${esc(t.r)}</span></figcaption></figure>`).join("")}</div></section>`;
 const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions</p><a class="u" href="#work/playground">see all</a></div><div class="craft-grid">${homeCraft().map(cframe).join("")}</div></section>`;
 let reelIO;
 let cardIO;
