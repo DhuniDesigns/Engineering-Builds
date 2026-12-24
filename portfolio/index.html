@@ -1578,6 +1578,17 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 .sw-item .sw-media{border-radius:14px 14px 0 0}
 .sw-bar{margin:0;border-radius:0;background:transparent;height:46px;padding:0 16px;box-shadow:inset 0 1px 0 var(--lab-line);font-size:13.5px}
 .sw-bar .sw-bio{font-size:13.5px}
+
+/* interactions use the playground frames */
+.craft .pgx{width:100%;margin:0}
+.pgf-still img,.pgf-still video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:28px;background:var(--fb)}
+.pgf-still.cover img,.pgf-still.cover video{object-fit:cover;padding:0}
+.pgf-still{background:var(--fb)}
+.pgf.rec .pgf-open{opacity:0;scale:.9}
+.pgf.rec:hover .pgf-open,.pgf.rec .pgf-open:focus-visible{opacity:1;scale:1}
+@media (hover:none){.pgf.rec .pgf-open{opacity:1;scale:1}}
+.pgf-still.phone video,.pgf-still.phone img{padding:22px 0;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.18))}
+.pgf-still.phone video{border-radius:0}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2147,7 +2158,17 @@ const TESTI=[
   {q:"Hafsoh’s designs are not only visually refined but also incredibly easy to understand. Her attention to detail, clear design systems, and thoughtful handoff make implementation smooth and efficient. She communicates clearly and understands technical constraints, which makes collaboration seamless.",n:"Peace Abiodun",r:"Frontend Developer",a:"https://framerusercontent.com/images/f8CdaxNUcfDVnniwXeAgMz0HZU.png?width=96&height=96"},
   {q:"Hafsoh has a strong design intuition and an exceptional eye for detail. She approaches problems with clarity and always designs with the user in mind. Collaborating with her is inspiring, she brings structure, creativity, and purpose to every project.",n:"Kalu Chijioke",r:"Product Designer",a:"https://framerusercontent.com/images/RCohVe8Vh0rkOhhRSCS780BSdL0.jpg?width=96&height=128"}];
 const kindWords=()=>`<section class="kw" aria-label="What people say about working with me"><div class="stack-head"><p class="label">Kind words</p></div><div class="kw-row">${TESTI.map(t=>`<figure class="cf kw-card"><blockquote class="kw-q"><span class="kw-mark" aria-hidden="true">“</span>${esc(t.q)}</blockquote><figcaption class="cf-bar kw-by"><img src="${t.a}" alt="" width="28" height="28" loading="lazy"><b>${esc(t.n)}</b><span>${esc(t.r)}</span></figcaption></figure>`).join("")}</div></section>`;
-const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${homeCraft().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="craft-grid">${homeCraft().map(cframe).join("")}</div></section>`;
+function homeFrame(f){
+  const live=f.href&&f.href.startsWith(PG_LIVE), d=live?f.href.slice(PG_LIVE.length).replace(/\/$/,""):"", out=f.href&&/^https?:/.test(f.href);
+  const open=f.href?`<a class="pgf-open" href="${f.href}"${out?' target="_blank" rel="noopener"':""} aria-label="Open ${esc(f.label)}">${OPEN_SVG}</a>`:"";
+  if(live) return `<figure class="pgf" data-src="${f.href}" data-name="${esc(f.label)}"><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><span class="pgf-tag">Live demo</span>${open}</div></div><figcaption><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></figcaption></figure>`;
+  const media=f.vid?`<video class="cv" src="${VID[f.vid]}" poster="${POSTER[f.vid]}" muted loop playsinline preload="metadata" aria-label="${esc(f.label)} recording"></video>`:`<img src="${f.src||IMG[f.img]}" alt="${esc(f.label)} ${esc(f.tag)}" loading="lazy" draggable="false">`;
+  const inner=`<div class="cf"><div class="pgf-panel pgf-still${f.phone?" phone":""}" style="--fb:${f.bg||"var(--lab-bg)"}">${media}${f.href?`<span class="pgf-tag">Case study</span>`:""}${open}</div></div><figcaption><b>${esc(f.label)}</b><span>${esc(f.tag)}</span></figcaption>`;
+  return `<figure class="pgf rec">${inner}</figure>`;
+}
+const HOME_PICK=["Subscription flow","Gift box","BFF Journal","Agent composer","Wallet","Boarding pass","LVL UP onboarding","Night journal","MatchMind","Vision board","Ride dispatch","Coffee dial"];
+function homeFrames(){ const all=homeCraft(), seen=new Set(); return HOME_PICK.map(n=>all.find(f=>f.label===n&&!seen.has(f)&&(seen.add(f),1))).filter(Boolean); }
+const reel=()=>`<section class="craft" id="reel" aria-label="Interactions and prototypes"><div class="stack-head"><p class="label">Interactions <span class="n">/ ${homeFrames().length}</span></p><a class="u" href="#work/playground">see all</a></div><div class="pgx">${homeFrames().map(homeFrame).join("")}</div></section>`;
 let reelIO;
 let cardIO;
 function initVideos(){
