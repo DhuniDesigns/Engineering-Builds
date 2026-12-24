@@ -1648,17 +1648,35 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 /* ===== homepage sections: shared heads + spacing ===== */
 :root{--ease-s:cubic-bezier(.22,1,.36,1);--panel:#e3e3de;--ring:rgba(0,0,0,.06)}
 :root:not([data-mode="light"]){--panel:#171717;--ring:rgba(255,255,255,.06)}
-.view .sections{gap:120px}
-.sw + .sw-peel + .sections, .sw-peel + .sections{margin-top:120px}
+.view .sections{gap:168px}
+.sw + .sw-peel + .sections, .sw-peel + .sections{margin-top:168px}
 .wideblock{width:min(calc(100vw - 32px),1000px);margin-left:calc(50% - min(50vw - 16px,500px))}
-.sec-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:32px;align-items:end;margin-bottom:40px}
-.exp .sec-head{grid-template-columns:1fr;margin-bottom:12px}
+.sec-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:32px;align-items:end;margin-bottom:48px}
+
 .eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:.01em}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--d);box-shadow:0 0 0 3px color-mix(in srgb,var(--d) 18%,transparent)}
 .sec-head h2{margin:0;font:500 28px/1.15 var(--sans);color:var(--fg);letter-spacing:-.02em}
 .sec-side p{margin:0;line-height:1.55;color:var(--text)}
 .home-work .sec-head{margin-bottom:20px}
 .home-work .tabs{margin-top:0}
+
+/* experience rows, full width */
+.xlist{display:flex;flex-direction:column}
+.xrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:32px;align-items:baseline;padding:30px 0;border-top:1px solid var(--rule)}
+.xrow:first-child{border-top:0;padding-top:0}
+.x-co{display:flex;flex-direction:column;gap:4px}
+.x-co .co,.x-co .fg{font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--fg);width:fit-content}
+.x-co .co span{font-size:.7em;margin-left:4px;opacity:.6;display:inline-block;transition:transform .3s var(--ease-s),opacity .3s}
+.x-co .co:hover span{transform:translate(2px,-2px);opacity:1}
+.x-role{color:var(--text);font-size:15px}
+.x-where{color:var(--muted);font-size:14px}
+.x-desc{margin:0;line-height:1.55;color:var(--text);max-width:480px}
+.x-when{text-align:right;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.nw > .eyebrow{margin-bottom:0}
+.sec-head:not(:has(.sec-side)){grid-template-columns:1fr}
+.nw .nw-head h2{font:500 28px/1.15 var(--sans);letter-spacing:-.02em;color:var(--fg)}
+@media (max-width:640px){.nw .nw-head h2{font-size:24px}}
+@media (max-width:760px){.xrow{grid-template-columns:1fr auto;gap:10px 16px;padding:26px 0}.x-desc{grid-column:1 / -1;grid-row:2}.x-when{grid-column:2;grid-row:1}}
 /* ===== services accordion (Mercy's pattern) ===== */
 .acc{display:flex;flex-direction:column}
 .acc-item{border-top:1px solid var(--rule)}
@@ -1731,8 +1749,8 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
   .grid.wide a.card .card-media > img,.grid.wide a.card .card-media > video.cv{max-width:calc(100% - 36px);max-height:calc(100% - 36px)}
 }
 @media (max-width:640px){
-  .view .sections{gap:80px}
-  .sw-peel + .sections{margin-top:80px}
+  .view .sections{gap:112px}
+  .sw-peel + .sections{margin-top:112px}
   .sec-head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
   .sec-head h2{font-size:24px}
   .acc-head,.svc-body{grid-template-columns:48px 1fr}
@@ -2086,8 +2104,8 @@ ${bio()}
     <div class="sections">
       ${servicesBlock()}
       ${processBlock()}
-      <section class="block exp">${secHead("#22b07d","Experience","Where I've worked")}
-        <div class="jobs">${jobs.map(j=>`<div class="job"><div class="job-top"><div class="job-line">${coName(j)}<span>${j.when}</span></div><span class="role">${esc(j.role)} <span class="where">· ${esc(j.where)}</span></span></div><p>${esc(j.short)}</p></div>`).join("")}</div></section>
+      <section class="block exp wideblock">${secHead("#22b07d","Experience","Where I've worked","Product design for teams in the US and UAE, mostly remote, across fintech, AI, wellness and education.")}
+        <div class="xlist">${jobs.map((j,i)=>`<div class="xrow" style="--sd:${i}"><div class="x-co">${coName(j)}<span class="x-role">${esc(j.role)}</span><span class="x-where">${esc(j.where)}</span></div><p class="x-desc">${esc(j.short)}</p><span class="x-when">${esc(j.when)}</span></div>`).join("")}</div></section>
       <section class="block home-work wideblock" id="home-work">${secHead("#c86bff","My work","Things I've designed and built")}
         <div class="tabs" role="tablist" data-home-tabs>${tabs.map(([id,l])=>`<button class="tab" role="tab" data-set-tab="${id}" aria-selected="${id===activeTab}">${l}</button>`).join("")}</div></section>
     </div>
@@ -2097,13 +2115,11 @@ about(){
   return `<div class="col">${crumb("About")}
     ${bio()}
     <div class="sections">
-      <section class="block"><p class="label">Bookshelf</p>
+      <section class="block">${secHead("#ff8a3d","Bookshelf","What I'm reading")}
         <div class="shelf-wrap" id="shelf"><div class="shelf-inner"><div class="books" id="books">${shelf()}</div><div class="shelf-board"></div></div></div>
         <div class="row shelf-meta" id="book-meta"><span class="name">${esc(BOOKS[0].status)}</span><span class="meta">${esc(BOOKS[0].title)}</span></div></section>
-      <hr class="rule">
-      <section class="block"><p class="label">Off the clock</p><div class="collage" id="collage" aria-label="Hobbies: photos, films, music, jewellery and clothes I love"></div></section>
-      <hr class="rule">
-      <section class="block nw" id="wall" aria-label="Leave a note on my wall"><p class="label">The wall</p>
+      <section class="block">${secHead("#c86bff","Off the clock","What I love outside work")}<div class="collage" id="collage" aria-label="Hobbies: photos, films, music, jewellery and clothes I love"></div></section>
+      <section class="block nw" id="wall" aria-label="Leave a note on my wall"><p class="eyebrow"><span class="dot" style="--d:#3d8bff" aria-hidden="true"></span>The wall</p>
         <div class="nw-head"><div><h2>Leave a note on my wall.</h2><p>Every note here was left by someone who visited. Write yours, pick a colour and a sticker, and it stays on the wall.</p></div>
           <button type="button" class="nw-write" id="nwWrite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l.6-2.6L10.8 3.2a1.4 1.4 0 0 1 2 2L5.6 12.4z"/></svg>Write a note</button></div>
         <div class="nw-meta"><span class="nw-chip" id="nwCount">Loading the wall…</span><span id="nwChips" style="display:contents"></span></div>
