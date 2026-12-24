@@ -4,7 +4,7 @@
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "keep_vars": true,
-  "vars": { "LASTFM_USER": "dhunidesigns" },
+  "vars": { "LASTFM_USER": "dhunidesigns", "SPOTIFY_CLIENT_ID": "563f965655ed436fa9f49eaad14c42b3" },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
