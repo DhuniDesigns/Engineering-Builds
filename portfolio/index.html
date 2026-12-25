@@ -1972,7 +1972,7 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
 @media (max-width:640px){.block.svc,.block.proc,.block.exp,.block.home-work{margin-top:88px}#build-grid .grid.wide{grid-template-columns:1fr!important;gap:28px!important}}
 
 /* ---- spacing + width pass ---- */
-:root{--col:1000px}
+:root:has(#fw){--col:1000px}
 .view .sections{gap:96px!important;margin-top:96px!important}
 .block.svc,.block.proc,.block.exp,.block.home-work{margin-top:0!important}
 /* ---- selected works: colour flood ---- */
@@ -2014,6 +2014,14 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
   100%{transform:none;border-radius:0}}
 .vt-page .view{animation:none!important}
 .vt-page .rise{animation-delay:0s!important}
+
+/* how I work: one soft wash, and the reading head is the word you're on */
+.proc-card{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 45%,#fff),var(--surface) 70%)!important}
+:root:not([data-mode="light"]) .proc-card{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 80%,#fff 6%),var(--surface) 70%)!important}
+.pw{display:inline-block;padding:0 .07em;opacity:var(--o,.3);color:var(--fg);transform-origin:50% 70%;transition:opacity .35s cubic-bezier(.23,1,.32,1),transform .35s cubic-bezier(.34,1.4,.64,1),color .35s}
+.pw.on{opacity:1}
+.pw.cur{opacity:1;transform:scale(1.12);color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.pw.cur{transform:none}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -3762,7 +3770,9 @@ function initFrameBg(){ document.querySelectorAll(".pgf .pgf-panel").forEach(p=>
 let procWords=[], procEl=null, procRaf=0;
 function procFrame(){ procRaf=0; if(!procEl) return; const r=procEl.getBoundingClientRect(), H=innerHeight;
   const q=clp((H*.82-r.top)/(r.height+H*.35)); const n=Math.round(q*procWords.length);
-  for(let k=0;k<procWords.length;k++) procWords[k].classList.toggle("on",k<n);
+  const hd=q*procWords.length, cur=Math.min(procWords.length-1,Math.floor(hd));
+  for(let k=0;k<procWords.length;k++){ const w=procWords[k], d=k-hd; w.classList.toggle("on",k<n); w.classList.toggle("cur",k===cur&&q>0&&q<1&&!w.classList.contains("pw-step"));
+    if(!w.classList.contains("pw-step")) w.style.setProperty("--o",d<=0?1:Math.max(.16,1-d/9).toFixed(3)); }
   const card=procEl.parentElement; let last=-1; procEl.querySelectorAll(".pw-step.on").forEach(x=>last=Math.max(last,+x.dataset.step));
   card.style.setProperty("--pq",q.toFixed(3)); card.querySelectorAll(".pr-node").forEach(nd=>nd.classList.toggle("on",+nd.dataset.node<=last)); }
 function initProcess(){ procEl=document.querySelector(".proc-text"); procWords=procEl?[...procEl.querySelectorAll(".pw,.pw-step")]:[];
