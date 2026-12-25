@@ -26,7 +26,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&family=Dancing+Script:wght@500&family=Overlock:ital,wght@1,700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&family=Dancing+Script:wght@500&family=Overlock:ital,wght@1,700&family=Caveat:wght@500;600&display=swap">
 <style>
 /* Layout: one 600px reading column, centred; galleries break out to 1000px (grids) or bleed to the right edge (home strip). Dark-first, light on toggle. */
 :root{
@@ -1913,10 +1913,10 @@ img.d3.obj{object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-ev
 /* ================= clean system (Dec 2026) =================
    One quiet reading column, one type size, two greys, hairlines,
    and soft grey tiles for the work. Everything below overrides the older layers. */
-:root{--sans:"Inter","Inter Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--col:620px;
+:root{--sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--col:620px;
   --bg:#18181a;--surface:#202022;--fg:#f2f2f3;--text:#9d9da3;--muted:#6e6e74;--rule:rgba(255,255,255,.08);--tile-ring:rgba(255,255,255,.07)}
 :root[data-mode="light"],.theme-clone[data-mode="light"]{--bg:#fcfcfc;--surface:#f4f4f4;--fg:#111;--text:#6f6f6f;--muted:#a3a3a6;--rule:rgba(0,0,0,.07);--tile-ring:rgba(0,0,0,.07)}
-body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 /* links: quiet underline that darkens on hover */
 .u,.hl,.intro a{color:var(--fg);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--fg) 16%,transparent);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s ease}
 .u:hover,.hl:hover,.hl:focus-visible,.intro a:hover{text-decoration-color:var(--fg);background:none;color:var(--fg);opacity:1}
@@ -1972,7 +1972,7 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
 @media (max-width:640px){.block.svc,.block.proc,.block.exp,.block.home-work{margin-top:88px}#build-grid .grid.wide{grid-template-columns:1fr!important;gap:28px!important}}
 
 /* ---- spacing + width pass ---- */
-:root:has(#fw){--col:1000px}
+:root:has(#fw){--col:720px}
 .view .sections{gap:96px!important;margin-top:96px!important}
 .block.svc,.block.proc,.block.exp,.block.home-work{margin-top:0!important}
 /* ---- selected works: colour flood ---- */
@@ -2046,11 +2046,6 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
   .toc button{font-size:12px!important;line-height:20px!important;padding-top:2px!important;padding-bottom:2px!important}
 }
 
-/* homepage: frames stay 1000px, running text stays at a comfortable reading measure on the same left edge */
-:root:has(#fw) .intro,:root:has(#fw) .crumb{max-width:640px}
-:root:has(#fw) .sec-side{max-width:640px}
-:root:has(#fw) .svc-body p{max-width:520px}
-:root:has(#fw) .proc-text{max-width:820px}
 
 /* ---- one type scale for the whole site: 12 · 14 · 16 · 22 (case-study body reads at 15) ---- */
 :root{--t-xs:12px;--t-sm:14px;--t-md:16px;--t-lg:22px}
