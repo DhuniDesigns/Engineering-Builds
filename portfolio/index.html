@@ -2104,6 +2104,11 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 :root:not([data-mode="light"]) .fw-tags span{background:rgba(255,255,255,.07);color:#e4e4e8!important}
 :root:not([data-mode="light"]) .skills .chip,:root:not([data-mode="light"]) .tag{background:#1c1c20!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)!important}
 :root:not([data-mode="light"]) .acc-item{border-color:rgba(255,255,255,.07)}
+
+/* how I work: tighter frame so the text sits close to the column edge */
+.proc-card{padding:28px 24px 18px!important;border-radius:20px!important}
+.proc-foot{margin-top:16px!important}
+@media (max-width:640px){.proc-card{padding:22px 18px 16px!important;border-radius:18px!important}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
