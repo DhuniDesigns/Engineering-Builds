@@ -1991,6 +1991,52 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
 .sw-bar .sw-bio{font-size:14px;color:var(--text)}
 .home-work .sec-head,.home-work .tabs{width:100%!important;max-width:var(--col);margin-left:auto!important;margin-right:auto!important}
 @media (max-width:640px){.block.svc,.block.proc,.block.exp,.block.home-work{margin-top:88px}#build-grid .grid.wide{grid-template-columns:1fr!important;gap:28px!important}}
+
+/* ---- spacing + width pass ---- */
+:root{--col:720px}
+.view .sections{gap:96px!important;margin-top:96px!important}
+.block.svc,.block.proc,.block.exp,.block.home-work{margin-top:0!important}
+.proc-text{line-height:40px!important}
+.pw-step{vertical-align:1px}
+/* ---- selected works: colour flood ---- */
+.fw{position:relative;isolation:isolate;margin-top:88px;padding:8px 0 40px}
+.fw-bg{position:absolute;top:-120px;bottom:-120px;left:calc(50% - 50vw);width:100vw;z-index:-1;pointer-events:none}
+.fw-sticky{position:sticky;top:0;height:100vh;height:100lvh}
+.fw-sticky i{position:absolute;inset:0;background:var(--c);opacity:0;transition:opacity .45s cubic-bezier(.23,1,.32,1)}
+.fw-sticky i.on{opacity:1}
+:root:not([data-mode="light"]) .fw-sticky i{background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+.fw-bg{-webkit-mask:linear-gradient(transparent,#000 120px,#000 calc(100% - 120px),transparent);mask:linear-gradient(transparent,#000 120px,#000 calc(100% - 120px),transparent)}
+.fw-title{font-weight:500;color:var(--fg);margin:0 0 20px}
+.fw-list{display:flex;flex-direction:column;gap:32px;width:min(calc(100vw - 32px),900px);margin-left:50%;translate:-50% 0}
+.fw-card{padding:12px;border-radius:14px;background:var(--c);transition:background-color .45s cubic-bezier(.23,1,.32,1)}
+:root:not([data-mode="light"]) .fw-card{background:color-mix(in srgb,var(--c) 22%,var(--bg))}
+.fw-card.on{background:transparent!important}
+.fw-media{display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 18px 40px -24px rgba(0,0,0,.35)}
+.fw-media img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.fw-media:hover img{transform:scale(1.025)}}
+.fw-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:12px;padding:0 2px}
+.fw-cap h3{margin:0;font:400 16px/24px var(--sans);min-width:0}
+.fw-cap b{font-weight:500;color:var(--fg)}
+.fw-cap span{color:var(--text)}
+:root[data-mode="light"] .fw-card .fw-cap span{color:rgba(17,17,17,.58)}
+.fw-cap a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.fw-tags{display:flex;gap:4px;flex-wrap:wrap}
+.fw-tags span{font-size:12.5px;line-height:20px;padding:1px 8px;border-radius:5px;background:rgba(0,0,0,.07);color:var(--fg)!important}
+:root:not([data-mode="light"]) .fw-tags span{background:rgba(255,255,255,.08)}
+@media (max-width:640px){.fw-list{gap:22px}.fw-card{padding:8px}.fw-cap span{display:block}}
+@media (prefers-reduced-motion:reduce){.fw-sticky i,.fw-card,.fw-media img{transition:none}}
+/* ---- page change ---- */
+.dock{view-transition-name:vt-dock}.np{view-transition-name:vt-np}
+::view-transition{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
+::view-transition-group(root){animation-duration:1s}
+::view-transition-old(root){animation:vt-sink .4s cubic-bezier(.65,0,.35,1) both;transform-origin:50% 50vh}
+::view-transition-new(root){animation:vt-rise 1s both;transform-origin:50% 50vh;border-radius:18px;box-shadow:0 -1px 0 rgba(0,0,0,.04),0 -24px 60px -20px rgba(0,0,0,.25)}
+@keyframes vt-sink{to{transform:scale(.8);border-radius:18px}}
+@keyframes vt-rise{0%{transform:translateY(100%) scale(.8);animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  55%{transform:translateY(0) scale(.8);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  100%{transform:none;border-radius:0}}
+.vt-page .view{animation:none!important}
+.vt-page .rise{animation-delay:0s!important}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2294,38 +2340,38 @@ const bio=()=>`    <div class="intro">
       <p>Lately I’ve been building my own AI products: <a class="hl" data-prod="trim" href="#trim">Trim</a>, <a class="hl" data-prod="sello" href="#sello">Sello</a> and <a class="hl" data-prod="pixie" href="#pixie">Pixie</a>. The small interactions I build along the way live in my <a class="hl" style="--c:#3ddc84" href="#work/playground">playground</a>.</p>
       <div class="open"><span>Open to <span class="roles">${lyric("product design","sel-pd")} and ${lyric("design engineering","sel")}</span> roles.</span>${contactLinks}</div>
     </div>`;
+/* selected works: each project floods the section with its own colour as it reaches the middle of the screen */
+const FEATURED=[
+  {id:"trim",name:"Trim",line:"Trims your Claude prompt before you send it",img:"img/trim-card.webp",alt:"Trim brand cover: the Trim wordmark beside the preview panel and pill",c:"#cfd2ff",tags:["AI","Browser extension","Design engineering"]},
+  {id:"sello",name:"Sello",line:"AI sales assistant for Instagram and TikTok sellers",img:"img/sello-cover.webp",alt:"Sello homepage: Sell in the DMs, without living in them",c:"#ffd7bd",tags:["AI","Product design","Web"]},
+  {id:"pixie",name:"Pixie",line:"A Figma brand kit from one sentence",img:"img/pixie-card.webp",alt:"Pixie brand cover: the pixie wordmark beside the app and Figma plugin",c:"#f6d3ff",tags:["AI","Figma plugin","Web app"]},
+  {id:"4am-club",name:"4AM Club",line:"A routine app with an AI coach and a community that keeps you going",img:"img/4am-hero.webp",alt:"4AM Club website and app: the routine builder that kills excuses and builds discipline",c:"#d9e6ff",tags:["Mobile app","Web","AI coach"]}];
+const featured=()=>`<section class="fw" id="fw" data-on="-1">
+  <div class="fw-bg" aria-hidden="true"><div class="fw-sticky">${FEATURED.map(f=>`<i style="--c:${f.c}"></i>`).join("")}</div></div>
+  <p class="fw-title">Selected works</p>
+  <div class="fw-list">${FEATURED.map((f,i)=>`<article class="fw-card" style="--c:${f.c}" data-i="${i}">
+    <a class="fw-media" href="#${f.id}" aria-label="${f.name}: view project"><img src="${f.img}" alt="${f.alt}"${i?' loading="lazy"':""} decoding="async"></a>
+    <div class="fw-cap"><h3><a href="#${f.id}"><b>${f.name}</b> <span>${f.line}</span></a></h3><div class="fw-tags">${f.tags.map(t=>`<span>${t}</span>`).join("")}</div></div>
+  </article>`).join("")}</div>
+</section>`;
+function initFeatured(){
+  const sec=document.getElementById("fw"); if(!sec) return;
+  const cards=[...sec.querySelectorAll(".fw-card")], layers=[...sec.querySelectorAll(".fw-sticky i")];
+  let raf=0,cur=-2;
+  const upd=()=>{ raf=0; if(!sec.isConnected){ removeEventListener("scroll",on); removeEventListener("resize",on); return; }
+    const mid=innerHeight*.55, r=sec.getBoundingClientRect(); let act=-1;
+    if(r.top<mid && r.bottom>innerHeight*.45) cards.forEach((c,i)=>{ if(c.getBoundingClientRect().top<mid) act=i; });
+    if(act===cur) return; cur=act; sec.dataset.on=act;
+    layers.forEach((l,i)=>l.classList.toggle("on",i<=act)); cards.forEach((c,i)=>c.classList.toggle("on",i===act)); };
+  const on=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+  addEventListener("scroll",on,{passive:true}); addEventListener("resize",on,{passive:true}); upd();
+}
 const views = {
 home(){
   return `<div class="col">
     <p class="crumb label" style="margin-top:80px"><span class="hello" id="hello" aria-label="Hello"><span>Hello</span></span></p>
 ${bio()}
-    <section class="sw"><div class="sw-head"><p class="label">Selected works</p></div></section>
-    <div class="sw-peel" id="swPeel"><div class="sw-stage">
-      <a class="sw-item" href="#trim">
-        <div class="sw-card">
-          <div class="sw-media"><img class="sw-cover" src="img/trim-card.webp" alt="Trim brand cover: the Trim wordmark beside the preview panel and pill"></div>
-          <div class="sw-bar"><b>Trim</b><span class="sw-bio">Trims your Claude prompt before you send it</span><span class="sw-go">View project <i>→</i></span></div>
-        </div>
-      </a>
-      <a class="sw-item" href="#sello">
-        <div class="sw-card">
-          <div class="sw-media"><img class="sw-cover" src="img/sello-cover.webp" loading="lazy" alt="Sello homepage: Sell in the DMs, without living in them"></div>
-          <div class="sw-bar"><b>Sello</b><span class="sw-bio">AI sales assistant for Instagram and TikTok sellers</span><span class="sw-go">View project <i>→</i></span></div>
-        </div>
-      </a>
-      <a class="sw-item" href="#pixie">
-        <div class="sw-card">
-          <div class="sw-media"><img class="sw-cover" src="img/pixie-card.webp" alt="Pixie brand cover: the pixie wordmark beside the app and Figma plugin" loading="lazy"></div>
-          <div class="sw-bar"><b>Pixie</b><span class="sw-bio">A Figma brand kit from one sentence</span><span class="sw-go">View project <i>→</i></span></div>
-        </div>
-      </a>
-      <a class="sw-item" href="#4am-club">
-        <div class="sw-card">
-          <div class="sw-media"><img class="sw-cover" src="img/4am-hero.webp" loading="lazy" alt="4AM Club website and app: the routine builder that kills excuses and builds discipline"></div>
-          <div class="sw-bar"><b>4AM Club</b><span class="sw-bio">A routine app with an AI coach and a community that keeps you going</span><span class="sw-go">View project <i>→</i></span></div>
-        </div>
-      </a>
-    </div></div>
+    ${featured()}
     <div class="sections">
       ${servicesBlock()}
       ${processBlock()}
@@ -2683,7 +2729,16 @@ function initToc(){
   secs.forEach(x=>tocIO.observe(x));
 }
 /* routing: remember where you were on each page, so Back lands you there again */
-function route(){ if(location.hash===lastRoute) return; sfx.page(); render(); }
+/* page change: the old page sinks back, the new one slides up as a card and settles to full size */
+function pageSwap(fn){
+  const ok=document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.documentElement.hasAttribute("data-booting") && lastRoute!==null;
+  if(!ok){ fn(); return; }
+  document.documentElement.classList.add("vt-page");
+  const t=document.startViewTransition(fn);
+  t.finished.finally(()=>document.documentElement.classList.remove("vt-page"));
+}
+let swapTo=null;
+function route(){ if(location.hash===lastRoute||location.hash===swapTo) return; swapTo=location.hash; sfx.page(); pageSwap(()=>{ swapTo=null; render(); }); }
 window.addEventListener("hashchange", route);
 window.addEventListener("popstate",e=>{ document.querySelectorAll("img.fly").forEach(g=>g.remove()); pendingY=(e.state&&e.state.y)||0; route(); });
 document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(!a||e.metaKey||e.ctrlKey) return;
@@ -3736,8 +3791,8 @@ function procFrame(){ procRaf=0; if(!procEl) return; const r=procEl.getBoundingC
 function initProcess(){ procEl=document.querySelector(".proc-text"); procWords=procEl?[...procEl.querySelectorAll(".pw,.pw-step")]:[];
   if(procEl&&REDUCE){ procWords.forEach(w=>w.classList.add("on")); procEl.parentElement.style.setProperty("--pq",1); procEl.parentElement.querySelectorAll(".pr-node").forEach(n=>n.classList.add("on")); } else procFrame(); }
 addEventListener("scroll",()=>{ if(procEl&&!REDUCE&&!procRaf) procRaf=requestAnimationFrame(procFrame); },{passive:true});
-const _renderBase=render; render=function(){ _renderBase(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); initAcc(); initFrameBg(); initSvcPV(); };
-initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); initAcc(); initFrameBg(); initSvcPV();
+const _renderBase=render; render=function(){ _renderBase(); initFeatured(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); initAcc(); initFrameBg(); initSvcPV(); };
+initFeatured(); initPeel(); initTocRail(); initPGX(); initWall(); initBento(); initReveal(); initProcess(); initAcc(); initFrameBg(); initSvcPV();
 
 /* ---------- music: a small Now playing card that floats, then settles into the footer; plays through a Spotify embed ---------- */
 const ART=id=>"https://i.scdn.co/image/"+id;
