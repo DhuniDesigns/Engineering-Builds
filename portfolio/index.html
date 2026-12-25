@@ -1698,6 +1698,31 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 @media (hover:hover){.wall-see:hover{scale:1.03}.wall-see:hover span{transform:translateY(2px)}}
 .wall-see:active{scale:.96}
 
+/* ---------- 3D clay kit: placement + wall polish ---------- */
+.d3{width:100%;height:100%;overflow:visible;display:block}
+.stk-d3{background:none!important;box-shadow:none!important}
+.stk-d3 .d3{filter:drop-shadow(0 10px 10px rgba(40,20,10,.28)) drop-shadow(0 2px 2px rgba(40,20,10,.18))}
+.stk.set:hover .stk-d3{box-shadow:none}
+.stk-rufus .d3{width:54px;height:auto;margin-top:-6px;filter:drop-shadow(0 4px 4px rgba(60,30,0,.3))}
+/* app icons become raised tiles */
+.stk-app{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1.5px 0 #e6e6e6,0 3px 0 #d2d2d2,0 4px 0 #c4c4c4,0 14px 18px -8px rgba(0,0,0,.45)!important;position:relative}
+.stk-app::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%);pointer-events:none}
+.stk-app.claude{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1.5px 0 #c4643f,0 3px 0 #a9512f,0 4px 0 #8f4326,0 14px 18px -8px rgba(0,0,0,.45)!important}
+.stk-app.framer{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1.5px 0 #000,0 3px 0 #000,0 14px 18px -8px rgba(0,0,0,.6)!important}
+/* wall: paper with weight, 3D pins and stickers */
+.nw-board{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px var(--rule),inset 0 18px 40px -30px rgba(0,0,0,.25)}
+.nw-note{box-shadow:0 1px 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.05),0 18px 22px -14px rgba(60,40,10,.38);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.nw-note::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0) 40%,rgba(0,0,0,.04))}
+@media (hover:hover){.nw-note:hover{transform:translateY(-3px) rotate(calc(var(--r,0deg) * .4));box-shadow:0 2px 3px rgba(0,0,0,.06),0 28px 30px -16px rgba(60,40,10,.42)}}
+.nw-pin3{position:absolute;left:50%;top:-24px;width:26px;height:35px;translate:-50% 0;z-index:2;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.3))}
+.nw-stk{right:-16px;top:-18px;width:44px;height:44px;font-size:0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.nw-heart.on svg path{fill:url(#d3P);stroke:#e2416f}
+.nw-st{width:44px;height:44px;display:grid;place-items:center;padding:6px}
+.nw-st .d3{width:30px;height:30px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.nw-st-tape{width:28px;height:12px;rotate:-8deg;background:rgba(220,220,220,.8);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.nw-st-none{font-size:11px;color:var(--muted)}
+.nw-paper{box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 26px -14px rgba(60,40,10,.4)}
+.nw-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}.nw-actions .left{flex:1;min-width:0}.nw-actions > span{display:flex;align-items:center;gap:8px;flex:none}
 /* experience rows, full width */
 .xlist{display:flex;flex-direction:column}
 .xrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:32px;align-items:baseline;padding:30px 0;border-top:1px solid var(--rule)}
@@ -2852,7 +2877,39 @@ const SUN=`<svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice"><defs
 const NOTE=`<div class="lines"></div><p>make it work,<br>then make it<br><u>feel right.</u></p><i class="pin"></i>`;
 const PAL=()=>`<div class="sw">${[["#732ceb","Compound"],["#ff8fd2","Dhuni"],["#f6c33b","Danfo"],["#1f8a4c","Eko"]].map(([c,n])=>`<span style="--c:${c}"><i></i><b>${c.toUpperCase()}</b><small>${n}</small></span>`).join("")}</div><em>pixie · palette 01</em>`;
 const IWTV=`<small>Now watching</small><b>Interview<br><span>with the</span><br>Vampire</b>${BAT}<em>bingeing, again</em>`;
-const RUFUS=`${BEE}<b>Rufus <i>&amp;</i> Bee</b><small>Lagos · weekend treat</small>`;
+const RUFUS=()=>`${D3.bee()}<b>Rufus <i>&amp;</i> Bee</b><small>Lagos · weekend treat</small>`;
+
+/* ---------- 3D clay kit: one light (top-left), soft specular, drawn in code ---------- */
+const D3DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <filter id="d3b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="d3b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
+ ${[["Y","#fff1a6","#ffd23f","#e09412"],["P","#ffc2d4","#ff5c8a","#c41f52"],["L","#efe4ff","#ad8cff","#6a45d8"],["R","#ffb0a8","#ef3b3b","#9c1616"],["O","#ffd9a3","#f8993a","#c25f10"],["M","#c9fbe6","#3fd1a0","#16866a"],["C","#fffaf0","#f6e2b4","#cfa660"],["W","#ffffff","#eef0f5","#b9bfcc"],["K","#5a4a40","#2b1d14","#120a06"],["S","#ffffff","#d9dde6","#8f97a8"]]
+   .map(([k,a,b,c])=>`<radialGradient id="d3${k}" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join("")}
+ <linearGradient id="d3needle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b93a3"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#6b7383"/></linearGradient>
+ <linearGradient id="d3band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ae8c3"/><stop offset="1" stop-color="#18906f"/></linearGradient>
+</defs></svg>`;
+const d3hi=(cx,cy,rx,ry,rot=-30)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".75" transform="rotate(${rot} ${cx} ${cy})" filter="url(#d3b)"/><ellipse cx="${cx-rx*.25}" cy="${cy-ry*.2}" rx="${rx*.28}" ry="${ry*.32}" fill="#fff" opacity=".95" transform="rotate(${rot} ${cx} ${cy})" filter="url(#d3b2)"/>`;
+const D3={
+ star:()=>`<svg viewBox="0 0 100 100" class="d3"><path d="M50 10 61 37 90 39 67 57 75 86 50 70 25 86 33 57 10 39 39 37Z" fill="url(#d3Y)" stroke="url(#d3Y)" stroke-width="11" stroke-linejoin="round"/>${d3hi(38,34,12,6)}</svg>`,
+ heart:()=>`<svg viewBox="0 0 100 100" class="d3"><path d="M50 88C22 70 8 52 11 34 14 17 36 11 50 29 64 11 86 17 89 34 92 52 78 70 50 88Z" fill="url(#d3P)"/>${d3hi(30,32,11,7)}</svg>`,
+ sparkle:()=>`<svg viewBox="0 0 100 100" class="d3"><path d="M50 6C54 36 64 46 94 50 64 54 54 64 50 94 46 64 36 54 6 50 36 46 46 36 50 6Z" fill="url(#d3L)" stroke="url(#d3L)" stroke-width="4" stroke-linejoin="round"/>${d3hi(42,40,7,4,-45)}</svg>`,
+ pin:()=>`<svg viewBox="0 0 60 80" class="d3"><path d="M30 44 31.5 76 30 79 28.5 76Z" fill="url(#d3needle)"/><ellipse cx="30" cy="44" rx="11" ry="4" fill="url(#d3R)"/><circle cx="30" cy="25" r="18" fill="url(#d3R)"/>${d3hi(23,17,7,4.5)}</svg>`,
+ cat:()=>`<svg viewBox="0 0 120 110" class="d3"><path d="M22 52 18 12 44 32Q60 26 76 32L102 12 98 52Q104 68 96 82 84 100 60 100 36 100 24 82 16 68 22 52Z" fill="url(#d3O)" stroke="url(#d3O)" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M26 22 38 36 28 44Z M94 22 82 36 92 44Z" fill="#ffb3c6" opacity=".8"/>${d3hi(44,46,16,9)}
+   <ellipse cx="45" cy="64" rx="7" ry="9" fill="url(#d3K)"/><ellipse cx="75" cy="64" rx="7" ry="9" fill="url(#d3K)"/><circle cx="42.5" cy="60.5" r="2.6" fill="#fff"/><circle cx="72.5" cy="60.5" r="2.6" fill="#fff"/>
+   <ellipse cx="34" cy="78" rx="7" ry="4.5" fill="#ff7aa2" opacity=".55" filter="url(#d3b2)"/><ellipse cx="86" cy="78" rx="7" ry="4.5" fill="#ff7aa2" opacity=".55" filter="url(#d3b2)"/>
+   <path d="M56 75h8l-4 4.5Z" fill="#e2557a"/><path d="M53 83q7 5 14 0" fill="none" stroke="#7a3a10" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ bee:()=>`<svg viewBox="0 0 120 100" class="d3"><ellipse cx="46" cy="30" rx="20" ry="14" fill="url(#d3W)" opacity=".85" transform="rotate(-25 46 30)"/><ellipse cx="72" cy="26" rx="20" ry="14" fill="url(#d3W)" opacity=".85" transform="rotate(20 72 26)"/>
+   <defs><clipPath id="d3beeC"><ellipse cx="60" cy="62" rx="38" ry="28"/></clipPath></defs><ellipse cx="60" cy="62" rx="38" ry="28" fill="url(#d3Y)"/>
+   <g clip-path="url(#d3beeC)" fill="url(#d3K)"><rect x="50" y="30" width="11" height="64" rx="4"/><rect x="70" y="30" width="11" height="64" rx="4"/></g>${d3hi(40,50,13,7)}
+   <circle cx="30" cy="60" r="4.5" fill="url(#d3K)"/><circle cx="28.8" cy="58.8" r="1.4" fill="#fff"/><path d="M98 62l8 2-8 3Z" fill="url(#d3K)"/><path d="M30 40q-6-14 2-20M38 38q0-14 10-16" fill="none" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+ headphones:()=>`<svg viewBox="0 0 120 110" class="d3"><path d="M22 66V54a38 38 0 0 1 76 0v12" fill="none" stroke="url(#d3band)" stroke-width="10" stroke-linecap="round"/>
+   <rect x="10" y="56" width="26" height="40" rx="12" fill="url(#d3M)"/><rect x="84" y="56" width="26" height="40" rx="12" fill="url(#d3M)"/><rect x="28" y="60" width="12" height="32" rx="6" fill="#16866a"/><rect x="80" y="60" width="12" height="32" rx="6" fill="#16866a"/>${d3hi(19,66,5,9,-10)}${d3hi(93,66,5,9,-10)}</svg>`,
+ popcorn:()=>`<svg viewBox="0 0 100 120" class="d3"><g>${[[30,34,14],[50,26,16],[70,34,14],[40,44,13],[60,42,14],[24,50,11],[76,50,11]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#d3C)"/>`).join("")}${d3hi(46,20,7,4)}</g>
+   <defs><clipPath id="d3popC"><path d="M16 52h68l-9 60H25Z"/></clipPath></defs><path d="M16 52h68l-9 60H25Z" fill="url(#d3W)"/><g clip-path="url(#d3popC)" fill="url(#d3R)"><path d="M18 52h12l3 60h-9Z M42 52h16v60H42Z M70 52h12l-6 60h-9Z"/></g>
+   <rect x="13" y="49" width="74" height="9" rx="4.5" fill="url(#d3R)"/>${d3hi(26,52,8,3,0)}</svg>`
+};
+document.body.insertAdjacentHTML("afterbegin",D3DEFS);
 const cap=t=>`<span class="cap">${t}</span>`;
 // slot = where it sits on the mat (px on a 980×620 board, centre point)
 const STICKER_W=980, STICKER_H=620;
@@ -2865,7 +2922,7 @@ const STICKERS=[
   {id:"orange",kind:"print tape",w:250,h:226,slot:{x:796,y:176,rot:3},html:()=>`<img src="${IMG.meOrange}" alt="">`},
   {id:"cd",kind:"cd",w:104,h:104,slot:{x:684,y:66,rot:0},html:`<div class="disc"></div><span class="cd-tag">on repeat</span>`},
   {id:"iwtv",kind:"iwtv",w:150,h:212,slot:{x:922,y:214,rot:6},html:IWTV},
-  {id:"spark",kind:"doodle",w:56,h:72,slot:{x:516,y:38,rot:0},html:SPARK},
+  {id:"spark",kind:"d3",w:66,h:66,slot:{x:516,y:40,rot:8},html:()=>D3.sparkle()},
   {id:"art",kind:"print",w:176,h:176,slot:{x:112,y:346,rot:-6},html:()=>`<img src="${IMG.artGirl}" alt="">`},
   {id:"kiss",kind:"round",w:118,h:118,slot:{x:234,y:262,rot:0},html:()=>`<img src="${IMG.meKiss}" alt="">`},
   {id:"strip",kind:"strip",w:100,h:280,slot:{x:318,y:410,rot:4},html:()=>STRIP(IMG.meLaugh,IMG.artPainting,IMG.meSmile)},
@@ -2878,13 +2935,17 @@ const STICKERS=[
   {id:"claude",kind:"app claude",w:54,h:54,slot:{x:706,y:450,rot:-10},html:()=>ICON_CLAUDE},
   {id:"rufus",kind:"rufus",w:124,h:124,slot:{x:96,y:548,rot:-8},html:RUFUS},
   {id:"beach",kind:"print pol beach",w:164,h:182,slot:{x:236,y:548,rot:4},html:()=>`<img src="${IMG.beach}" alt="">${cap("beach days")}`},
-  {id:"cat",kind:"catstk",w:124,h:124,slot:{x:394,y:556,rot:-6},html:CAT_STK},
+  {id:"cat",kind:"d3",w:94,h:86,slot:{x:384,y:574,rot:-8},html:()=>D3.cat()},
   {id:"blob",kind:"blobcut",w:84,h:76,slot:{x:364,y:42,rot:8},html:()=>blobMini()},
   {id:"xcard",kind:"xcard",w:228,h:132,slot:{x:636,y:556,rot:-3},html:()=>xCard()},
   {id:"camera",kind:"print",w:196,h:124,slot:{x:792,y:530,rot:-3},html:()=>`<img src="${IMG.camera}" alt="">`},
   {id:"food",kind:"round",w:120,h:120,slot:{x:918,y:572,rot:0},html:()=>`<img src="${IMG.food}" alt="">`},
   {id:"figma",kind:"app",w:54,h:54,slot:{x:964,y:332,rot:8},html:()=>ICON_FIGMA},
-  {id:"framer",kind:"app framer",w:50,h:50,slot:{x:540,y:350,rot:-6},html:()=>ICON_FRAMER}];
+  {id:"framer",kind:"app framer",w:50,h:50,slot:{x:540,y:350,rot:-6},html:()=>ICON_FRAMER},
+  {id:"phones",kind:"d3",w:84,h:78,slot:{x:762,y:58,rot:-8},html:()=>D3.headphones()},
+  {id:"popcorn",kind:"d3",w:68,h:82,slot:{x:842,y:338,rot:10},html:()=>D3.popcorn()},
+  {id:"star",kind:"d3",w:64,h:64,slot:{x:34,y:236,rot:-12},html:()=>D3.star()},
+  {id:"heart",kind:"d3",w:58,h:58,slot:{x:516,y:506,rot:10},html:()=>D3.heart()}];
 let stickerLayer=null, stickerEls=[], stkRaf=0, stkQ=[], stkT=0, stkStart=0, stkRank=[];
 const clamp=v=>v<0?0:v>1?1:v, smooth=t=>t*t*(3-2*t);
 function mountStickers(){
@@ -3374,7 +3435,7 @@ function initPGX(){
   document.querySelectorAll(".pgf.rec video").forEach(v=>{ v.muted=true; if(typeof cardIO!=="undefined"&&cardIO) cardIO.observe(v); });
 }
 /* ---------- the wall: visitors leave a sticky note on the About page (inspo: mercyasuquo.com) ---------- */
-const NW_COLORS=["#fff3a8","#ffd6e0","#cfe8ff","#d4f5c9","#ffe0b8","#e6dcff"], NW_STK={none:"",heart:"❤️",star:"⭐",sparkle:"✨",pin:"",tape:""};
+const NW_COLORS=["#fff3a8","#ffd6e0","#cfe8ff","#d4f5c9","#ffe0b8","#e6dcff"], NW_STK={none:"",heart:"h",star:"s",sparkle:"k",pin:"",tape:""}, NW_3D={heart:()=>D3.heart(),star:()=>D3.star(),sparkle:()=>D3.sparkle()};
 const NW_HEART=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>`;
 let nwState=null, nwA=Math.random()*6.28;
 function initWall(){
@@ -3387,10 +3448,10 @@ function initWall(){
   const center=()=>{ ox=board.clientWidth/2; oy=board.clientHeight/2; place(); };
   const place=()=>{ world.style.transform=`translate(${ox}px,${oy}px)`; board.style.backgroundPosition=`${ox}px ${oy}px,0 0`; };
   const noteHTML=n=>`<article class="nw-note${mine.has(n.id)?" me":""}" data-id="${n.id}" style="left:${n.x}px;top:${n.y}px;--c:${n.color};--r:${n.r||0}deg">
-      ${n.sticker==="tape"?'<span class="nw-tape"></span>':n.sticker==="pin"?'<span class="nw-pin"></span>':NW_STK[n.sticker]?`<span class="nw-stk" aria-hidden="true">${NW_STK[n.sticker]}</span>`:""}
+      ${n.sticker==="tape"?'<span class="nw-tape"></span>':n.sticker==="pin"?`<span class="nw-pin3">${D3.pin()}</span>`:NW_3D[n.sticker]?`<span class="nw-stk" aria-hidden="true">${NW_3D[n.sticker]()}</span>`:""}
       <p>${esc(n.text)}</p><footer><span class="who">– ${esc(n.name)}${n.city?`<small>${esc(n.city)}</small>`:""}</span>
       <button type="button" class="nw-heart${hearted.has(n.id)?" on":""}" data-heart="${n.id}" aria-label="Heart this note">${NW_HEART}<span>${hearts[n.id]||""}</span></button></footer></article>`;
-  const host=`<article class="nw-note host" style="left:-130px;top:-95px;--r:-1.5deg"><span class="nw-pin"></span><p><img class="face" src="img/avatar-192.webp?v=3" alt="">Hi, I’m Hafsoh. Thanks for stopping by!</p><p style="font-size:18px">This wall never ends. Leave a note, drag around to explore, and heart the ones you love.</p></article>`;
+  const host=`<article class="nw-note host" style="left:-130px;top:-95px;--r:-1.5deg"><span class="nw-pin3">${D3.pin()}</span><p><img class="face" src="img/avatar-192.webp?v=3" alt="">Hi, I’m Hafsoh. Thanks for stopping by!</p><p style="font-size:18px">This wall never ends. Leave a note, drag around to explore, and heart the ones you love.</p></article>`;
   const draw=()=>{ world.innerHTML=host+notes.map(noteHTML).join("");
     const cities={}; notes.forEach(n=>{ if(n.city) cities[n.city]=(cities[n.city]||0)+1; });
     const top=Object.entries(cities).sort((a,b)=>b[1]-a[1]).slice(0,5);
@@ -3414,7 +3475,7 @@ function initWall(){
   const ta=dlg.querySelector("textarea"), nm=dlg.querySelector("input"), go=dlg.querySelector(".go"), paper=dlg.querySelector(".nw-paper"), left=dlg.querySelector(".left");
   let color=NW_COLORS[0], sticker="heart";
   dlg.querySelector(".nw-sws").innerHTML=NW_COLORS.map((c,i)=>`<button type="button" class="nw-sw" style="--c:${c}" data-c="${c}" aria-label="Note colour ${i+1}" aria-pressed="${i===0}"></button>`).join("");
-  dlg.querySelector(".nw-sts").innerHTML=["heart","star","sparkle","pin","tape","none"].map(s=>`<button type="button" class="nw-st" data-s="${s}" aria-label="${s==="none"?"No sticker":s}" aria-pressed="${s===sticker}">${NW_STK[s]||({pin:"📍",tape:"🩹",none:"∅"}[s])}</button>`).join("");
+  dlg.querySelector(".nw-sts").innerHTML=["heart","star","sparkle","pin","tape","none"].map(s=>`<button type="button" class="nw-st" data-s="${s}" aria-label="${s==="none"?"No sticker":s}" aria-pressed="${s===sticker}">${NW_3D[s]?NW_3D[s]():s==="pin"?D3.pin():s==="tape"?'<span class="nw-st-tape"></span>':'<span class="nw-st-none">None</span>'}</button>`).join("");
   const sync=()=>{ paper.style.setProperty("--c",color); const n=140-ta.value.length; left.textContent=online?`${n} left`:`${n} left · saved on this device for now`; go.disabled=!ta.value.trim(); };
   dlg.addEventListener("click",e=>{ const c=e.target.closest("[data-c]"), s=e.target.closest("[data-s]");
     if(c){ color=c.dataset.c; dlg.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b===c)); sync(); }
