@@ -1717,16 +1717,16 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 /* Pixie palette: a fan of paint-chip cards */
 .stk-pal{background:none!important;box-shadow:none!important;padding:0!important}
 .stk-pal .chips{position:relative;width:100%;height:100%}
-.chip{position:absolute;left:0;right:0;top:calc(var(--i) * 38px);height:80px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:10px;
+.stk-pal .chip{position:absolute;left:0;right:0;top:calc(var(--i) * 38px);height:80px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:10px;
   background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%),var(--c);color:var(--ink);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 -1px 0 rgba(0,0,0,.04),0 -6px 12px -6px rgba(0,0,0,.22),0 12px 20px -12px rgba(0,0,0,.45);
   transition:top .5s cubic-bezier(.34,1.4,.64,1),transform .5s cubic-bezier(.34,1.4,.64,1)}
-.chip b{font:600 12.5px/1 var(--sans);letter-spacing:-.01em}
-.chip small{font:600 9.5px/1.2 ui-monospace,Menlo,monospace;opacity:.8}
-.chip em{position:absolute;left:12px;bottom:10px;font:500 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;opacity:.75}
+.stk-pal .chip b{font:600 12.5px/1 var(--sans);letter-spacing:-.01em}
+.stk-pal .chip small{font:600 9.5px/1.2 ui-monospace,Menlo,monospace;opacity:.8}
+.stk-pal .chip em{position:absolute;left:12px;bottom:10px;font:500 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;opacity:.75}
 .stk.set:hover .stk-pal{transform:none!important;box-shadow:none!important}
-.stk.set:hover .chip{top:calc(var(--i) * 44px - 18px);transform:rotate(calc((var(--i) - 1.5) * 1.5deg))}
-@media (prefers-reduced-motion:reduce){.chip{transition:none}}
+.stk.set:hover .stk-pal .chip{top:calc(var(--i) * 44px - 18px);transform:rotate(calc((var(--i) - 1.5) * 1.5deg))}
+@media (prefers-reduced-motion:reduce){.stk-pal .chip{transition:none}}
 /* ---------- 3D clay kit: placement + wall polish ---------- */
 .d3{width:100%;height:100%;overflow:visible;display:block}
 .stk-d3{background:none!important;box-shadow:none!important}
@@ -1973,7 +1973,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 
 /* ---- spacing + width pass ---- */
 :root:has(#fw){--col:720px}
-.view .sections{gap:96px!important;margin-top:96px!important}
+:root:has(#fw) .view .sections{gap:96px!important;margin-top:96px!important}
 .block.svc,.block.proc,.block.exp,.block.home-work{margin-top:0!important}
 /* ---- selected works: colour flood ---- */
 .fw{position:relative;isolation:isolate;margin-top:88px;padding:8px 0 40px}
@@ -2050,7 +2050,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 /* ---- one type scale for the whole site: 12 · 14 · 16 · 22 (case-study body reads at 15) ---- */
 :root{--t-xs:12px;--t-sm:14px;--t-md:16px;--t-lg:22px}
 /* 12: labels, tags, chips, captions, footer */
-.fw-tags span,.tag,.pw-step,.foot,.nw-chip,.nw-st-none,.toc p,.toc button,.view:has(.toc) figcaption,.view:has(.toc) .pill-link,.proc-foot{font-size:var(--t-xs)!important}
+.fw-tags span,.pw-step,.foot,.nw-chip,.nw-st-none,.toc p,.toc button,.view:has(.toc) figcaption,.view:has(.toc) .pill-link,.proc-foot{font-size:var(--t-xs)!important}
 /* 14: meta and secondary lines */
 .acc-num,.x-when,.card .row .meta,.tab,.eyebrow,.nw-write,.view:has(.toc) .crumb,.cs-sec h2,.cs-connect h2{font-size:var(--t-sm)!important}
 /* 16: body, names, headings on the homepage */
@@ -2063,6 +2063,24 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .wall-chip{font-size:var(--t-xs)!important}
 .wall-book,.wall-see{font-size:var(--t-md)!important}
 @media (max-width:640px){.acc-title{font-size:18px!important}.proc-text{font-size:19px!important}}
+
+/* ---- resume + tags, as in the Figma resume frame ---- */
+.skills .chip,.tag{display:inline-flex;align-items:center;background:var(--surface)!important;color:var(--fg)!important;border-radius:8px!important;padding:6px 10px!important;font:400 14px/normal var(--sans)!important;box-shadow:none!important;border:0!important}
+.svc-body{grid-template-columns:92px minmax(0,1fr) 32px!important;row-gap:16px}
+.svc-body .tags{grid-column:2!important;margin:0!important;max-width:none!important;gap:8px}
+.view:has(#pdf) .sections{gap:40px!important}
+.view:has(#pdf) .label{font-weight:500;color:var(--muted)}
+.view:has(#pdf) .sections p{line-height:22px}
+.view:has(#pdf) .skills{align-items:flex-start}
+.view:has(#pdf) .skills>span{color:var(--text);padding-top:6px}
+.view:has(#pdf) .chips{justify-content:flex-end;max-width:486px}
+.view:has(#pdf) .tool svg{width:28px;height:28px}
+.view:has(#pdf) .job-line{color:var(--text)}
+.view:has(#pdf) .bullets li{line-height:22px}
+.view:has(#pdf) .contact{flex-wrap:nowrap;align-items:center}
+.view:has(#pdf) .contact .links{flex:1;min-width:0}
+.view:has(#pdf) .contact .pill-btn{flex:none}
+@media (max-width:640px){.view:has(#pdf) .skills{flex-direction:column;gap:10px}.view:has(#pdf) .chips{justify-content:flex-start}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
