@@ -1731,6 +1731,8 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 .d3{width:100%;height:100%;overflow:visible;display:block}
 .stk-d3{background:none!important;box-shadow:none!important}
 .stk-d3 .d3{filter:drop-shadow(0 10px 10px rgba(40,20,10,.28)) drop-shadow(0 2px 2px rgba(40,20,10,.18))}
+img.d3.obj{object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.nw-stk img.d3.obj,.nw-st img.d3.obj{width:100%;height:100%}
 .stk.set:hover .stk-d3{box-shadow:none}
 .stk-rufus .d3{width:54px;height:auto;margin-top:-6px;filter:drop-shadow(0 4px 4px rgba(60,30,0,.3))}
 /* app icons become raised tiles */
@@ -2956,6 +2958,10 @@ const D3={
    <defs><clipPath id="d3popC"><path d="M16 52h68l-9 60H25Z"/></clipPath></defs><path d="M16 52h68l-9 60H25Z" fill="url(#d3W)"/><g clip-path="url(#d3popC)" fill="url(#d3R)"><path d="M18 52h12l3 60h-9Z M42 52h16v60H42Z M70 52h12l-6 60h-9Z"/></g>
    <rect x="13" y="49" width="74" height="9" rx="4.5" fill="url(#d3R)"/>${d3hi(26,52,8,3,0)}</svg>`
 };
+/* realistic cut-out objects (Pinterest photos, backgrounds removed) replace the drawn ones */
+const OBJ=n=>`<img class="d3 obj" src="img/obj-${n}.webp" alt="" draggable="false" loading="lazy" decoding="async">`;
+["star","heart","sparkle","popcorn","headphones"].forEach(n=>{D3[n]=()=>OBJ(n)});
+
 document.body.insertAdjacentHTML("afterbegin",D3DEFS);
 const cap=t=>`<span class="cap">${t}</span>`;
 const tornClip=(seed,amp=2.2)=>{ let x=Math.sin(seed)*1e4; const r=()=>{ x=Math.sin(x)*1e4; return x-Math.floor(x); }; const pts=[];
@@ -2977,7 +2983,7 @@ const STICKERS=[
   {id:"hawkins",kind:"print pol",w:160,h:224,slot:{x:580,y:168,rot:5},html:()=>`<img src="${IMG.hawkins}" alt="">${cap("Hawkins, finally")}`},
   {id:"orange",kind:"print tape",w:250,h:226,slot:{x:796,y:176,rot:3},html:()=>`<img src="${IMG.meOrange}" alt="">`},
   {id:"iwtv",kind:"iwtv",w:150,h:212,slot:{x:922,y:214,rot:6},html:IWTV},
-  {id:"spark",kind:"d3",w:66,h:66,slot:{x:516,y:40,rot:8},html:()=>D3.sparkle()},
+  {id:"spark",kind:"d3",w:62,h:62,slot:{x:514,y:36,rot:8},html:()=>D3.sparkle()},
   {id:"art",kind:"print",w:176,h:176,slot:{x:112,y:346,rot:-6},html:()=>`<img src="${IMG.artGirl}" alt="">`},
   {id:"kiss",kind:"round",w:118,h:118,slot:{x:234,y:262,rot:0},html:()=>`<img src="${IMG.meKiss}" alt="">`},
   {id:"strip",kind:"strip",w:100,h:280,slot:{x:318,y:410,rot:4},html:()=>STRIP(IMG.meLaugh,IMG.artPainting,IMG.meSmile)},
@@ -3004,10 +3010,10 @@ const STICKERS=[
   {id:"washi3",kind:"washi check",w:84,h:22,slot:{x:906,y:620,rot:-5},html:""},
   {id:"clip1",kind:"clip",w:20,h:48,slot:{x:330,y:600,rot:-12},html:CLIP},
   {id:"clip2",kind:"clip",w:20,h:48,slot:{x:600,y:296,rot:8},html:CLIP},
-  {id:"phones",kind:"d3",w:84,h:78,slot:{x:700,y:64,rot:-8},html:()=>D3.headphones()},
-  {id:"popcorn",kind:"d3",w:68,h:82,slot:{x:842,y:338,rot:10},html:()=>D3.popcorn()},
-  {id:"star",kind:"d3",w:64,h:64,slot:{x:34,y:236,rot:-12},html:()=>D3.star()},
-  {id:"heart",kind:"d3",w:54,h:54,slot:{x:452,y:528,rot:-10},html:()=>D3.heart()}];
+  {id:"phones",kind:"d3",w:72,h:91,slot:{x:704,y:46,rot:-8},html:()=>D3.headphones()},
+  {id:"popcorn",kind:"d3",w:76,h:86,slot:{x:838,y:334,rot:8},html:()=>D3.popcorn()},
+  {id:"star",kind:"d3",w:66,h:68,slot:{x:32,y:232,rot:-12},html:()=>D3.star()},
+  {id:"heart",kind:"d3",w:52,h:59,slot:{x:452,y:524,rot:-10},html:()=>D3.heart()}];
 let stickerLayer=null, stickerEls=[], stkRaf=0, stkQ=[], stkT=0, stkStart=0, stkRank=[];
 const clamp=v=>v<0?0:v>1?1:v, smooth=t=>t*t*(3-2*t);
 function mountStickers(){
