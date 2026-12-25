@@ -2019,9 +2019,9 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 /* how I work: one soft wash, and the reading head is the word you're on */
 .proc-card{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 45%,#fff),var(--surface) 70%)!important}
 :root:not([data-mode="light"]) .proc-card{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 80%,#fff 6%),var(--surface) 70%)!important}
-.pw{display:inline-block;padding:0 .07em;opacity:var(--o,.3);color:var(--fg);transform-origin:50% 70%;transition:opacity .35s cubic-bezier(.23,1,.32,1),transform .35s cubic-bezier(.34,1.4,.64,1),color .35s}
+.pw{display:inline-block;padding:0 .02em;opacity:var(--o,.3);color:var(--fg);transform-origin:50% 70%;transition:opacity .35s cubic-bezier(.23,1,.32,1),transform .35s cubic-bezier(.34,1.4,.64,1),color .35s}
 .pw.on{opacity:1}
-.pw.cur{opacity:1;transform:scale(1.12);color:var(--fg)}
+.pw.cur{opacity:1;transform:scale(1.08);color:var(--fg)}
 @media (prefers-reduced-motion:reduce){.pw.cur{transform:none}}
 
 /* ---- case study type, after shatermt.com: small, even, quiet; our column is wider and the pink contents line stays ---- */
@@ -2106,9 +2106,16 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 :root:not([data-mode="light"]) .acc-item{border-color:rgba(255,255,255,.07)}
 
 /* how I work: tighter frame so the text sits close to the column edge */
+.proc-text{text-align:left!important;hyphens:none}
 .proc-card{padding:28px 24px 18px!important;border-radius:20px!important}
 .proc-foot{margin-top:16px!important}
 @media (max-width:640px){.proc-card{padding:22px 18px 16px!important;border-radius:18px!important}}
+
+/* how I work: tighter frame so the text sits close to the column edge */
+.proc-text{text-align:left!important;hyphens:none}
+.proc-card{padding:26px 28px 18px!important;border-radius:22px!important}
+.proc-foot{margin-top:16px!important}
+@media (max-width:640px){.proc-card{padding:20px 18px 14px!important;border-radius:18px!important}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2278,24 +2285,24 @@ const PLAY=[
   {name:"Currency wallet", meta:"Card stack", vid:"walletCard"},
   {name:"Dropdown", meta:"Select menu", vid:"dropdown"}];
 /* ---------- playground: live frames (each one is the real demo in an iframe, mounted when it scrolls near) ---------- */
-const PGX=[["boarding-pass","Boarding pass","Ticket that flips"],
- ["coffee-dial","Coffee dial","Rotary picker"],["vision-board","Vision board","Drag and pin"],["split-bill","Split bill","Group payment"],
+const PGX=[["holiday-card","Christmas card","Crack the seal"],["buy-light","Buy electricity","Lights the city"],["boarding-pass","Boarding pass","Ticket that flips"],
+ ["coffee-dial","Coffee dial","Rotary picker"],["split-bill","Split bill","Group payment"],
  ["order-tracking","Order tracking","Live delivery status"],
  ["4am-subscription","4AM billing","Card motion"],["guild-join","Guild join","Spring physics"],["lvlup-onboarding","LVL UP onboarding","Onboarding pager"],["ride-dashboard","Ride dispatch","Live route"],
  ["travel-waitlist","Travel waitlist","Form states"],["signature-pad","Signature pad","Canvas drawing"],["glass-slider/volume","Volume slider","Glass thumb"],["glass-slider/text-size","Text size slider","Snaps to stops"],
  ["glass-slider/speed","Playback speed","Catches at 1×"],["agent-cards","Agent cards","Stacked agents"],["agent-cards-2","Agent cards II","Card deck"],["ai-input","AI input","Prompt field"],
  ["airtime-topup","Airtime top-up","Fintech flow"],["bank-transfer","Bank transfer","Send money"],["transfer-pending","Transfer pending","Progress state"],["bvn-verify","BVN verify","Identity check"],
- ["apex-pricing","Apex pricing","Plan toggle"],["apex-footer","Apex footer","Site footer"],["ata-rodo","Ata Rodo","Brand landing"],["weme","Weme","Landing page"],["video-agency-hero","Agency hero","Landing hero"],
+ ["apex-footer","Apex footer","Site footer","1100x640"],["ata-rodo","Ata Rodo","Brand landing"],
  ["password-strength","Password strength","Live meter"],["delete-undo","Delete and undo","Toast with undo"],["status-pills","Status pills","Morphing states"],["squeeze-upload","Squeeze upload","Upload button"],
  ["fabric-sheet","Fabric sheet","Bottom sheet"],["tutor-attach","Tutor attach","File picker"],["phoenix-journal","BFF Journal","Journal home"],
- ["/aot-settings/","AOT edit profile","Settings flow from Figma"]];
+ ["/aot-settings/","AOT edit profile","Settings flow from Figma","1440x1024"]];
 const PGX_REC=[["download","Download app","Button morph"],["unlock","Unlock level","Reward reveal"],["wallet","Wallet","Balance reveal"],["walletCard","Currency wallet","Card stack"],["dropdown","Dropdown","Select menu"]];
 const OPEN_SVG=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>`;
 const pgPoster=d=>d.startsWith("glass-slider/")?POSTER[{volume:"pgVolume","text-size":"pgTextSize",speed:"pgSpeed"}[d.split("/")[1]]]:d.startsWith("/")?POSTER.aotSettings:`img/pg/${d}.webp`;
 const pgURL=d=>d.startsWith("/")?d:PG_LIVE+d+"/";
 const pgEmbed=d=>d.startsWith("/")?d:PG_LIVE+d+"/?embed";
 function playgroundFrames(){
-  return `<div class="pgx">${PGX.map(([d,n,m])=>`<figure class="pgf" data-src="${pgEmbed(d)}" data-name="${esc(n)}"><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><a class="pgf-open" href="${pgURL(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} in a new tab">${OPEN_SVG}</a></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}
+  return `<div class="pgx">${PGX.map(([d,n,m,box])=>`<figure class="pgf" data-src="${pgEmbed(d)}" data-name="${esc(n)}"${box?` data-box="${box}"`:""}><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><a class="pgf-open" href="${pgURL(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} in a new tab">${OPEN_SVG}</a></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}
   ${PGX_REC.map(([v,n,m])=>`<figure class="pgf rec"><div class="cf"><div class="pgf-panel"><video class="cv" src="${VID[v]}" poster="${POSTER[v]}" muted loop playsinline preload="metadata" aria-label="${esc(n)} recording"></video><span class="pgf-tag">Recording</span></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}</div>`;
 }
 const jobs = [
@@ -2310,9 +2317,9 @@ const jobs = [
    bullets:["Designed credit and lending flows, turning complex rules into clear, calm steps.","Redesigned onboarding and identity checks to cut drop-off before a first application.","Designed dashboards that show repayments, limits and due dates at a glance.","Worked closely with engineers on handoff and a shared component library."]}];
 const SKILLS=[["Design",["Product design","UX research","Interaction design","Design systems","Tokens and theming","Prototyping","Brand identity"]],
               ["Build",["HTML and CSS","JavaScript","Motion and micro-interactions","AI-assisted workflows"]]];
-const tabs = [["websites","Websites"],["apps","Apps"],["playground","Playground"]]; /* App screenshots tab hidden until it has work */ /* brand identity tab hidden for now */
+const tabs = [["playground","Playground"],["websites","Websites"],["apps","Apps"]]; /* App screenshots tab hidden until it has work */ /* brand identity tab hidden for now */
 const WORK_TABS=tabs.map(t=>t[0]);
-let activeTab = "websites";
+let activeTab = "playground";
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const row = (name, meta, href, soon) => href
@@ -2666,7 +2673,7 @@ const PGI=(d,label,tag,bg,ar,dark)=>({label,tag,src:`img/pg/${d}-c.webp`,bg,ar,d
 function homeCraft(){
   const base=REEL.slice(0,9).flat().map(f=>f.label==="Ride dispatch"?{label:"Ride dispatch",tag:"Live route",src:"img/pg/ride-dashboard-c.webp",bg:"#edeef2",ar:"4/3",light:1,href:f.href}:f);
   const extra=[PGI("boarding-pass","Boarding pass","Ticket","#f5f5f5","4/5"),
-    PGI("vision-board","Vision board","Drag and pin","#f3f1ed","4/3"),PGI("coffee-dial","Coffee dial","Rotary picker","#f5f5f5","4/5"),
+    PGI("coffee-dial","Coffee dial","Rotary picker","#f5f5f5","4/5"),
     PGI("split-bill","Split bill","Group pay","#f5f5f5","4/5"),
     PGI("order-tracking","Order tracking","Live status","#f5f5f5","4/5")];
   const out=[]; for(let i=0;i<Math.max(base.length,extra.length);i++){ if(base[i]) out.push(base[i]); if(extra[i]) out.push(extra[i]); } return out;
@@ -3440,7 +3447,7 @@ render(); boot();
 
 <script>
 (()=>{
-const WALL=[["img/wall/w00.webp",0.625,"Trim","#trim"],["img/wall/w01.webp",0.808,"Trim","#trim"],["img/wall/p01.webp",1.14,"Agent cards","https://dhunidesigns.github.io/Engineering-Playground/agent-cards/"],["img/wall/w02.webp",0.735,"Trim","#trim"],["img/wall/p02.webp",1.698,"Airtime top-up","https://dhunidesigns.github.io/Engineering-Playground/airtime-topup/"],["img/wall/w03.webp",0.625,"Sello","#sello"],["img/wall/p03.webp",0.717,"Apex footer","https://dhunidesigns.github.io/Engineering-Playground/apex-footer/"],["img/wall/w04.webp",0.667,"Sello","#sello"],["img/wall/p04.webp",0.929,"Apex pricing","https://dhunidesigns.github.io/Engineering-Playground/apex-pricing/"],["img/wall/w05.webp",0.667,"Sello","#sello"],["img/wall/p05.webp",0.929,"Ata Rodo","https://dhunidesigns.github.io/Engineering-Playground/ata-rodo/"],["img/wall/w06.webp",1.7,"Sello","#sello"],["img/wall/p06.webp",1.698,"Bank transfer","https://dhunidesigns.github.io/Engineering-Playground/bank-transfer/"],["img/wall/w07.webp",0.625,"Pixie","#pixie"],["img/wall/p07.webp",1.698,"Boarding pass","https://dhunidesigns.github.io/Engineering-Playground/boarding-pass/"],["img/wall/w08.webp",0.621,"Pixie","#pixie"],["img/wall/w09.webp",0.867,"Pixie","#pixie"],["img/wall/p09.webp",1.698,"BVN verify","https://dhunidesigns.github.io/Engineering-Playground/bvn-verify/"],["img/wall/w10.webp",0.646,"4AM Club","#4am-club"],["img/wall/p10.webp",1.698,"Coffee dial","https://dhunidesigns.github.io/Engineering-Playground/coffee-dial/"],["img/wall/w11.webp",0.646,"4AM Club","#4am-club"],["img/wall/w12.webp",0.658,"4AM Club","#4am-club"],["img/wall/p12.webp",0.906,"Glossy buttons","https://dhunidesigns.github.io/Engineering-Playground/glossy-buttons/"],["img/wall/w13.webp",0.656,"4AM Club","#4am-club"],["img/wall/w14.webp",1.25,"4AM Club","#4am-club"],["img/wall/p14.webp",1.11,"Bedtime add-on","https://dhunidesigns.github.io/Engineering-Playground/kids-bedtime-addon-sheet/"],["img/wall/w15.webp",0.646,"BFF Journal","#phoenix"],["img/wall/w16.webp",0.979,"BFF Journal","#phoenix"],["img/wall/w17.webp",0.656,"BFF Journal","#phoenix"],["img/wall/p17.webp",1.194,"Order tracking","https://dhunidesigns.github.io/Engineering-Playground/order-tracking/"],["img/wall/w18.webp",0.621,"LVL UP","#lvl-up"],["img/wall/p18.webp",1.699,"BFF Journal","#phoenix"],["img/wall/w19.webp",0.658,"LVL UP","#lvl-up"],["img/wall/p19.webp",0.929,"Ride dispatch","https://dhunidesigns.github.io/Engineering-Playground/ride-dashboard/"],["img/wall/w20.webp",1.25,"LVL UP","#lvl-up"],["img/wall/w21.webp",0.646,"MatchMind","#matchmind"],["img/wall/p21.webp",0.819,"Signature pad","https://dhunidesigns.github.io/Engineering-Playground/signature-pad/"],["img/wall/w22.webp",0.656,"MatchMind","#matchmind"],["img/wall/p22.webp",1.698,"Split bill","https://dhunidesigns.github.io/Engineering-Playground/split-bill/"],["img/wall/w23.webp",0.917,"MatchMind","#matchmind"],["img/wall/p23.webp",1.54,"Transfer pending","https://dhunidesigns.github.io/Engineering-Playground/transfer-pending/"],["img/wall/w24.webp",0.625,"Arcast","#work/websites"],["img/wall/p24.webp",0.821,"Travel waitlist","https://dhunidesigns.github.io/Engineering-Playground/travel-waitlist/"],["img/wall/w25.webp",0.621,"Travel app","#work/playground"],["img/wall/p25.webp",1.698,"Tutor attach","https://dhunidesigns.github.io/Engineering-Playground/tutor-attach/"],["img/wall/w26.webp",0.671,"Tasks dashboard","#work/playground"],["img/wall/p26.webp",0.835,"Vision board","https://dhunidesigns.github.io/Engineering-Playground/vision-board/"],["img/wall/w27.webp",0.681,"Blog app","#work/playground"],["img/wall/w28.webp",1.0,"AOT settings","#work/playground"],["img/wall/w29.webp",1.0,"AOT settings","#work/playground"],["img/wall/w30.webp",0.633,"Ride dispatch","#work/playground"],["img/wall/w31.webp",1.25,"Guild join","#work/playground"],["img/wall/w32.webp",1.699,"Wallet","#work/playground"],["img/wall/w33.webp",0.808,"Wallet card","#work/playground"],["img/wall/w34.webp",0.833,"Download button","#work/playground"],["img/wall/w35.webp",0.833,"Unlock level","#work/playground"],["img/wall/w36.webp",0.669,"Weme","#work/websites"],["img/wall/w37.webp",0.669,"Agency hero","#work/websites"],["img/wall/w38.webp",0.71,"AOT settings","#work/playground"],["img/wall/w39.webp",0.621,"Signature","#work/playground"]];
+const WALL=[["img/wall/w00.webp",0.625,"Trim","#trim"],["img/wall/w01.webp",0.808,"Trim","#trim"],["img/wall/p01.webp",1.14,"Agent cards","https://dhunidesigns.github.io/Engineering-Playground/agent-cards/"],["img/wall/w02.webp",0.735,"Trim","#trim"],["img/wall/p02.webp",1.698,"Airtime top-up","https://dhunidesigns.github.io/Engineering-Playground/airtime-topup/"],["img/wall/w03.webp",0.625,"Sello","#sello"],["img/wall/p03.webp",0.717,"Apex footer","https://dhunidesigns.github.io/Engineering-Playground/apex-footer/"],["img/wall/w04.webp",0.667,"Sello","#sello"],["img/wall/w05.webp",0.667,"Sello","#sello"],["img/wall/p05.webp",0.929,"Ata Rodo","https://dhunidesigns.github.io/Engineering-Playground/ata-rodo/"],["img/wall/w06.webp",1.7,"Sello","#sello"],["img/wall/p06.webp",1.698,"Bank transfer","https://dhunidesigns.github.io/Engineering-Playground/bank-transfer/"],["img/wall/w07.webp",0.625,"Pixie","#pixie"],["img/wall/p07.webp",1.698,"Boarding pass","https://dhunidesigns.github.io/Engineering-Playground/boarding-pass/"],["img/wall/w08.webp",0.621,"Pixie","#pixie"],["img/wall/w09.webp",0.867,"Pixie","#pixie"],["img/wall/p09.webp",1.698,"BVN verify","https://dhunidesigns.github.io/Engineering-Playground/bvn-verify/"],["img/wall/w10.webp",0.646,"4AM Club","#4am-club"],["img/wall/p10.webp",1.698,"Coffee dial","https://dhunidesigns.github.io/Engineering-Playground/coffee-dial/"],["img/wall/w11.webp",0.646,"4AM Club","#4am-club"],["img/wall/w12.webp",0.658,"4AM Club","#4am-club"],["img/wall/p12.webp",0.906,"Glossy buttons","https://dhunidesigns.github.io/Engineering-Playground/glossy-buttons/"],["img/wall/w13.webp",0.656,"4AM Club","#4am-club"],["img/wall/w14.webp",1.25,"4AM Club","#4am-club"],["img/wall/p14.webp",1.11,"Bedtime add-on","https://dhunidesigns.github.io/Engineering-Playground/kids-bedtime-addon-sheet/"],["img/wall/w15.webp",0.646,"BFF Journal","#phoenix"],["img/wall/w16.webp",0.979,"BFF Journal","#phoenix"],["img/wall/w17.webp",0.656,"BFF Journal","#phoenix"],["img/wall/p17.webp",1.194,"Order tracking","https://dhunidesigns.github.io/Engineering-Playground/order-tracking/"],["img/wall/w18.webp",0.621,"LVL UP","#lvl-up"],["img/wall/p18.webp",1.699,"BFF Journal","#phoenix"],["img/wall/w19.webp",0.658,"LVL UP","#lvl-up"],["img/wall/p19.webp",0.929,"Ride dispatch","https://dhunidesigns.github.io/Engineering-Playground/ride-dashboard/"],["img/wall/w20.webp",1.25,"LVL UP","#lvl-up"],["img/wall/w21.webp",0.646,"MatchMind","#matchmind"],["img/wall/p21.webp",0.819,"Signature pad","https://dhunidesigns.github.io/Engineering-Playground/signature-pad/"],["img/wall/w22.webp",0.656,"MatchMind","#matchmind"],["img/wall/p22.webp",1.698,"Split bill","https://dhunidesigns.github.io/Engineering-Playground/split-bill/"],["img/wall/w23.webp",0.917,"MatchMind","#matchmind"],["img/wall/p23.webp",1.54,"Transfer pending","https://dhunidesigns.github.io/Engineering-Playground/transfer-pending/"],["img/wall/w24.webp",0.625,"Arcast","#work/websites"],["img/wall/p24.webp",0.821,"Travel waitlist","https://dhunidesigns.github.io/Engineering-Playground/travel-waitlist/"],["img/wall/w25.webp",0.621,"Travel app","#work/playground"],["img/wall/p25.webp",1.698,"Tutor attach","https://dhunidesigns.github.io/Engineering-Playground/tutor-attach/"],["img/wall/w26.webp",0.671,"Tasks dashboard","#work/playground"],["img/wall/w27.webp",0.681,"Blog app","#work/playground"],["img/wall/w28.webp",1.0,"AOT settings","#work/playground"],["img/wall/w29.webp",1.0,"AOT settings","#work/playground"],["img/wall/w30.webp",0.633,"Ride dispatch","#work/playground"],["img/wall/w31.webp",1.25,"Guild join","#work/playground"],["img/wall/w32.webp",1.699,"Wallet","#work/playground"],["img/wall/w33.webp",0.808,"Wallet card","#work/playground"],["img/wall/w34.webp",0.833,"Download button","#work/playground"],["img/wall/w35.webp",0.833,"Unlock level","#work/playground"],["img/wall/w36.webp",0.669,"Weme","#work/websites"],["img/wall/w37.webp",0.669,"Agency hero","#work/websites"],["img/wall/w38.webp",0.71,"AOT settings","#work/playground"],["img/wall/w39.webp",0.621,"Signature","#work/playground"]];
 /* ===== Book a call, intro wall, peeling selected works and the music player ===== */
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), smo=e=>e*e*(3-2*e), outCubic=e=>1-Math.pow(1-e,3);
@@ -3718,6 +3725,7 @@ function initPGX(){
   if(pgxIO){ pgxIO.disconnect(); pgxIO=null; }
   const figs=[...document.querySelectorAll(".pgf[data-src],.bx[data-src]")]; if(!figs.length) return;
   const size=f=>{ const p=f.querySelector(".pgf-panel"), vp=f.querySelector(".pgf-vp"), w=p.clientWidth, h=p.clientHeight; if(!w) return;
+    if(f.dataset.box){ const [cw,ch]=f.dataset.box.split("x").map(Number), k=Math.min(w/cw,h/ch); vp.style.width=(w/k)+"px"; vp.style.height=(h/k)+"px"; vp.style.left="0px"; vp.style.transform=`scale(${k})`; return; }
     const s=Math.min(w/720,h/1100,1), vw=Math.min(w/s,p.classList.contains("dark")?1100:1e9); vp.style.width=vw+"px"; vp.style.height=(h/s)+"px"; vp.style.left=((w-vw*s)/2)+"px"; vp.style.transform=`scale(${s})`; };
   const mount=f=>{ if(f._ifr) return; size(f); const fr=document.createElement("iframe"); fr.src=f.dataset.src; fr.title=f.dataset.name+" live demo"; fr.setAttribute("scrolling","no");
     fr.setAttribute("allow","clipboard-write"); fr.addEventListener("load",()=>f.classList.add("loaded"),{once:true}); f.querySelector(".pgf-vp").appendChild(fr); f._ifr=fr; };
