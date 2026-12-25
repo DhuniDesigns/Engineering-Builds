@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-mode="light">
 <head>
+<script>try{var p=localStorage.getItem("dd-theme-pick");document.documentElement.setAttribute("data-mode",p?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="I make AI products simpler to use and easier to trust. UI/UX designer, product designer and design engineer.">
@@ -2005,12 +2006,12 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 /* ---- page change ---- */
 .dock{view-transition-name:vt-dock}.np{view-transition-name:vt-np}
 ::view-transition{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
-::view-transition-group(root){animation-duration:1s}
-::view-transition-old(root){animation:vt-sink .4s cubic-bezier(.65,0,.35,1) both;transform-origin:50% 50vh}
-::view-transition-new(root){animation:vt-rise 1s both;transform-origin:50% 50vh;border-radius:18px;box-shadow:0 -1px 0 rgba(0,0,0,.04),0 -24px 60px -20px rgba(0,0,0,.25)}
-@keyframes vt-sink{to{transform:scale(.8);border-radius:18px}}
-@keyframes vt-rise{0%{transform:translateY(100%) scale(.8);animation-timing-function:cubic-bezier(.23,1,.32,1)}
-  55%{transform:translateY(0) scale(.8);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+::view-transition-group(root){animation-duration:.58s}
+::view-transition-old(root){animation:vt-sink .26s cubic-bezier(.65,0,.35,1) both;transform-origin:50% 50vh}
+::view-transition-new(root){animation:vt-rise .58s both;transform-origin:50% 50vh;border-radius:18px;box-shadow:0 -1px 0 rgba(0,0,0,.04),0 -24px 60px -20px rgba(0,0,0,.25)}
+@keyframes vt-sink{to{transform:scale(.88);border-radius:18px}}
+@keyframes vt-rise{0%{transform:translateY(70%) scale(.88);animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  55%{transform:translateY(0) scale(.88);animation-timing-function:cubic-bezier(.65,0,.35,1)}
   100%{transform:none;border-radius:0}}
 .vt-page .view{animation:none!important}
 .vt-page .rise{animation-delay:0s!important}
@@ -2914,13 +2915,17 @@ function initStrip(){
 /* theme */
 const root=document.documentElement, themeBtn=document.getElementById("theme");
 function setTheme(light){ root.setAttribute("data-mode", light?"light":"dark"); themeBtn.setAttribute("aria-pressed", light);
-  themeBtn.setAttribute("aria-label", light?"Switch to dark mode":"Switch to light mode"); try{localStorage.setItem("dd-theme", light?"light":"dark")}catch(_){} }
-let saved=null; try{saved=localStorage.getItem("dd-theme")}catch(_){}
-setTheme(saved!=="dark");
+  themeBtn.setAttribute("aria-label", light?"Switch to dark mode":"Switch to light mode"); }
+/* first visit follows the visitor's system theme; once they press the toggle, their pick is remembered */
+const sysDark=matchMedia("(prefers-color-scheme: dark)");
+let picked=null; try{picked=localStorage.getItem("dd-theme-pick")}catch(_){}
+setTheme(picked ? picked==="light" : !sysDark.matches);
+sysDark.addEventListener("change",e=>{ let p=null; try{p=localStorage.getItem("dd-theme-pick")}catch(_){} if(!p) setTheme(!e.matches); });
 let themeBusy=false;
 themeBtn.addEventListener("click",()=>{
   if(themeBusy) return;
   const toLight=root.getAttribute("data-mode")!=="light"; sfx.theme(toLight);
+  try{localStorage.setItem("dd-theme-pick", toLight?"light":"dark")}catch(_){}
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){ setTheme(toLight); return; }
   themeBusy=true;
   themeBtn.setAttribute("aria-pressed",String(toLight));   // the icon morphs right away, the circle grows out of it
