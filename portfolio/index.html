@@ -1936,27 +1936,6 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
 /* text sections live in the reading column, grids keep the wider frame */
 .svc.wideblock,.proc.wideblock,.exp.wideblock{width:100%;max-width:var(--col);margin-left:auto;margin-right:auto}
 .block.svc,.block.proc,.block.exp,.block.home-work{margin-top:120px}
-/* services: plain hairline list */
-.acc-item{border-top:1px solid var(--rule)}
-.acc-item:first-child{border-top:0}
-.acc-btn{padding:13px 0!important;gap:16px;grid-template-columns:1fr 20px}
-.acc-head{gap:14px}
-.acc-num{font-size:14px;font-weight:400;color:var(--muted)}
-.acc-title{font-size:16px!important;font-weight:400!important;letter-spacing:-.005em!important;line-height:26px!important}
-.acc-btn:hover .acc-title{transform:none}
-.acc-item:not(.open) .acc-num,.acc-item:not(.open) .acc-title{opacity:1}
-.acc-item:not(.open) .acc-title{color:var(--text)}
-.acc-item:not(.open) .acc-btn:hover .acc-title{color:var(--fg)}
-.acc-tog{width:20px!important;height:20px!important;background:none!important}
-.acc-tog i{background:var(--muted)!important}
-.svc-body p{font-size:15px;line-height:24px;color:var(--text)}
-.acc-item.open .acc-btn{padding-bottom:4px!important}
-.tag{font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--tile-ring);color:var(--text)}
-/* how I work: no card, just the sentence */
-.proc-card{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
-.proc-card::before,.proc-card::after{display:none!important}
-.proc-text{font:400 16px/28px var(--sans)!important;letter-spacing:-.005em!important}
-.proc-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
 /* experience: role · company, date on the right, one quiet line below */
 .xlist{border-top:1px solid var(--rule)}
 .xrow{grid-template-columns:1fr auto!important;grid-template-areas:"co when" "desc desc";gap:2px 16px!important;padding:12px 0!important;border-top:1px solid var(--rule)!important;align-items:baseline}
@@ -1993,11 +1972,9 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
 @media (max-width:640px){.block.svc,.block.proc,.block.exp,.block.home-work{margin-top:88px}#build-grid .grid.wide{grid-template-columns:1fr!important;gap:28px!important}}
 
 /* ---- spacing + width pass ---- */
-:root{--col:720px}
+:root{--col:1000px}
 .view .sections{gap:96px!important;margin-top:96px!important}
 .block.svc,.block.proc,.block.exp,.block.home-work{margin-top:0!important}
-.proc-text{line-height:40px!important}
-.pw-step{vertical-align:1px}
 /* ---- selected works: colour flood ---- */
 .fw{position:relative;isolation:isolate;margin-top:88px;padding:8px 0 40px}
 .fw-bg{position:absolute;top:-120px;bottom:-120px;left:calc(50% - 50vw);width:100vw;z-index:-1;pointer-events:none}
@@ -2007,7 +1984,7 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
 :root:not([data-mode="light"]) .fw-sticky i{background:color-mix(in srgb,var(--c) 16%,var(--bg))}
 .fw-bg{-webkit-mask:linear-gradient(transparent,#000 120px,#000 calc(100% - 120px),transparent);mask:linear-gradient(transparent,#000 120px,#000 calc(100% - 120px),transparent)}
 .fw-title{font-weight:500;color:var(--fg);margin:0 0 20px}
-.fw-list{display:flex;flex-direction:column;gap:32px;width:min(calc(100vw - 32px),900px);margin-left:50%;translate:-50% 0}
+.fw-list{display:flex;flex-direction:column;gap:32px;width:min(calc(100vw - 32px),1000px);margin-left:50%;translate:-50% 0}
 .fw-card{padding:12px;border-radius:14px;background:var(--c);transition:background-color .45s cubic-bezier(.23,1,.32,1)}
 :root:not([data-mode="light"]) .fw-card{background:color-mix(in srgb,var(--c) 22%,var(--bg))}
 .fw-card.on{background:transparent!important}
