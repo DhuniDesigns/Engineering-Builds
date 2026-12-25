@@ -1699,6 +1699,34 @@ html.wall-on .np{opacity:0!important;pointer-events:none!important}
 
 /* collage grew a row for the new photos */
 .collage{aspect-ratio:980/760!important}
+/* ---------- collage as a scrapbook: paper scraps, washi, clips, paint chips ---------- */
+.stk:has(.stk-scrap),.stk:has(.stk-washi),.stk:has(.stk-clip){pointer-events:none}
+.stk-scrap,.stk-washi,.stk-clip{background:none!important;box-shadow:none!important;border-radius:0!important}
+.stk-scrap{filter:drop-shadow(0 1px 1px rgba(0,0,0,.12)) drop-shadow(0 10px 14px rgba(60,40,10,.16))}
+.scrap{position:absolute;inset:0}
+.scrap.kraft{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18),transparent 40%),repeating-linear-gradient(17deg,rgba(90,60,20,.05) 0 2px,transparent 2px 6px),linear-gradient(160deg,#d8b98e,#c9a476)}
+.scrap.grid{background:linear-gradient(rgba(214,90,140,.16) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(214,90,140,.16) 1px,transparent 1px) 0 0/16px 16px,#ffe7ef}
+.scrap.lined{background:linear-gradient(90deg,transparent 28px,rgba(230,80,80,.45) 28px 29.5px,transparent 29.5px),repeating-linear-gradient(transparent 0 19px,rgba(80,120,200,.28) 19px 20px),#fffdf5}
+.scrap.pink{background:radial-gradient(rgba(255,255,255,.5) 1.2px,transparent 1.3px) 0 0/10px 10px,#f9c6d8}
+:root:not([data-mode="light"]) .stk-scrap{filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) brightness(.86)}
+.stk-washi{opacity:.92;mask:linear-gradient(90deg,transparent 0,#000 3px,#000 calc(100% - 3px),transparent 100%);box-shadow:0 1px 2px rgba(0,0,0,.12)!important}
+.stk-washi.dots{background:radial-gradient(#fff 2px,transparent 2.4px) 0 0/10px 10px,#ffb3c7!important}
+.stk-washi.stripe{background:repeating-linear-gradient(45deg,#b8e0ff 0 6px,#e3f2ff 6px 12px)!important}
+.stk-washi.check{background:conic-gradient(#ffe28a 25%,#fff4c7 0 50%,#ffe28a 0 75%,#fff4c7 0) 0 0/10px 10px!important}
+.stk-clip svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.3))}
+/* Pixie palette: a fan of paint-chip cards */
+.stk-pal{background:none!important;box-shadow:none!important;padding:0!important}
+.stk-pal .chips{position:relative;width:100%;height:100%}
+.chip{position:absolute;left:0;right:0;top:calc(var(--i) * 38px);height:80px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%),var(--c);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 -1px 0 rgba(0,0,0,.04),0 -6px 12px -6px rgba(0,0,0,.22),0 12px 20px -12px rgba(0,0,0,.45);
+  transition:top .5s cubic-bezier(.34,1.4,.64,1),transform .5s cubic-bezier(.34,1.4,.64,1)}
+.chip b{font:600 12.5px/1 var(--sans);letter-spacing:-.01em}
+.chip small{font:600 9.5px/1.2 ui-monospace,Menlo,monospace;opacity:.8}
+.chip em{position:absolute;left:12px;bottom:10px;font:500 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;opacity:.75}
+.stk.set:hover .stk-pal{transform:none!important;box-shadow:none!important}
+.stk.set:hover .chip{top:calc(var(--i) * 44px - 18px);transform:rotate(calc((var(--i) - 1.5) * 1.5deg))}
+@media (prefers-reduced-motion:reduce){.chip{transition:none}}
 /* ---------- 3D clay kit: placement + wall polish ---------- */
 .d3{width:100%;height:100%;overflow:visible;display:block}
 .stk-d3{background:none!important;box-shadow:none!important}
@@ -2894,7 +2922,7 @@ const BAT=`<svg viewBox="0 0 64 28" fill="currentColor"><path d="M32 8c2-4 3-6 3
 const BEE=`<svg viewBox="0 0 60 48"><ellipse cx="22" cy="12" rx="11" ry="8" fill="#fff" opacity=".85" stroke="#2b1d14" stroke-width="2"/><ellipse cx="38" cy="12" rx="11" ry="8" fill="#fff" opacity=".85" stroke="#2b1d14" stroke-width="2"/><ellipse cx="30" cy="30" rx="18" ry="13" fill="#f6c33b" stroke="#2b1d14" stroke-width="2.4"/><path d="M24 18v24M34 18v24" stroke="#2b1d14" stroke-width="5"/><circle cx="44" cy="27" r="2" fill="#2b1d14"/><path d="M11 33l-6 3" stroke="#2b1d14" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const SUN=`<svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a"/><stop offset=".55" stop-color="#ffd7a8"/><stop offset=".56" stop-color="#3fa7c9"/><stop offset="1" stop-color="#1f6f97"/></linearGradient></defs><rect width="200" height="130" fill="url(#skyG)"/><circle cx="140" cy="62" r="22" fill="#fff4d6"/><path d="M0 84q25-8 50 0t50 0 50 0 50 0v46H0z" fill="#2e8fb5"/><path d="M0 98q25-7 50 0t50 0 50 0 50 0v32H0z" fill="#62c1dc" opacity=".8"/><path d="M0 112q40-10 90-2t110-4v24H0z" fill="#f2d6a2"/><path d="M34 112c2-26 6-44 14-58" stroke="#5a3a1c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 54c-12-2-22 4-26 10 10-6 20-6 26-10zm0 0c4-10 14-14 24-12-10 2-18 8-24 12zm0 0c10-4 22 0 26 8-8-6-18-8-26-8zm0 0c-6-8-18-10-26-6 10 0 20 2 26 6z" fill="#2f7a3b"/></svg>`;
 const NOTE=`<div class="lines"></div><p>make it work,<br>then make it<br><u>feel right.</u></p><i class="pin"></i>`;
-const PAL=()=>`<div class="sw">${[["#732ceb","Compound"],["#ff8fd2","Dhuni"],["#f6c33b","Danfo"],["#1f8a4c","Eko"]].map(([c,n])=>`<span style="--c:${c}"><i></i><b>${c.toUpperCase()}</b><small>${n}</small></span>`).join("")}</div><em>pixie · palette 01</em>`;
+const PAL=()=>`<div class="chips">${[["#732ceb","Compound","#fff"],["#ff8fd2","Dhuni","#3b0d2a"],["#f6c33b","Danfo","#3a2a00"],["#1f8a4c","Eko","#fff"]].map(([c,n,ink],i)=>`<span class="chip" style="--c:${c};--ink:${ink};--i:${i}"><b>${n}</b><small>${c.toUpperCase()}</small>${i===3?'<em>Pixie · palette 01</em>':""}</span>`).join("")}</div>`;
 const IWTV=`<small>Now watching</small><b>Interview<br><span>with the</span><br>Vampire</b>${BAT}<em>bingeing, again</em>`;
 const RUFUS=()=>`${D3.bee()}<b>Rufus <i>&amp;</i> Bee</b><small>Lagos · weekend treat</small>`;
 
@@ -2930,9 +2958,18 @@ const D3={
 };
 document.body.insertAdjacentHTML("afterbegin",D3DEFS);
 const cap=t=>`<span class="cap">${t}</span>`;
+const tornClip=(seed,amp=2.2)=>{ let x=Math.sin(seed)*1e4; const r=()=>{ x=Math.sin(x)*1e4; return x-Math.floor(x); }; const pts=[];
+  for(let i=0;i<=20;i++) pts.push(`${i*5}% ${(r()*amp).toFixed(1)}%`); for(let i=1;i<=12;i++) pts.push(`${100-r()*amp*.8}% ${i*8.33}%`);
+  for(let i=20;i>=0;i--) pts.push(`${i*5}% ${100-r()*amp}%`); for(let i=11;i>=1;i--) pts.push(`${r()*amp*.8}% ${i*8.33}%`); return `polygon(${pts.join(",")})`; };
+const SCRAP=(cls,seed)=>`<div class="scrap ${cls}" style="clip-path:${tornClip(seed)}"></div>`;
+const CLIP=`<svg viewBox="0 0 30 70" fill="none" stroke-width="3.2" stroke-linecap="round"><defs><linearGradient id="clipG" x1="0" x2="1"><stop offset="0" stop-color="#9aa1ae"/><stop offset=".45" stop-color="#f3f5f9"/><stop offset="1" stop-color="#7d8594"/></linearGradient></defs><path d="M9 22V54a6 6 0 0 0 12 0V12a9 9 0 0 0-18 0v44a12 12 0 0 0 24 0V22" stroke="url(#clipG)"/></svg>`;
 // slot = where it sits on the mat (px on a 980×620 board, centre point)
 const STICKER_W=980, STICKER_H=760;
 const STICKERS=[
+  {id:"scrapK",kind:"scrap",w:330,h:300,slot:{x:520,y:206,rot:-3},html:()=>SCRAP("kraft",3)},
+  {id:"scrapG",kind:"scrap",w:330,h:250,slot:{x:216,y:640,rot:2.5},html:()=>SCRAP("grid",7)},
+  {id:"scrapL",kind:"scrap",w:300,h:200,slot:{x:820,y:672,rot:-2},html:()=>SCRAP("lined",11)},
+  {id:"scrapP",kind:"scrap",w:220,h:260,slot:{x:150,y:330,rot:-6},html:()=>SCRAP("pink",5)},
   {id:"cube",kind:"lcube",w:176,h:176,slot:{x:112,y:126,rot:0},html:()=>lagosCube()},
   {id:"note",kind:"note",w:150,h:150,slot:{x:262,y:118,rot:-4},html:NOTE},
   {id:"selfie",kind:"print dark tape",w:190,h:236,slot:{x:410,y:190,rot:-4},html:()=>`<img src="${IMG.meSelfie}" alt="">`},
@@ -2945,7 +2982,7 @@ const STICKERS=[
   {id:"art",kind:"print",w:176,h:176,slot:{x:112,y:346,rot:-6},html:()=>`<img src="${IMG.artGirl}" alt="">`},
   {id:"kiss",kind:"round",w:118,h:118,slot:{x:234,y:262,rot:0},html:()=>`<img src="${IMG.meKiss}" alt="">`},
   {id:"strip",kind:"strip",w:100,h:280,slot:{x:318,y:410,rot:4},html:()=>STRIP(IMG.meLaugh,IMG.artPainting,IMG.meSmile)},
-  {id:"pal",kind:"pal",w:168,h:196,slot:{x:452,y:418,rot:-5},html:PAL},
+  {id:"pal",kind:"pal",w:156,h:196,slot:{x:438,y:420,rot:-5},html:PAL},
   {id:"live",kind:"live",w:112,h:112,slot:{x:540,y:270,rot:-7},html:()=>`<video src="${VID.meLive}" poster="${POSTER.meLive}" muted loop playsinline autoplay></video><span class="lv">LIVE</span>`},
   {id:"outfit",kind:"print pol",w:162,h:236,slot:{x:600,y:410,rot:2},html:()=>`<img src="${IMG.meOutfit}" alt="">${cap("all black, always")}`},
   {id:"ticket",kind:"ticket",w:220,h:88,slot:{x:722,y:322,rot:-8},html:TICKET},
@@ -2963,6 +3000,11 @@ const STICKERS=[
   {id:"food",kind:"round",w:120,h:120,slot:{x:918,y:572,rot:0},html:()=>`<img src="${IMG.food}" alt="">`},
   {id:"figma",kind:"app",w:54,h:54,slot:{x:964,y:332,rot:8},html:()=>ICON_FIGMA},
   {id:"framer",kind:"app framer",w:50,h:50,slot:{x:540,y:350,rot:-6},html:()=>ICON_FRAMER},
+  {id:"washi1",kind:"washi dots",w:96,h:24,slot:{x:96,y:494,rot:-8},html:""},
+  {id:"washi2",kind:"washi stripe",w:90,h:24,slot:{x:524,y:512,rot:6},html:""},
+  {id:"washi3",kind:"washi check",w:84,h:22,slot:{x:906,y:620,rot:-5},html:""},
+  {id:"clip1",kind:"clip",w:20,h:48,slot:{x:330,y:600,rot:-12},html:CLIP},
+  {id:"clip2",kind:"clip",w:20,h:48,slot:{x:600,y:296,rot:8},html:CLIP},
   {id:"phones",kind:"d3",w:84,h:78,slot:{x:762,y:58,rot:-8},html:()=>D3.headphones()},
   {id:"popcorn",kind:"d3",w:68,h:82,slot:{x:842,y:338,rot:10},html:()=>D3.popcorn()},
   {id:"star",kind:"d3",w:64,h:64,slot:{x:34,y:236,rot:-12},html:()=>D3.star()},
