@@ -26,7 +26,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&family=Dancing+Script:wght@500&family=Overlock:ital,wght@1,700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&family=Dancing+Script:wght@500&family=Overlock:ital,wght@1,700&family=Caveat:wght@500;600&display=swap">
 <style>
 /* Layout: one 600px reading column, centred; galleries break out to 1000px (grids) or bleed to the right edge (home strip). Dark-first, light on toggle. */
 :root{
@@ -1909,6 +1909,88 @@ img.d3.obj{object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-ev
   .proc-foot{font-size:13px;flex-wrap:wrap}.proc-foot span{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){.acc-btn,.acc-title,.acc-tog,.acc-tog i,.acc-body,.svc-body p,.tag,.pw,.pw-step,.grid.wide a.card,.pgx .pgf{transition:none!important}}
+
+/* ================= clean system (Dec 2026) =================
+   One quiet reading column, one type size, two greys, hairlines,
+   and soft grey tiles for the work. Everything below overrides the older layers. */
+:root{--sans:"Inter","Inter Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--col:620px;
+  --bg:#18181a;--surface:#202022;--fg:#f2f2f3;--text:#9d9da3;--muted:#6e6e74;--rule:rgba(255,255,255,.08);--tile-ring:rgba(255,255,255,.07)}
+:root[data-mode="light"],.theme-clone[data-mode="light"]{--bg:#fcfcfc;--surface:#f4f4f4;--fg:#111;--text:#6f6f6f;--muted:#a3a3a6;--rule:rgba(0,0,0,.07);--tile-ring:rgba(0,0,0,.07)}
+body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+/* links: quiet underline that darkens on hover */
+.u,.hl,.intro a{color:var(--fg);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--fg) 16%,transparent);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s ease}
+.u:hover,.hl:hover,.hl:focus-visible,.intro a:hover{text-decoration-color:var(--fg);background:none;color:var(--fg);opacity:1}
+.hl{padding:0;margin:0;border-radius:0}
+/* intro: first line in ink, the rest in grey */
+.intro{gap:18px}
+.intro p{font-size:16px;line-height:26px;color:var(--text)}
+.intro p:first-of-type{color:var(--fg)}
+.crumb{font-size:16px;font-weight:500}
+/* section heads: just a word, with the side note underneath */
+.sec-head{display:block!important;margin-bottom:22px!important}
+.sec-head .eyebrow{display:none}
+.sec-head h2{font:500 16px/26px var(--sans)!important;letter-spacing:-.005em!important;color:var(--fg)}
+.sec-side{max-width:var(--col)}
+.sec-side p{margin-top:6px;font-size:16px;line-height:26px;color:var(--text)}
+.sw-head .label{font-size:16px;font-weight:500;color:var(--fg)}
+/* text sections live in the reading column, grids keep the wider frame */
+.svc.wideblock,.proc.wideblock,.exp.wideblock{width:100%;max-width:var(--col);margin-left:auto;margin-right:auto}
+.block.svc,.block.proc,.block.exp,.block.home-work{margin-top:120px}
+/* services: plain hairline list */
+.acc-item{border-top:1px solid var(--rule)}
+.acc-item:first-child{border-top:0}
+.acc-btn{padding:13px 0!important;gap:16px;grid-template-columns:1fr 20px}
+.acc-head{gap:14px}
+.acc-num{font-size:14px;font-weight:400;color:var(--muted)}
+.acc-title{font-size:16px!important;font-weight:400!important;letter-spacing:-.005em!important;line-height:26px!important}
+.acc-btn:hover .acc-title{transform:none}
+.acc-item:not(.open) .acc-num,.acc-item:not(.open) .acc-title{opacity:1}
+.acc-item:not(.open) .acc-title{color:var(--text)}
+.acc-item:not(.open) .acc-btn:hover .acc-title{color:var(--fg)}
+.acc-tog{width:20px!important;height:20px!important;background:none!important}
+.acc-tog i{background:var(--muted)!important}
+.svc-body p{font-size:15px;line-height:24px;color:var(--text)}
+.acc-item.open .acc-btn{padding-bottom:4px!important}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--tile-ring);color:var(--text)}
+/* how I work: no card, just the sentence */
+.proc-card{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+.proc-card::before,.proc-card::after{display:none!important}
+.proc-text{font:400 16px/28px var(--sans)!important;letter-spacing:-.005em!important}
+.proc-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+/* experience: role · company, date on the right, one quiet line below */
+.xlist{border-top:1px solid var(--rule)}
+.xrow{grid-template-columns:1fr auto!important;grid-template-areas:"co when" "desc desc";gap:2px 16px!important;padding:12px 0!important;border-top:1px solid var(--rule)!important;align-items:baseline}
+.xrow:first-child{border-top:0!important;padding-top:12px!important}
+.x-co{grid-area:co;flex-direction:row!important;flex-wrap:wrap;align-items:baseline;gap:0 6px!important}
+.x-co .co,.x-co .fg{font-size:16px!important;font-weight:400!important;letter-spacing:-.005em!important}
+.x-role{font-size:16px!important;color:var(--text)}
+.x-role::before{content:"· ";color:var(--muted)}
+.x-where{display:none}
+.x-when{grid-area:when;font-size:14px!important;color:var(--muted)}
+.x-desc{grid-area:desc;font-size:14px;line-height:22.75px;color:var(--text);max-width:520px}
+/* tabs: small quiet pills */
+.home-work .tabs{gap:4px}
+.tab{font-size:14px!important;line-height:20px;padding:6px 12px!important;border-radius:999px!important}
+/* work grid: soft grey tile, picture floats inside, caption underneath */
+#build-grid .grid.wide{gap:36px 14px!important}
+.card{height:auto!important;background:none!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+.card:hover{transform:none}
+.card .card-media{position:relative!important;inset:auto!important;display:grid;place-items:center;aspect-ratio:4/3;padding:8% 7%;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--tile-ring);overflow:hidden}
+.card .card-media img{width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 2px 4px rgba(0,0,0,.04),0 12px 28px -8px rgba(0,0,0,.18);transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.card:hover .card-media img{transform:translateY(-4px) scale(1.01)}
+.card .card-media::after{display:none!important}
+.card .row{position:static!important;margin-top:12px;padding:0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.card .row .name{color:var(--fg)!important;font-size:16px}
+.card .row .meta{color:var(--text)!important;font-size:14px}
+.card .arr{display:none}
+/* selected works: same tile language */
+.sw-card{border-radius:16px!important;background:var(--surface)!important;box-shadow:inset 0 0 0 1px var(--tile-ring)!important}
+.sw-item .sw-media{border-radius:16px 16px 0 0}
+.sw-bar{font-size:14px;box-shadow:inset 0 1px 0 var(--tile-ring)}
+.sw-bar b{font-weight:500}
+.sw-bar .sw-bio{font-size:14px;color:var(--text)}
+.home-work .sec-head,.home-work .tabs{width:100%!important;max-width:var(--col);margin-left:auto!important;margin-right:auto!important}
+@media (max-width:640px){.block.svc,.block.proc,.block.exp,.block.home-work{margin-top:88px}#build-grid .grid.wide{grid-template-columns:1fr!important;gap:28px!important}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
