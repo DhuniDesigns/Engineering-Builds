@@ -2022,6 +2022,29 @@ body{font:400 16px/26px var(--sans);font-feature-settings:"cv11","ss01";-webkit-
 .pw.on{opacity:1}
 .pw.cur{opacity:1;transform:scale(1.12);color:var(--fg)}
 @media (prefers-reduced-motion:reduce){.pw.cur{transform:none}}
+
+/* ---- case study type, after shatermt.com: small, even, quiet; our column is wider and the pink contents line stays ---- */
+:root:has(.view .toc){--col:780px}
+.view:has(.toc) .crumb{font-size:13.5px;line-height:21px;font-weight:400}
+.view:has(.toc) h1{font:500 16px/24px var(--sans);letter-spacing:-.005em;margin-top:36px}
+.view:has(.toc) .lede{font-size:15px;line-height:23px;margin-top:6px;color:var(--text);max-width:620px}
+.view:has(.toc) .cs-links{margin-top:14px}
+.view:has(.toc) .pill-link{font-size:13px}
+.view:has(.toc) .cs{gap:44px;margin-top:32px}
+.cs-sec{gap:10px}
+.cs-sec h2{display:flex;align-items:center;gap:12px;font:500 13.5px/21px var(--sans)!important;letter-spacing:.01em;color:var(--fg);margin:0 0 4px}
+.cs-sec h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+.cs-sec h3{font:500 15px/24px var(--sans)!important;color:var(--fg);margin:10px 0 0}
+.cs-sec p,.cs-sec li{font-size:15px;line-height:24px;color:color-mix(in srgb,var(--fg) 82%,var(--bg))}
+.cs-sec li+li{margin-top:4px}
+.view:has(.toc) figcaption{font-size:12.5px;line-height:19px;color:var(--muted);margin-top:8px}
+.view:has(.toc) .next .meta,.view:has(.toc) .next .name{font-size:15px}
+.cs-connect h2{font:500 13.5px/21px var(--sans)!important}
+.cs-connect p{font-size:15px;line-height:24px}
+@media (min-width:1360px){
+  .toc p{font-size:12px!important;line-height:20px;margin-bottom:6px!important}
+  .toc button{font-size:12px!important;line-height:20px!important;padding-top:2px!important;padding-bottom:2px!important}
+}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
