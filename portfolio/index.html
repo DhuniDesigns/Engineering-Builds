@@ -2058,7 +2058,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .card .row .name,.fw-cap h3,.sec-head h2,.x-co .co,.x-co .fg,.x-role,.sw-bar b{font-size:var(--t-md)!important}
 .x-desc{font-size:var(--t-sm)!important}
 /* 22: the few display lines */
-.acc-title,.proc-text,.nw-head h2,.nw h2{font-size:var(--t-lg)!important;letter-spacing:-.015em!important}
+.acc-title,.proc-text{font-size:var(--t-lg)!important;letter-spacing:-.015em!important}
 .proc-text{line-height:1.6!important}
 .acc-title{line-height:1.25!important}
 .wall-chip{font-size:var(--t-xs)!important}
@@ -2116,6 +2116,22 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .proc-card{padding:26px 28px 18px!important;border-radius:22px!important}
 .proc-foot{margin-top:16px!important}
 @media (max-width:640px){.proc-card{padding:20px 18px 14px!important;border-radius:18px!important}}
+
+/* ---- polish pass ---- */
+/* playground: three across on desktop, first nine shown, the rest one tap away */
+@media (min-width:900px){#build-grid .pgx{grid-template-columns:repeat(3,1fr)!important;gap:14px!important}}
+#build-grid .pgx:not(.all) .pgf:nth-child(n+10){display:none}
+@media (max-width:760px){#build-grid .pgx:not(.all) .pgf:nth-child(n+7){display:none}}
+.pgx-more-row{display:flex;justify-content:center;margin-top:22px}
+.pgx-more{font:500 14px/1 var(--sans);color:var(--fg);background:var(--surface);border:0;border-radius:999px;padding:11px 18px;box-shadow:inset 0 0 0 1px var(--tile-ring);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s}
+.pgx-more:hover{background:color-mix(in srgb,var(--surface) 80%,var(--fg) 6%)}
+.pgx-more:active{transform:scale(.97)}
+/* note wall heading matches every other section heading */
+.nw>.eyebrow{display:none}
+.nw-head h2{font:500 var(--t-md)/26px var(--sans)!important;letter-spacing:-.005em!important}
+.nw-head p{font-size:16px;line-height:26px;color:var(--text)}
+/* services on phones: the number sits above, text and tags use the full width */
+@media (max-width:640px){.svc-body{grid-template-columns:1fr!important;padding-bottom:22px}.svc-body>*{grid-column:1!important}.svc-body .tags{grid-column:1!important}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2303,8 +2319,12 @@ const pgURL=d=>d.startsWith("/")?d:PG_LIVE+d+"/";
 const pgEmbed=d=>d.startsWith("/")?d:PG_LIVE+d+"/?embed";
 function playgroundFrames(){
   return `<div class="pgx">${PGX.map(([d,n,m,box])=>`<figure class="pgf" data-src="${pgEmbed(d)}" data-name="${esc(n)}"${box?` data-box="${box}"`:""}><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><a class="pgf-open" href="${pgURL(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} in a new tab">${OPEN_SVG}</a></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}
-  ${PGX_REC.map(([v,n,m])=>`<figure class="pgf rec"><div class="cf"><div class="pgf-panel"><video class="cv" src="${VID[v]}" poster="${POSTER[v]}" muted loop playsinline preload="metadata" aria-label="${esc(n)} recording"></video><span class="pgf-tag">Recording</span></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}</div>`;
+  ${PGX_REC.map(([v,n,m])=>`<figure class="pgf rec"><div class="cf"><div class="pgf-panel"><video class="cv" src="${VID[v]}" poster="${POSTER[v]}" muted loop playsinline preload="metadata" aria-label="${esc(n)} recording"></video><span class="pgf-tag">Recording</span></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}</div>
+  <div class="pgx-more-row"><button class="pgx-more" type="button" aria-expanded="false">Show all ${PGX.length+PGX_REC.length} pieces</button></div>`;
 }
+document.addEventListener("click",e=>{ const b=e.target.closest(".pgx-more"); if(!b) return; const g=b.closest(".pgx-more-row").previousElementSibling; const on=!g.classList.contains("all");
+  g.classList.toggle("all",on); b.setAttribute("aria-expanded",on); b.textContent=on?"Show fewer":`Show all ${g.children.length} pieces`;
+  if(on){ dispatchEvent(new Event("resize")); } else { g.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); } });
 const jobs = [
   {co:"Malkain Designs", url:"https://www.malkain.com", where:"New Jersey, US · Remote", role:"Product Designer", when:"Until Nov 2026",
    short:"I led design for client web and mobile products, from first sketch to launch, and prototyped them in code so clients could test the real thing early.",
