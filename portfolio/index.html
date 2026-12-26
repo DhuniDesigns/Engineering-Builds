@@ -2300,26 +2300,28 @@ const PLAY=[
   {name:"Currency wallet", meta:"Card stack", vid:"walletCard"},
   {name:"Dropdown", meta:"Select menu", vid:"dropdown"}];
 /* ---------- playground: live frames (each one is the real demo in an iframe, mounted when it scrolls near) ---------- */
-const PGX=[["holiday-card","Christmas card","Crack the seal"],["buy-light","Buy electricity","Lights the city"],["light-switch","Light switch timeline","1884 to today"],["boarding-pass","Boarding pass","Ticket that flips"],
- ["coffee-dial","Coffee dial","Rotary picker"],["split-bill","Split bill","Group payment"],
+const PGX=[["buy-light","Buy electricity","Lights the city"],["light-switch","Light switch timeline","1884 to today"],["boarding-pass","Boarding pass","Ticket that flips"],
+ ["split-bill","Split bill","Group payment"],
  ["order-tracking","Order tracking","Live delivery status"],
  ["4am-subscription","4AM billing","Card motion"],["guild-join","Guild join","Spring physics"],["lvlup-onboarding","LVL UP onboarding","Onboarding pager"],["ride-dashboard","Ride dispatch","Live route"],
- ["travel-waitlist","Travel waitlist","Form states"],["signature-pad","Signature pad","Canvas drawing"],["glass-slider/volume","Volume slider","Glass thumb"],["glass-slider/text-size","Text size slider","Snaps to stops"],
+ ["glass-slider/volume","Volume slider","Glass thumb"],["glass-slider/text-size","Text size slider","Snaps to stops"],
  ["glass-slider/speed","Playback speed","Catches at 1×"],["agent-cards","Agent cards","Stacked agents"],["agent-cards-2","Agent cards II","Card deck"],["ai-input","AI input","Prompt field"],
  ["airtime-topup","Airtime top-up","Fintech flow"],["bank-transfer","Bank transfer","Send money"],["transfer-pending","Transfer pending","Progress state"],["bvn-verify","BVN verify","Identity check"],
  ["apex-footer","Apex footer","Site footer","1100x640"],["ata-rodo","Ata Rodo","Brand landing"],
- ["password-strength","Password strength","Live meter"],["delete-undo","Delete and undo","Toast with undo"],["status-pills","Status pills","Morphing states"],["squeeze-upload","Squeeze upload","Upload button"],
+ ["password-strength","Password strength","Live meter"],["squeeze-upload","Squeeze upload","Upload button"],
  ["fabric-sheet","Fabric sheet","Bottom sheet"],["tutor-attach","Tutor attach","File picker"],["phoenix-journal","BFF Journal","Journal home"],
  ["/aot-settings/","AOT edit profile","Settings flow from Figma","1440x1024"]];
+const PGX_END=[["coffee-dial","Coffee dial","Rotary picker"],["status-pills","Status pills","Morphing states"],["delete-undo","Delete and undo","Toast with undo"],["holiday-card","Christmas card","Crack the seal"],["travel-waitlist","Travel waitlist","Form states"],["signature-pad","Signature pad","Canvas drawing"]];
 const PGX_REC=[["download","Download app","Button morph"],["unlock","Unlock level","Reward reveal"],["wallet","Wallet","Balance reveal"],["walletCard","Currency wallet","Card stack"],["dropdown","Dropdown","Select menu"]];
 const OPEN_SVG=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>`;
 const pgPoster=d=>d.startsWith("glass-slider/")?POSTER[{volume:"pgVolume","text-size":"pgTextSize",speed:"pgSpeed"}[d.split("/")[1]]]:d.startsWith("/")?POSTER.aotSettings:`img/pg/${d}.webp`;
 const pgURL=d=>d.startsWith("/")?d:PG_LIVE+d+"/";
 const pgEmbed=d=>d.startsWith("/")?d:PG_LIVE+d+"/?embed";
 function playgroundFrames(){
-  return `<div class="pgx">${PGX.map(([d,n,m,box])=>`<figure class="pgf" data-src="${pgEmbed(d)}" data-name="${esc(n)}"${box?` data-box="${box}"`:""}><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><a class="pgf-open" href="${pgURL(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} in a new tab">${OPEN_SVG}</a></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}
-  ${PGX_REC.map(([v,n,m])=>`<figure class="pgf rec"><div class="cf"><div class="pgf-panel"><video class="cv" src="${VID[v]}" poster="${POSTER[v]}" muted loop playsinline preload="metadata" aria-label="${esc(n)} recording"></video><span class="pgf-tag">Recording</span></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}</div>
-  <div class="pgx-more-row"><button class="pgx-more" type="button" aria-expanded="false">Show all ${PGX.length+PGX_REC.length} pieces</button></div>`;
+  const pgCard=([d,n,m,box])=>`<figure class="pgf" data-src="${pgEmbed(d)}" data-name="${esc(n)}"${box?` data-box="${box}"`:""}><div class="cf"><div class="pgf-panel" style="--poster:url('${pgPoster(d)}')"><div class="pgf-vp"></div><a class="pgf-open" href="${pgURL(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} in a new tab">${OPEN_SVG}</a></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`;
+  return `<div class="pgx">${PGX.map(pgCard).join("")}
+  ${PGX_REC.map(([v,n,m])=>`<figure class="pgf rec"><div class="cf"><div class="pgf-panel"><video class="cv" src="${VID[v]}" poster="${POSTER[v]}" muted loop playsinline preload="metadata" aria-label="${esc(n)} recording"></video><span class="pgf-tag">Recording</span></div></div><figcaption><b>${esc(n)}</b><span>${esc(m)}</span></figcaption></figure>`).join("")}${PGX_END.map(pgCard).join("")}</div>
+  <div class="pgx-more-row"><button class="pgx-more" type="button" aria-expanded="false">Show all ${PGX.length+PGX_REC.length+PGX_END.length} pieces</button></div>`;
 }
 document.addEventListener("click",e=>{ const b=e.target.closest(".pgx-more"); if(!b) return; const g=b.closest(".pgx-more-row").previousElementSibling; const on=!g.classList.contains("all");
   g.classList.toggle("all",on); b.setAttribute("aria-expanded",on); b.textContent=on?"Show fewer":`Show all ${g.children.length} pieces`;
