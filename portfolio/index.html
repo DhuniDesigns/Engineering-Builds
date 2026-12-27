@@ -355,7 +355,8 @@ body{padding-block-end:120px}
   background:repeating-linear-gradient(90deg,#f3efe6 0 1px,#d8d2c4 1px 2px);box-shadow:-1px 0 0 rgba(0,0,0,.25)}
 .book.lean{transform:rotate(8deg) translateX(9px)}
 .book.cur .spine::after{content:"";position:absolute;top:-1px;left:4px;width:6px;height:26px;background:#e0443a;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
-.books:has(.book.open) .book:not(.open){opacity:.5}
+.books:has(.book.open) .book:not(.open){opacity:1;width:calc(var(--w) - 3px)}
+.books:has(.book.open) .book.lean:not(.open){transform:rotate(5deg) translateX(5px)}
 @media (hover:hover){.book:not(.open):hover{transform:translateY(-6px)}.book.lean:not(.open):hover{transform:rotate(8deg) translate(9px,-6px)}}
 .book.open .cover{transition-delay:.05s}
 .book:not(.open) .cover{transition-duration:.45s}
@@ -2388,17 +2389,12 @@ const BOOKS=[
   {title:"The Burning God",sf:"'Libre Caslon Text',Georgia,serif",sw:700,ss:"12px",su:"uppercase",sl:".08em",author:"R. F. Kuang",status:"Read",h:190,w:42,bg:"#1b1712",ink:"#d9a441"},
   {title:"Refactoring UI",sf:"Outfit,ui-sans-serif,system-ui,sans-serif",sw:600,ss:"11px",su:"none",sl:"0",author:"Wathan & Schoger",status:"Read",h:168,w:30,bg:"#e9e4da",ink:"#1d1d1d",sample:true},
   {title:"The Design of Everyday Things",sf:"'Libre Caslon Text',Georgia,serif",sw:400,ss:"12px",su:"none",sl:"0",author:"Don Norman",status:"Read",h:196,w:40,bg:"#c8432b",ink:"#fff5ee",sample:true},
-  {title:"Don't Make Me Think",sf:"Oswald,'Arial Narrow',sans-serif",sw:600,ss:"13px",su:"uppercase",sl:".04em",author:"Steve Krug",status:"Read",h:168,w:30,bg:"#f2c94c",ink:"#2b2205",sample:true},
-  {title:"Shape Up",sf:"Outfit,ui-sans-serif,system-ui,sans-serif",sw:500,ss:"11px",su:"uppercase",sl:".08em",author:"Ryan Singer",status:"Read",h:140,w:26,bg:"#1f3b2d",ink:"#d9efe2",sample:true},
   {title:"Things Fall Apart",sf:"'Libre Caslon Text',Georgia,serif",sw:700,ss:"13px",su:"uppercase",sl:".06em",author:"Chinua Achebe",status:"Read",h:184,w:34,bg:"#2d2a26",ink:"#efe6d4",sample:true},
   {title:"Steal Like an Artist",sf:"Oswald,'Arial Narrow',sans-serif",sw:600,ss:"12px",su:"uppercase",sl:".03em",author:"Austin Kleon",status:"Read",h:158,w:28,bg:"#f5f1e8",ink:"#111",sample:true},
   {title:"Purple Hibiscus",sf:"'Libre Caslon Text',Georgia,serif",sw:400,ss:"13px",su:"none",sl:".01em",author:"Chimamanda Ngozi Adichie",status:"Read",h:190,w:32,bg:"#5b2a6e",ink:"#f3e7f8",sample:true},
   {title:"Atomic Habits",sf:"Oswald,'Arial Narrow',sans-serif",sw:500,ss:"13px",su:"uppercase",sl:".08em",author:"James Clear",status:"Read",h:172,w:38,bg:"#ece7df",ink:"#9a6b2f",sample:true},
   {title:"Sprint",sf:"Oswald,'Arial Narrow',sans-serif",sw:600,ss:"14px",su:"uppercase",sl:".1em",author:"Jake Knapp",status:"Read",h:162,w:32,bg:"#1d4e89",ink:"#f4f1ea",sample:true},
   {title:"Americanah",sf:"'Libre Caslon Text',Georgia,serif",sw:400,ss:"13px",su:"none",sl:".02em",author:"Chimamanda Ngozi Adichie",status:"Read",h:194,w:36,bg:"#d9a441",ink:"#2a1c05",sample:true},
-  {title:"Hooked",sf:"Outfit,ui-sans-serif,system-ui,sans-serif",sw:700,ss:"12px",su:"uppercase",sl:".12em",author:"Nir Eyal",status:"Read",h:150,w:28,bg:"#f4f1ea",ink:"#c0392b",sample:true},
-  {title:"Thinking with Type",sf:"'Libre Caslon Text',Georgia,serif",sw:700,ss:"12px",su:"none",sl:"0",author:"Ellen Lupton",status:"Read",h:182,w:30,bg:"#e8473f",ink:"#111",sample:true},
-  {title:"The Mom Test",sf:"Oswald,'Arial Narrow',sans-serif",sw:500,ss:"12px",su:"uppercase",sl:".06em",author:"Rob Fitzpatrick",status:"Read",h:164,w:28,bg:"#2f2f33",ink:"#f6d365",sample:true},
   {title:"Laws of UX",sf:"Outfit,ui-sans-serif,system-ui,sans-serif",sw:600,ss:"12px",su:"none",sl:"0",author:"Jon Yablonski",status:"Read",h:170,w:30,bg:"#5aa9a0",ink:"#0d2321",sample:true},
   {title:"Half of a Yellow Sun",sf:"'Libre Caslon Text',Georgia,serif",sw:400,ss:"12px",su:"none",sl:".01em",author:"Chimamanda Ngozi Adichie",status:"Read",h:198,w:34,bg:"#f2c14e",ink:"#3b1d00",sample:true},
   {title:"Grid Systems",sf:"Outfit,ui-sans-serif,system-ui,sans-serif",sw:700,ss:"11px",su:"none",sl:"-.01em",author:"Josef Müller-Brockmann",status:"Read",h:200,w:30,bg:"#151515",ink:"#f15a24",sample:true}];
