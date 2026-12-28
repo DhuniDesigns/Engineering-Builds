@@ -2133,6 +2133,40 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .nw-head p{font-size:16px;line-height:26px;color:var(--text)}
 /* services on phones: the number sits above, text and tags use the full width */
 @media (max-width:640px){.svc-body{grid-template-columns:1fr!important;padding-bottom:22px}.svc-body>*{grid-column:1!important}.svc-body .tags{grid-column:1!important}}
+
+/* ===== review fixes (Dec 28) ===== */
+/* who you are, on the first screen */
+.wall-id{position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,calc(-100% - 44px));text-align:center;pointer-events:none;
+  padding:14px 22px 15px;border-radius:20px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:inset 0 0 0 1px var(--tile-ring),0 20px 40px -24px rgba(0,0,0,.5);animation:wid .7s cubic-bezier(.23,1,.32,1) .25s both}
+.wall-id h1{font:600 26px/1.1 var(--sans);letter-spacing:-.02em;color:var(--fg);margin:0}
+.wall-id p{font:400 15px/1.4 var(--sans);color:var(--text);margin:4px 0 0}
+@keyframes wid{from{opacity:0;filter:blur(6px);translate:0 8px}}
+@media (max-width:640px){.wall-id{transform:translate(-50%,calc(-100% - 40px));width:max-content;max-width:calc(100vw - 48px);padding:12px 18px}.wall-id h1{font-size:22px}.wall-id p{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.wall-id{animation:none}}
+/* contrast: the faintest grey now passes 4.5:1 for small text */
+:root:not([data-mode="light"]){--muted:#8a8a92}
+:root[data-mode="light"]{--muted:#6c6c72}
+/* section titles read as titles */
+.sec-head h2,.fw-title,.nw-head h2,.sw-head .label{font:600 22px/1.2 var(--sans)!important;letter-spacing:-.02em!important}
+.view:has(#pdf) .label{font-size:16px}
+/* one left edge on phones: wide blocks sit in the same 24px gutter as the text */
+@media (max-width:640px){
+  .wideblock{width:100%!important;margin-left:0!important}
+  .fw-list{width:100%!important;margin-left:0!important;translate:none!important}
+}
+/* nested corners: outer radius = inner radius + padding */
+.fw-card{border-radius:20px!important}
+.fw-media{border-radius:8px!important}
+/* sound and theme toggles: 24px icons with a 44px touch area */
+.icon-btn{width:24px!important;height:24px!important}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn::after{inset:-10px!important}
+/* fewer corner sizes: 8 for small parts, 14 for controls, 20 for cards and frames, round for pills */
+.pgf,.card .card-media,.proc-card,.fw-card,.sw-card,.collage,.nw-board,.shot,.pv,.case-hero,.frame{border-radius:20px!important}
+.tag,.skills .chip,.fw-tags span,.pw-step,.photo,.pic{border-radius:8px!important}
+/* music player on phones: only near the end of the page */
+@media (max-width:640px){.np{opacity:0;pointer-events:none;translate:0 12px;transition:opacity .3s,translate .3s}html.np-end .np{opacity:1;pointer-events:auto;translate:0 0}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2174,7 +2208,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 <main id="app" aria-live="polite"></main>
 
 <footer class="col">
-  <div class="foot"><span>© 2026 HafsohBashar</span><span id="clock">Lagos, UTC+1 . 2:08:31 pm</span></div>
+  <div class="foot"><span>© 2026 Hafsoh Bashar</span><span id="clock">Lagos, UTC+1 . 2:08:31 pm</span></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
@@ -2436,13 +2470,13 @@ const ART={
 
 const bio=()=>`    <div class="intro">
       <h1 class="sr-only">Hafsoh Bashar, product designer and design engineer</h1><p>I’m Hafsoh Bashar, a product designer and design engineer who designs in Figma and ships in code. I&nbsp;make AI products simpler to use and easier to trust. You can explore <a class="hl" style="--c:#c084fc" href="#work">my work</a> below.</p>
-      <p>Since 2024 I’ve designed and built multiple web and mobile products for teams in the US and Dubai, across fintech, AI, wellness and education, along with the design systems that keep them consistent as they grow.</p>
+      <p>Since 2024 I’ve designed and built multiple web and mobile products for teams in the US and UAE, across fintech, AI, wellness and education, along with the design systems that keep them consistent as they grow.</p>
       <p>Lately I’ve been building my own AI products: <a class="hl" data-prod="trim" href="#trim">Trim</a>, <a class="hl" data-prod="sello" href="#sello">Sello</a> and <a class="hl" data-prod="pixie" href="#pixie">Pixie</a>. The small interactions I build along the way live in my <a class="hl" style="--c:#3ddc84" href="#work/playground">playground</a>.</p>
       <div class="open"><span>Open to <span class="roles">${lyric("product design","sel-pd")} and ${lyric("design engineering","sel")}</span> roles.</span>${contactLinks}</div>
     </div>`;
 /* selected works: each project floods the section with its own colour as it reaches the middle of the screen */
 const FEATURED=[
-  {id:"trim",name:"Trim",line:"Trims your Claude prompt before you send it",img:"img/trim-card.webp",alt:"Trim brand cover: the Trim wordmark beside the preview panel and pill",c:"#cfd2ff",tags:["AI","Browser extension","Design engineering"]},
+  {id:"trim",name:"Trim",line:"Trims your Claude prompt before you send it",img:"img/trim-card.webp?v=2",alt:"Trim brand cover: the Trim wordmark beside the preview panel and pill",c:"#cfd2ff",tags:["AI","Browser extension","Design engineering"]},
   {id:"sello",name:"Sello",line:"AI sales assistant for Instagram and TikTok sellers",img:"img/sello-cover.webp",alt:"Sello homepage: Sell in the DMs, without living in them",c:"#ffd7bd",tags:["AI","Product design","Web"]},
   {id:"pixie",name:"Pixie",line:"A Figma brand kit from one sentence",img:"img/pixie-card.webp",alt:"Pixie brand cover: the pixie wordmark beside the app and Figma plugin",c:"#f6d3ff",tags:["AI","Figma plugin","Web app"]},
   {id:"4am-club",name:"4AM Club",line:"A routine app with an AI coach and a community that keeps you going",img:"img/4am-hero.webp",alt:"4AM Club website and app: the routine builder that kills excuses and builds discipline",c:"#d9e6ff",tags:["Mobile app","Web","AI coach"]}];
@@ -3477,6 +3511,7 @@ let WALLX=null;
 function buildWall(){
   const sec=document.createElement("section"); sec.className="wall"; sec.setAttribute("aria-label","Intro");
   sec.innerHTML=`<div class="wall-stage"><div class="wall-world" aria-hidden="true"></div>
+    <div class="wall-id"><h1>Hafsoh Bashar</h1><p>Product designer and design engineer</p></div>
     <p class="wall-hint">Move to look around, scroll to open</p>
     <button class="wall-skip" type="button">Skip intro<span aria-hidden="true">↓</span></button>
     <button class="wall-pause" type="button"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg><span>Pause motion</span></button></div>`;
@@ -4004,4 +4039,9 @@ let TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"
 
 
 
+<script>
+/* phones: the floating music player waits until the footer is in view, so it never covers the work */
+(()=>{ const f=document.querySelector("footer"); if(!f||!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(es=>document.documentElement.classList.toggle("np-end",es[0].isIntersecting),{rootMargin:"0px 0px 120px 0px"}).observe(f); })();
+</script>
 </html>
