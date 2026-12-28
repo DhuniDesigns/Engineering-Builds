@@ -2,6 +2,8 @@
 <html lang="en" data-mode="light">
 <head>
 <script>try{var p=localStorage.getItem("dd-theme-pick");document.documentElement.setAttribute("data-mode",p?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+<script>/* a reload always starts over: intro wall, then home. Back and forward still work as normal. */
+try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){history.scrollRestoration="manual";if(location.hash&&location.hash!=="#home")history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="I make AI products simpler to use and easier to trust. UI/UX designer, product designer and design engineer.">
