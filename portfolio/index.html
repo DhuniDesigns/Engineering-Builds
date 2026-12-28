@@ -2193,11 +2193,11 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .cs .shot video.cv-hero[src*="vid/aot-"]{height:auto;aspect-ratio:1440/1024;object-fit:cover;background:#000;border-radius:10px;box-shadow:0 0 0 1px rgba(128,128,128,.22),0 24px 48px -28px rgba(0,0,0,.45)}
 .card .card-media img[src*="aot-cover"],.card .card-media img[src*="fn-cover"],.card .card-media img[src*="cs-fn-web"]{object-fit:contain;object-position:center}
 /* ===== page change background: silky "bloom" folds behind the sinking page (inspo: orevbajohn.me's Bloom and Silk backgrounds) ===== */
-::view-transition{background:#e9b6d6 url("img/bg-bloom-light.webp") center/cover no-repeat!important}
-:root:not([data-mode="light"])::view-transition{background:#4a2370 url("img/bg-bloom-dark.webp") center/cover no-repeat!important}
+::view-transition{background:#f3e6f2 url("img/bg-bloom-light.webp?v=2") center/cover no-repeat!important}
+:root:not([data-mode="light"])::view-transition{background:#0c0b0f url("img/bg-bloom-dark.webp?v=2") center/cover no-repeat!important}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
-(window.requestIdleCallback||setTimeout)(()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp":"img/bg-bloom-light.webp"; },1500);</script>
+(window.requestIdleCallback||setTimeout)(()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; },1500);</script>
 
 <header class="col">
   <a href="#home" class="brand" aria-label="Dhuni Designs, home">
