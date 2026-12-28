@@ -11,15 +11,15 @@
 <link rel="icon" href="img/avatar.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f2e9,#1b1a19);--face:light-dark(#fffdf8,#242321);--tone:light-dark(#d9c9b1,#5a5348);--ink:light-dark(#171614,#f3ede2);--mid:light-dark(#655e53,#b3ab9e);--line:light-dark(#d6cab7,#3d3a36);--dot:light-dark(#d9cebd,#35322f);--dot2:light-dark(#a99c87,#6b655c);--soft:light-dark(#ebe2d3,#2a2826);--mono:"Geist Mono",ui-monospace,monospace;--pad:clamp(18px,4.6vw,36px);--label:clamp(96px,22vw,144px);--ease:cubic-bezier(.23,1,.32,1);
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e9,#1b1a19);--face:light-dark(#fffdf8,#242321);--tone:light-dark(#d9c9b1,#5a5348);--ink:light-dark(#171614,#f3ede2);--mid:light-dark(#655e53,#b3ab9e);--line:light-dark(#d6cab7,#3d3a36);--dot:light-dark(#e3d9c8,#2b2927);--dot2:light-dark(#d3c6b1,#3a3733);--soft:light-dark(#ebe2d3,#2a2826);--mono:"Geist Mono",ui-monospace,monospace;--pad:clamp(18px,4.6vw,36px);--label:clamp(96px,22vw,144px);--ease:cubic-bezier(.23,1,.32,1);
 --a:light-dark(#2547d0,#93abff);--on:light-dark(#fff,#171614);--hatch:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 8px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
 /* dotted paper behind everything; the second layer is stronger in soft patches and around the cursor */
-html::before,body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--dot) 1.15px,transparent 1.6px) 0 0/14px 14px}
+html::before,body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--dot) .7px,transparent 1.2px) 0 0/16px 16px}
 body::after{--dot:var(--dot2);-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(38vw 46vh at 6vw 18vh,#000,transparent),radial-gradient(34vw 50vh at 97vw 62vh,#000,transparent),radial-gradient(30vw 34vh at 12vw 98vh,#000,transparent)}
-html::before{--dot:var(--a);background-size:14px 14px;-webkit-mask:var(--s);mask:var(--s);--s:radial-gradient(circle 170px at var(--mx,-400px) var(--my,-400px),#000,transparent)}
+html::before{--dot:color-mix(in srgb,var(--a) 45%,var(--bg));-webkit-mask:var(--s);mask:var(--s);--s:radial-gradient(circle 170px at var(--mx,-400px) var(--my,-400px),#000,transparent)}
 ::selection{background:var(--a);color:var(--on)}
 /* the ruled column: two rails down the page, and rules that run off both edges */
 .col{width:min(760px,100% - 24px);margin:0 auto;border-inline:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent)}
