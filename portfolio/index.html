@@ -2192,25 +2192,12 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .cs-vid:has(video[src*="vid/aot-"]){height:auto;padding:4.5%;background:var(--surface)}
 .cs .shot video.cv-hero[src*="vid/aot-"]{height:auto;aspect-ratio:1440/1024;object-fit:cover;background:#000;border-radius:10px;box-shadow:0 0 0 1px rgba(128,128,128,.22),0 24px 48px -28px rgba(0,0,0,.45)}
 .card .card-media img[src*="aot-cover"],.card .card-media img[src*="fn-cover"],.card .card-media img[src*="cs-fn-web"]{object-fit:contain;object-position:center}
-/* ===== page change background: a colourful "bloom" mesh with a little grain (inspo: orevbajohn.me's Bloom background) ===== */
-::view-transition{background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-  radial-gradient(55% 50% at 72% 8%,#ff6f7d 0%,transparent 70%),
-  radial-gradient(50% 55% at 18% 18%,#ffb36b 0%,transparent 70%),
-  radial-gradient(55% 60% at 88% 70%,#b54cdf 0%,transparent 72%),
-  radial-gradient(60% 55% at 22% 92%,#5aa3ff 0%,transparent 72%),
-  radial-gradient(45% 45% at 50% 55%,#f08bd0 0%,transparent 75%),
-  linear-gradient(160deg,#ffc0b0,#e7a6e8 45%,#9db8ff)!important}
-:root:not([data-mode="light"])::view-transition{background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-  radial-gradient(55% 50% at 72% 8%,rgba(255,92,112,.85) 0%,transparent 70%),
-  radial-gradient(50% 55% at 18% 18%,rgba(255,150,70,.7) 0%,transparent 70%),
-  radial-gradient(55% 60% at 88% 70%,rgba(160,60,220,.9) 0%,transparent 72%),
-  radial-gradient(60% 55% at 22% 92%,rgba(60,130,255,.85) 0%,transparent 72%),
-  radial-gradient(45% 45% at 50% 55%,rgba(226,90,190,.6) 0%,transparent 75%),
-  linear-gradient(160deg,#5a2440,#3b2160 50%,#1d2c6a)!important}
+/* ===== page change background: silky "bloom" folds behind the sinking page (inspo: orevbajohn.me's Bloom and Silk backgrounds) ===== */
+::view-transition{background:#e9b6d6 url("img/bg-bloom-light.webp") center/cover no-repeat!important}
+:root:not([data-mode="light"])::view-transition{background:#4a2370 url("img/bg-bloom-dark.webp") center/cover no-repeat!important}
 </style>
-<script>/* boot loader switched off for now; a new loader will plug in here */</script>
+<script>/* boot loader switched off for now; a new loader will plug in here */
+(window.requestIdleCallback||setTimeout)(()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp":"img/bg-bloom-light.webp"; },1500);</script>
 
 <header class="col">
   <a href="#home" class="brand" aria-label="Dhuni Designs, home">
