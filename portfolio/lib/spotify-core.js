@@ -24,22 +24,52 @@ function pick(t) {
   return { id: t.id, t: t.name, a: (t.artists || []).map(x => x.name).join(", "), al: (t.album && t.album.name) || "", y: ((t.album && t.album.release_date) || "").slice(0, 4), art: art ? art.url : "", url: (t.external_urls && t.external_urls.spotify) || "" };
 }
 
+// Last.fm backup: scrobbles keep a reliable "recently played" even when Spotify's own history comes back empty.
+const LFM_BLANK = /2a96cbd8b46e442fc41c2b86b821562f/;
+async function lastfm(env) {
+  if (!env.LASTFM_USER || !env.LASTFM_API_KEY) return null;
+  const q = new URLSearchParams({ method: "user.getrecenttracks", user: env.LASTFM_USER, api_key: env.LASTFM_API_KEY, format: "json", limit: "12" });
+  const r = await fetch(`https://ws.audioscrobbler.com/2.0/?${q}`);
+  if (!r.ok) throw new Error(`lastfm ${r.status}`);
+  const d = await r.json(), list = [];
+  for (const it of (d.recenttracks && d.recenttracks.track) || []) {
+    const t = it.name, a = it.artist && (it.artist["#text"] || it.artist.name);
+    if (!t || !a || list.some(x => x.t === t && x.a === a)) continue;
+    const art = ((it.image || []).map(i => i["#text"]).filter(u => u && !LFM_BLANK.test(u)).pop()) || "";
+    list.push({ id: "", t, a, al: (it.album && it.album["#text"]) || "", y: "", art, url: it.url || "", live: !!(it["@attr"] && it["@attr"].nowplaying) });
+    if (list.length >= 7) break;
+  }
+  if (!list.length) return null;
+  const [track, ...recent] = list;
+  return { source: "lastfm", nowPlaying: track.live, track, recent };
+}
+
 export async function nowPlaying(env) {
-  if (!env.SPOTIFY_CLIENT_ID || !env.SPOTIFY_CLIENT_SECRET || !env.SPOTIFY_REFRESH_TOKEN) return json(503, { error: "Spotify isn't connected yet" });
-  if (cache && Date.now() - cacheAt < 20000) return json(200, cache, 20);
-  try {
-    const t = await token(env), h = { Authorization: `Bearer ${t}` };
-    let track = null, live = false;
-    const c = await fetch("https://api.spotify.com/v1/me/player/currently-playing", { headers: h });
-    if (c.status === 200) { const d = await c.json().catch(() => null); track = pick(d && d.item); live = !!(track && d.is_playing); }
-    const r = await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=20", { headers: h });
-    const recent = [];
-    if (r.ok) { const d = await r.json(); for (const it of d.items || []) { const p = pick(it.track); if (p && !recent.some(x => x.id === p.id) && (!track || p.id !== track.id)) recent.push({ ...p, playedAt: it.played_at }); if (recent.length >= 6) break; } }
-    if (!track && recent.length) track = recent.shift();
-    if (!track) return json(204, {});
-    cache = { source: "spotify", nowPlaying: live, track, recent }; cacheAt = Date.now();
-    return json(200, cache, 20);
-  } catch (e) { return json(502, { error: "Couldn't reach Spotify" }); }
+  const hasSp = env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET && env.SPOTIFY_REFRESH_TOKEN;
+  const hasLf = env.LASTFM_USER && env.LASTFM_API_KEY;
+  if (!hasSp && !hasLf) return json(503, { error: "No music source is connected yet" });
+  if (cache && Date.now() - cacheAt < 15000) return json(200, cache, 15);
+  const why = [];
+  if (hasSp) {
+    try {
+      const t = await token(env), h = { Authorization: `Bearer ${t}` };
+      let track = null, live = false;
+      const c = await fetch("https://api.spotify.com/v1/me/player/currently-playing", { headers: h });
+      why.push(`now=${c.status}`);
+      if (c.status === 200) { const d = await c.json().catch(() => null); track = pick(d && d.item); live = !!(track && d.is_playing); }
+      const r = await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=20", { headers: h });
+      why.push(`recent=${r.status}`);
+      const recent = [];
+      if (r.ok) { const d = await r.json(); for (const it of d.items || []) { const p = pick(it.track); if (p && !recent.some(x => x.id === p.id) && (!track || p.id !== track.id)) recent.push({ ...p, playedAt: it.played_at }); if (recent.length >= 6) break; } }
+      if (!track && recent.length) track = recent.shift();
+      if (track) { cache = { source: "spotify", nowPlaying: live, track, recent }; cacheAt = Date.now(); return json(200, cache, 15); }
+    } catch (e) { why.push(`spotify=${String(e.message).slice(0, 60)}`); }
+  }
+  if (hasLf) {
+    try { const lf = await lastfm(env); if (lf) { cache = lf; cacheAt = Date.now(); return json(200, cache, 15); } why.push("lastfm=empty"); }
+    catch (e) { why.push(String(e.message).slice(0, 40)); }
+  }
+  const res = json(204, {}); res.headers["X-NP-Why"] = why.join(" ") || "none"; res.headers["Access-Control-Expose-Headers"] = "X-NP-Why"; return res;
 }
 
 export function login(env, origin) {

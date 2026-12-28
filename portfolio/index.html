@@ -2168,7 +2168,23 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .pgf,.card .card-media,.proc-card,.fw-card,.sw-card,.collage,.nw-board,.shot,.pv,.case-hero,.frame{border-radius:20px!important}
 .tag,.skills .chip,.fw-tags span,.pw-step,.photo,.pic{border-radius:8px!important}
 /* music player on phones: only near the end of the page */
-@media (max-width:640px){.np{opacity:0;pointer-events:none;translate:0 12px;transition:opacity .3s,translate .3s}html.np-end .np{opacity:1;pointer-events:auto;translate:0 0}}
+@media (max-width:640px){.np:not(.docked){opacity:0;pointer-events:none}}
+
+/* music card glide into the footer: the floating shadow hands over to the docked outline as it arrives */
+.np:not(.docked) .np-card{box-shadow:0 18px 40px -18px rgba(0,0,0,calc(.55*(1 - var(--glide,0)))),0 0 0 1px var(--np-line)}
+.np{will-change:transform}
+
+/* contents rail: a soft pink trail for what you've read, a bead riding the bend, read headings a step brighter */
+@media (min-width:1100px){
+  .toc-rail .t{stroke:#ff5fb2;stroke-width:1.5;opacity:.32}
+  .toc-rail .d{fill:#ff5fb2;filter:drop-shadow(0 0 4px rgba(255,95,178,.55))}
+  .toc.has-rail button{transition:color .3s,translate .45s cubic-bezier(.34,1.4,.64,1)}
+  .toc.has-rail button.past{color:var(--text)}
+  .toc.has-rail button.on{color:var(--fg);translate:4px 0}
+  .toc.has-rail button:hover:not(.on){translate:2px 0;color:var(--fg)}
+  .toc.has-rail button:active{scale:.98}
+}
+@media (prefers-reduced-motion:reduce){.toc.has-rail button{transition:color .2s}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2862,9 +2878,9 @@ function initToc(){
   if(tocIO){tocIO.disconnect();tocIO=null}
   const nav=document.querySelector(".toc"); if(!nav) return;
   const btns=[...nav.querySelectorAll("button")], secs=[...document.querySelectorAll(".cs-sec[data-toc]")];
-  const set=i=>btns.forEach((b,k)=>b.classList.toggle("on",k===i));
-  nav.onclick=e=>{const b=e.target.closest("[data-go-sec]"); if(!b) return; const sec=secs[+b.dataset.goSec];
-    sec&&sec.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}); set(+b.dataset.goSec)};
+  const set=i=>{ if(nav.classList.contains("has-rail")) return; btns.forEach((b,k)=>b.classList.toggle("on",k===i)); };
+  nav.onclick=e=>{const b=e.target.closest("[data-go-sec]"); if(!b) return; const k=+b.dataset.goSec, sec=secs[k];
+    if(nav._lock) nav._lock(k); sec&&sec.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}); set(k)};
   tocIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting) set(+e.target.dataset.toc)})},{rootMargin:"-25% 0px -65% 0px"});
   secs.forEach(x=>tocIO.observe(x));
 }
@@ -3739,19 +3755,38 @@ addEventListener("resize",()=>{ if(peel&&(innerWidth!==peel.vw||Math.abs(innerHe
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".sw-btn"); if(!b||!peel) return; peel.go(clp(peel.idx+ +b.dataset.sw,0,peel.n-1)); });
 /* ---------- case-study contents: the rail bends out at the section you're reading (inspo: @keviduk) ---------- */
 let tocRail=null;
+/* the rail follows your reading: the bend rests on the section you're in, then flows to the next one over the last
+   stretch of each section, so it moves with your scroll instead of jumping. A pink trail marks what you've read.
+   Clicking a heading sends the bend straight there and holds it while the page scrolls. */
 function initTocRail(){
   if(tocRail){ cancelAnimationFrame(tocRail.raf); tocRail=null; }
   const nav=document.querySelector(".toc"); if(!nav||nav.querySelector(".toc-rail")) return;
   const btns=[...nav.querySelectorAll("button")]; if(!btns.length) return;
+  const secs=[...document.querySelectorAll(".cs-sec[data-toc]")];
   nav.classList.add("has-rail");
   const NS="http://www.w3.org/2000/svg", svg=document.createElementNS(NS,"svg"); svg.setAttribute("class","toc-rail"); svg.setAttribute("aria-hidden","true");
-  const base=document.createElementNS(NS,"path"), hot=document.createElementNS(NS,"path"); base.setAttribute("class","b"); hot.setAttribute("class","h");
-  svg.append(base,hot); nav.appendChild(svg);
+  const mk=c=>{ const p=document.createElementNS(NS,"path"); p.setAttribute("class",c); svg.appendChild(p); return p; };
+  const base=mk("b"), trail=mk("t"), hot=mk("h"), dot=document.createElementNS(NS,"circle"); dot.setAttribute("class","d"); dot.setAttribute("r","2.4"); svg.appendChild(dot);
+  nav.appendChild(svg);
   const X=5, H=15;   // rail x, half-height of a bend
-  const st={c1:0,a1:0,v1:0,va1:0,c2:0,a2:0,v2:0,va2:0,init:false,hover:-1};
+  const st={c1:0,a1:0,v1:0,va1:0,c2:0,a2:0,v2:0,va2:0,init:false,hover:-1,lock:-1,lockT:0,on:-1};
+  nav._lock=k=>{ st.lock=k; clearTimeout(st.lockT); st.lockT=setTimeout(()=>st.lock=-1,1400); };
+  const unlock=()=>{ st.lock=-1; clearTimeout(st.lockT); };
+  addEventListener("wheel",unlock,{passive:true}); addEventListener("touchstart",unlock,{passive:true}); addEventListener("scrollend",()=>setTimeout(unlock,60));
   btns.forEach((b,k)=>{ b.addEventListener("pointerenter",()=>st.hover=k); b.addEventListener("pointerleave",()=>{ if(st.hover===k) st.hover=-1; }); });
   const bump=t=>{ const u=1-Math.abs(t); return u<=0?0:u*u*(3-2*u); };
   const spring=(x,v,target,k,d,dt)=>{ const a=k*(target-x)-d*v; v+=a*dt; return [x+v*dt,v]; };
+  const smo=e=>e*e*(3-2*e);
+  // where you are, as a continuous section index: whole numbers while reading a section, in between while crossing to the next
+  const readPos=()=>{
+    if(!secs.length) return 0;
+    const L=innerHeight*.3, tops=secs.map(x=>x.getBoundingClientRect().top);
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) return secs.length-1;
+    let i=0; for(let k=0;k<tops.length;k++) if(tops[k]<=L) i=k;
+    if(i>=tops.length-1||tops[0]>L) return i;
+    const f=(L-tops[i])/Math.max(1,tops[i+1]-tops[i]);
+    return i+smo(Math.max(0,Math.min(1,(f-.7)/.3)));
+  };
   let last=performance.now();
   const frame=now=>{
     if(!nav.isConnected){ tocRail=null; return; }
@@ -3759,17 +3794,26 @@ function initTocRail(){
     if(nav.offsetWidth>0){
       const top=btns[0].offsetTop, bottom=btns[btns.length-1].offsetTop+btns[btns.length-1].offsetHeight, h=bottom-top;
       svg.style.top=top+"px"; svg.setAttribute("viewBox",`0 0 20 ${h}`); svg.style.height=h+"px";
-      const on=btns.findIndex(b=>b.classList.contains("on")), mid=k=>btns[k].offsetTop-top+btns[k].offsetHeight/2;
-      const t1=on<0?0:mid(on), ta1=on<0?0:9, hv=st.hover>=0&&st.hover!==on?st.hover:-1, t2=hv<0?st.c2:mid(hv), ta2=hv<0?0:4.5;
+      const mid=k=>btns[k].offsetTop-top+btns[k].offsetHeight/2;
+      const pos=st.lock>=0?st.lock:Math.min(btns.length-1,readPos()), lo=Math.floor(pos), hi=Math.min(btns.length-1,lo+1), fr=pos-lo;
+      const on=Math.round(pos);
+      if(on!==st.on){ st.on=on; btns.forEach((b,k)=>{ b.classList.toggle("on",k===on); b.classList.toggle("past",k<on); }); }
+      const t1=mid(lo)+(mid(hi)-mid(lo))*fr, ta1=9, hv=st.hover>=0&&st.hover!==on?st.hover:-1, t2=hv<0?st.c2:mid(hv), ta2=hv<0?0:4.5;
       if(!st.init){ st.c1=t1; st.a1=ta1; st.c2=t2; st.init=true; }
       if(REDUCE){ st.c1=t1; st.a1=ta1; st.c2=t2; st.a2=ta2; }
-      else{ [st.c1,st.v1]=spring(st.c1,st.v1,t1,170,22,dt); [st.a1,st.va1]=spring(st.a1,st.va1,ta1-Math.min(5,Math.abs(t1-st.c1)*.06),300,26,dt);
+      else{ [st.c1,st.v1]=spring(st.c1,st.v1,t1,190,24,dt);
+        // a fast move flattens and lengthens the bend a little, like a rope being pulled; it springs back when it lands
+        [st.a1,st.va1]=spring(st.a1,st.va1,ta1-Math.min(4.5,Math.abs(st.v1)*.012),320,22,dt);
         [st.c2,st.v2]=spring(st.c2,st.v2,t2,260,28,dt); [st.a2,st.va2]=spring(st.a2,st.va2,ta2,300,26,dt); }
-      const xAt=y=>X+10-st.a1*bump((y-st.c1)/H)-st.a2*bump((y-st.c2)/(H*.8));
+      const H1=H+Math.min(10,Math.abs(st.v1)*.025);
+      const xAt=y=>X+10-st.a1*bump((y-st.c1)/H1)-st.a2*bump((y-st.c2)/(H*.8));
       let d=""; for(let y=0;y<=h;y+=1.5) d+=(d?"L":"M")+xAt(y).toFixed(2)+" "+y.toFixed(1);
       base.setAttribute("d",d+`L${xAt(h).toFixed(2)} ${h}`);
-      let e=""; for(let y=Math.max(0,st.c1-H);y<=Math.min(h,st.c1+H);y+=1) e+=(e?"L":"M")+xAt(y).toFixed(2)+" "+y.toFixed(1);
+      let tr=""; for(let y=0;y<=Math.min(h,st.c1);y+=1.5) tr+=(tr?"L":"M")+xAt(y).toFixed(2)+" "+y.toFixed(1);
+      trail.setAttribute("d",tr||"M0 0");
+      let e=""; for(let y=Math.max(0,st.c1-H1);y<=Math.min(h,st.c1+H1);y+=1) e+=(e?"L":"M")+xAt(y).toFixed(2)+" "+y.toFixed(1);
       hot.setAttribute("d",e); hot.style.opacity=Math.min(1,st.a1/6).toFixed(2);
+      dot.setAttribute("cx",xAt(st.c1).toFixed(2)); dot.setAttribute("cy",st.c1.toFixed(1));
     }
     tocRail.raf=requestAnimationFrame(frame);
   };
@@ -3955,7 +3999,7 @@ let TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"
     list:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>`,
     sp:`<svg viewBox="0 0 24 24" fill="#1ed760" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.82 15.14a.65.65 0 0 1-.9.22c-2.46-1.5-5.56-1.85-9.2-1.01a.66.66 0 0 1-.3-1.28c3.99-.91 7.41-.52 10.18 1.17.31.19.41.59.22.9Zm1.28-2.86a.82.82 0 0 1-1.13.27c-2.82-1.73-7.11-2.23-10.44-1.22a.82.82 0 1 1-.48-1.57c3.8-1.15 8.53-.6 11.78 1.4.39.24.51.74.27 1.12Zm.11-2.98C14.83 8.8 9.27 8.62 6.04 9.6a.98.98 0 1 1-.57-1.88c3.7-1.12 9.86-.9 13.74 1.4a.98.98 0 0 1-1 1.68Z"/></svg>` };
   const np=document.createElement("div"); np.className="np";
-  np.innerHTML=`<div class="np-panel" id="npPanel"><div class="np-box"><small class="h">On repeat</small><ol class="np-list">${TRACKS.map((t,i)=>`<li data-i="${i}"><button type="button"><img src="${t.art}" alt="" loading="lazy"><span class="t"><b>${esc(t.t)}</b><span>${esc(t.a)} · ${esc(t.al)}</span></span></button></li>`).join("")}</ol></div>
+  np.innerHTML=`<div class="np-panel" id="npPanel"><div class="np-box"><small class="h">On repeat</small><ol class="np-list"></ol></div>
     <div class="np-box np-note">Hearing 30-second clips? Spotify plays full songs once you’re <a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">logged in to Spotify</a> in this browser.</div>
     <div class="np-embed"><div id="npEmbed"></div></div></div>
     <div class="np-card"><div class="np-main" role="group" aria-label="Music player">
@@ -3967,12 +4011,13 @@ let TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"
       <button type="button" class="np-btn next" aria-label="Next song">${I.next}</button><button type="button" class="np-btn list" aria-label="Show playlist" aria-expanded="false" aria-controls="npPanel">${I.list}</button>
       <span class="np-prog" aria-hidden="true"><i></i></span></div></div>`;
   document.body.appendChild(np);
+  const drawList=()=>{ np.querySelector(".np-list").innerHTML=TRACKS.map((t,i)=>`<li data-i="${i}"><button type="button"><img src="${t.art}" alt="" loading="lazy"><span class="t"><b>${esc(t.t)}</b><span>${esc(t.a)} · ${esc(t.al)}</span></span></button></li>`).join(""); }; drawList();
   const $=s=>np.querySelector(s), playBtn=$(".np-play"), listBtn=$(".list"), prog=$(".np-prog");
   let cur=0, ctrl=null, loading=null, playing=false, wantPlay=false, heard=false, loadedId=null, live=null;
   const show=()=>{ const t=TRACKS[cur];
     const status=playing?"Now playing":heard?"Paused":(live&&cur===0)?(live.nowPlaying?"Hafsoh's listening now":"Hafsoh last played"):"Tap to play";
     $(".np-title").textContent=t.t; $(".np-sub").textContent=`${t.a} · ${status}`; np.classList.toggle("live",!!(live&&live.nowPlaying&&cur===0&&!playing));
-    $(".np-meta").innerHTML=`<b>${esc(t.al)}</b> · ${t.y}`;
+    $(".np-meta").innerHTML=[t.al&&`<b>${esc(t.al)}</b>`,t.y].filter(Boolean).join(" · ");
     np.style.setProperty("--art",`url("${t.art}")`);
     np.querySelectorAll(".np-list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===cur));
     playBtn.innerHTML=playing?I.pause:I.play; playBtn.setAttribute("aria-label",playing?"Pause":"Play"); np.classList.toggle("playing",playing); };
@@ -3988,14 +4033,16 @@ let TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"
     return loading; }
   const open=o=>{ np.classList.toggle("open",o); listBtn.setAttribute("aria-expanded",o); if(o) api(); };
   const nudge=()=>setTimeout(()=>{ if(!heard) open(true); },1800);
-  function play(i){ cur=i; const same=ctrl&&loadedId===TRACKS[cur].id; if(!same) prog.style.setProperty("--p",0); show();
+  function play(i){ cur=i;
+    if(!TRACKS[cur].id){ show(); window.open("https://open.spotify.com/search/"+encodeURIComponent(TRACKS[cur].t+" "+TRACKS[cur].a),"_blank","noopener"); return; }
+    const same=ctrl&&loadedId===TRACKS[cur].id; if(!same) prog.style.setProperty("--p",0); show();
     if(ctrl){ if(same) ctrl.togglePlay(); else { loadedId=TRACKS[cur].id; ctrl.loadUri("spotify:track:"+TRACKS[cur].id); wantPlay=true; setTimeout(()=>{ if(wantPlay){ wantPlay=false; ctrl.play(); } },700); } }
     else { wantPlay=true; api(); }
     nudge(); }
   playBtn.addEventListener("click",e=>{ e.stopPropagation(); play(cur); if(!np.classList.contains("docked")&&matchMedia("(max-width:640px)").matches) open(true); });
   $(".np-main").addEventListener("click",()=>play(cur));
   $(".next").addEventListener("click",()=>play((cur+1)%TRACKS.length));
-  np.querySelectorAll(".np-list li").forEach(li=>li.querySelector("button").addEventListener("click",()=>play(+li.dataset.i)));
+  np.querySelector(".np-list").addEventListener("click",e=>{ const li=e.target.closest("li[data-i]"); if(li) play(+li.dataset.i); });
   listBtn.addEventListener("click",()=>open(!np.classList.contains("open")));
   document.addEventListener("pointerdown",e=>{ if(np.classList.contains("open")&&!np.contains(e.target)) open(false); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&np.classList.contains("open")){ open(false); listBtn.focus(); } });
@@ -4003,37 +4050,44 @@ let TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"
   // live: what Hafsoh is playing on Spotify right now (or last played), checked every 45s; never interrupts a visitor who's listening
   const LIVE_URL=/claudeusercontent|claude\.ai|localhost/.test(location.host)?"":"/api/now-playing";
   async function pull(){ if(!LIVE_URL||document.hidden) return;
-    try{ const r=await fetch(LIVE_URL,{cache:"no-store"}); if(r.status!==200) return; const d=await r.json(); if(!d||!d.track||!d.track.id) return;
+    try{ const r=await fetch(LIVE_URL,{cache:"no-store"}); if(r.status!==200) return; const d=await r.json(); if(!d||!d.track||!d.track.t) return;
       const busy=playing||wantPlay; live=d;
       if(busy){ show(); return; }
-      const list=[d.track,...(d.recent||[])].filter(t=>t.id).map(t=>({id:t.id,t:t.t,a:t.a,al:t.al,y:t.y,art:t.art||TRACKS[0].art}));
+      const list=[d.track,...(d.recent||[])].filter(t=>t&&t.t).map(t=>({id:t.id||"",t:t.t,a:t.a,al:t.al,y:t.y,art:t.art||TRACKS[0].art}));
       const changed=list.map(t=>t.id).join()!==TRACKS.map(t=>t.id).join();
-      TRACKS=list; cur=0; if(changed){ np.classList.add("swap"); setTimeout(()=>np.classList.remove("swap"),500); }
+      TRACKS=list; cur=0; if(changed){ drawList(); np.classList.add("swap"); setTimeout(()=>np.classList.remove("swap"),500); }
       show(); }catch(_){} }
-  pull(); setInterval(pull,45000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); });
+  pull(); setInterval(pull,25000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); }); addEventListener("focus",pull); addEventListener("pageshow",pull);
 
   // floating while you read; settles into the footer, where the old player lived, once you reach it
   const foot=document.querySelector("footer"), slot=document.createElement("div"); slot.className="np-slot"; foot.insertBefore(slot,foot.firstChild);
   const sizeSlot=()=>{ slot.style.height=(np.querySelector(".np-card").offsetHeight||102)+"px"; }; sizeSlot(); addEventListener("resize",sizeSlot);
-  let docked=false, anim=null;
-  function flip(toDock){
-    const f=np.getBoundingClientRect();
-    if(toDock){ slot.appendChild(np); np.classList.add("docked"); } else { document.body.appendChild(np); np.classList.remove("docked"); }
-    docked=toDock; const l=np.getBoundingClientRect();
-    if(REDUCE||!f.width) return;
-    anim&&anim.cancel();
-    anim=np.animate([{transform:`translate(${f.left-l.left}px,${f.top-l.top}px)`,width:f.width+"px"},{transform:"none",width:l.width+"px"}],{duration:520,easing:"cubic-bezier(.32,.72,0,1)"});
-  }
-  let ticking=0;
+  /* the glide: over the last stretch before the footer, the floating card travels along with the page and widens
+     into its slot, so by the time it docks it is already exactly there. Scrolling back up plays it in reverse. */
+  let docked=false, ticking=0;
+  const PHONE=matchMedia("(max-width:640px)"), GLIDE=240, ease=t=>t*t*(3-2*t);
+  const card=()=>np.querySelector(".np-card");
+  function reset(){ np.style.transform=""; np.style.width=""; np.style.removeProperty("--glide"); }
+  function setDock(on){ if(on===docked) return; docked=on; reset();
+    if(on){ slot.appendChild(np); np.classList.add("docked");
+      // phones: no floating card while reading, so it rises into its place as the footer arrives
+      if(PHONE.matches&&!REDUCE) np.animate([{opacity:0,transform:"translateY(18px) scale(.98)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.23,1,.32,1)"}); }
+    else { document.body.appendChild(np); np.classList.remove("docked"); } }
   function check(){ ticking=0;
-    if(root.classList.contains("wall-on")) return;
-    const s=slot.getBoundingClientRect(), H=innerHeight, ch=np.querySelector(".np-card").offsetHeight||96;
-    const reach=H-24-ch;   // where the floating card's top sits
-    if(!docked&&s.top<=reach) flip(true);
-    else if(docked&&s.top>reach+24) flip(false);
+    if(root.classList.contains("wall-on")||!slot.isConnected){ return; }
+    const s=slot.getBoundingClientRect(), H=innerHeight, ch=card().offsetHeight||96;
+    const bottom=parseFloat(getComputedStyle(np).bottom)||24, reach=H-bottom-ch;   // where the floating card's top sits
+    if(s.top<=(PHONE.matches?H-40:reach)){ setDock(true); return; }
+    setDock(false);
+    const p=Math.max(0,Math.min(1,1-(s.top-reach)/GLIDE));
+    if(p<=0||REDUCE||PHONE.matches){ reset(); return; }
+    np.style.width=""; const f=np.getBoundingClientRect(), e=ease(p);
+    // aim at where the slot will be when it docks: same left edge and width, and the remaining distance closes with the scroll
+    const w=f.width+(s.width-f.width)*e, dx=(s.left-f.left)*e;
+    np.style.width=w+"px"; np.style.transform=`translate(${dx.toFixed(1)}px,0)`; np.style.setProperty("--glide",e.toFixed(3));
   }
   const req=()=>{ if(!ticking) ticking=requestAnimationFrame(check); };
-  addEventListener("scroll",req,{passive:true}); addEventListener("resize",req); addEventListener("hashchange",()=>setTimeout(req,80)); req();
+  addEventListener("scroll",req,{passive:true}); addEventListener("resize",req); addEventListener("hashchange",()=>{ setDock(false); setTimeout(req,80); }); req();
 })();
 
 })();

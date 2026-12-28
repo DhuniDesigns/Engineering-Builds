@@ -1,23 +1,23 @@
 import { nowPlaying } from "../lib/spotify-core.js";
 
-// The Spotify keys live on Cloudflare. When this Vercel copy doesn't have them,
-// ask the Cloudflare worker instead of answering 503.
-const FALLBACK = "https://dhuni-designs.dhunibash.workers.dev/api/now-playing";
+// The Spotify keys live on Cloudflare. When this Vercel copy doesn't have them, ask the Cloudflare worker first,
+// then fall back to Last.fm (which Vercel does have), so the card always shows the latest song.
+const CF = "https://dhuni-designs.dhunibash.workers.dev/api/now-playing";
 const hasSpotify = (env) => env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET && env.SPOTIFY_REFRESH_TOKEN;
+const send = (res, { status, headers, body }) => { for (const [k, v] of Object.entries(headers)) res.setHeader(k, v); status === 204 ? res.status(204).end() : res.status(status).send(body); };
 
 export default async function handler(req, res) {
   if (!hasSpotify(process.env)) {
     try {
-      const r = await fetch(FALLBACK, { headers: { accept: "application/json" } });
-      res.setHeader("cache-control", r.headers.get("cache-control") || "public, max-age=0, s-maxage=30");
-      if (r.status === 204) return res.status(204).end();
-      res.setHeader("content-type", r.headers.get("content-type") || "application/json");
-      return res.status(r.status).send(await r.text());
-    } catch {
-      return res.status(204).end();
-    }
+      const r = await fetch(CF, { headers: { accept: "application/json" } });
+      if (r.status === 200) {
+        res.setHeader("content-type", "application/json"); res.setHeader("cache-control", "public, max-age=15, s-maxage=15");
+        return res.status(200).send(await r.text());
+      }
+      res.setHeader("X-NP-CF", `${r.status} ${r.headers.get("x-np-why") || ""}`.trim());
+    } catch (e) { res.setHeader("X-NP-CF", "unreachable"); }
   }
-  const { status, headers, body } = await nowPlaying(process.env);
-  for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
-  status === 204 ? res.status(204).end() : res.status(status).send(body);
+  const out = await nowPlaying(process.env);
+  if (out.headers) out.headers["Access-Control-Expose-Headers"] = "X-NP-Why, X-NP-CF";
+  send(res, out);
 }
