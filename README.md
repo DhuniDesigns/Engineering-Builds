@@ -22,7 +22,7 @@ Portfolio for Muhammedfuad Bashar, a full-stack software engineer: one narrow co
 
 ![Muhammedfuads Portfolio](media/muhammedfuads-portfolio.jpg)
 
-Commit graph you can play as music, one week per column · project rows that open and lead to the next · pick a tool to see where it was used · a small plane that takes off when you copy the email · sound made in the browser, off by default · light and dark · stills under reduced motion
+Site previews that spring up in small browser frames and follow the cursor · one brand colour per project · commit graph you can play as music, one week per column · project rows that open and lead to the next · pick a tool to see where it was used · a small plane that takes off when you copy the email · sound made in the browser, off by default · light and dark · stills under reduced motion
 
 [Live site](https://muhammedfuads-portfolio.vercel.app) · [Source](muhammedfuads-portfolio/)
 
