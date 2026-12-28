@@ -10,6 +10,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/avatar.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap">
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f2e9,#1b1a19);--face:light-dark(#fffdf8,#242321);--tone:light-dark(#d9c9b1,#5a5348);--ink:light-dark(#171614,#f3ede2);--mid:light-dark(#655e53,#b3ab9e);--line:light-dark(#d6cab7,#3d3a36);--dot:light-dark(#e3d9c8,#2b2927);--dot2:light-dark(#d3c6b1,#3a3733);--soft:light-dark(#ebe2d3,#2a2826);--mono:"Geist Mono",ui-monospace,monospace;--pad:clamp(18px,4.6vw,36px);--label:clamp(96px,22vw,144px);--ease:cubic-bezier(.23,1,.32,1);
 --a:light-dark(#2547d0,#93abff);--on:light-dark(#fff,#171614);--hatch:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 8px)}
@@ -40,10 +41,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3.4vw,24px);align-items:center;padding:24px var(--pad)}
 .who>img{width:clamp(72px,18vw,88px);height:auto;border:1px solid var(--ink);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 @media(hover:hover){.who>img:hover{transform:scale(1.06) rotate(-3deg);box-shadow:5px 5px 0 var(--a)}}
-#sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0;padding:0;color:var(--mid)}#sound:hover{color:var(--ink)}
+.ctl{display:inline-flex;gap:20px}#theme i{width:13px;height:13px;border:1.5px solid var(--a);border-radius:50%;background:linear-gradient(90deg,var(--a) 50%,transparent 50%);transition:transform .3s var(--ease)}#theme.dark i{transform:rotate(180deg)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+#theme,#sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0;padding:0;color:var(--mid)}#theme:hover,#sound:hover{color:var(--ink)}
 #sound i{display:flex;align-items:center;gap:2px;height:14px}#sound b{background:var(--a)!important}#sound i b{width:2px;height:12px;background:currentColor;transform:scaleY(.2);transition:transform .2s var(--ease)}
 #sound[aria-pressed=true]{color:var(--ink)}#sound[aria-pressed=true] b{animation:eq .9s ease-in-out infinite alternate}#sound b:nth-child(2){animation-delay:-.5s!important}#sound b:nth-child(3){animation-delay:-.25s!important}@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-.who h1{font-size:clamp(25px,5.4vw,38px)}
+.who h1{font-size:clamp(25px,5.4vw,38px)}@media(max-width:350px){.who h1{font-size:21px}}
 .who p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;margin-top:8px}
 .say{padding:32px var(--pad)}.say p+p{margin-top:20px}
 .chip{display:inline-flex;align-items:center;gap:7px;vertical-align:bottom;font-weight:500;text-decoration:none}
@@ -52,7 +55,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:10px var(--pad)}
 </style>
 <div class="col" style="height:clamp(28px,7vw,72px)"></div>
-<header class="col rule who"><img src="img/avatar.jpg" width="88" height="88" alt="Illustration of a boy in headphones and glasses, coding at a desk"><div><h1>Muhammedfuad Bashar</h1><p class="mono"><span>Full-stack software engineer, UK</span><button id="sound" class="mono" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sound off</span></button></p></div></header>
+<header class="col rule who"><img src="img/avatar.jpg" width="88" height="88" alt="Illustration of a boy in headphones and glasses, coding at a desk"><div><h1>Muhammedfuad Bashar</h1><p class="mono"><span>Full-stack software engineer, UK</span><span class="ctl"><button id="theme" class="mono" type="button"><i aria-hidden="true"></i><span>Light</span></button><button id="sound" class="mono" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sound off</span></button></span></p></div></header>
 <section class="col rule say" aria-label="Introduction">
 <p>I build web platforms end to end, mostly with Java and Spring Boot behind React and Next.js.</p>
 <p>My first degree was in aerospace engineering. I still like to see how the parts fit together.</p>
@@ -192,6 +195,17 @@ const whoosh=()=>{if(!on||!ac)return;const t=ac.currentTime,b=ac.createBuffer(1,
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13,t+.9);g.gain.exponentialRampToValueAtTime(.0001,t+1.75);n.connect(f).connect(g).connect(ac.destination);n.start(t)};
 const setSound=v=>{on=v;if(v)try{ac??=new AudioContext();ac.resume()}catch{}$('sound').setAttribute('aria-pressed',v);$('sound').lastElementChild.textContent=v?'Sound on':'Sound off';if(v&&!playing){pluck(0);setTimeout(()=>pluck(3),90)}};
 $('sound').onclick=()=>setSound(!on);
+// light and dark: follows the device until someone picks, then remembers the choice
+const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+const label=()=>{const d=isDark(),b=$('theme');b.classList.toggle('dark',d);b.lastElementChild.textContent=d?'Dark':'Light';b.setAttribute('aria-label',d?'Dark theme. Switch to light':'Light theme. Switch to dark')};
+$('theme').onclick=()=>{const to=isDark()?'light':'dark';
+ const swap=()=>{root.dataset.theme=to;label();try{localStorage.setItem('theme',to)}catch{}};
+ tone(to==='dark'?520:390,.16,.05,'sine',to==='dark'?390:520);
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return swap();
+ const q=$('theme').firstElementChild.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(swap).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:450,easing:'cubic-bezier(.77,0,.175,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})};
+sys.addEventListener('change',label);new MutationObserver(label).observe(root,{attributeFilter:['data-theme']});label();
 
 const plural=n=>n+(n===1?' commit':' commits');
 let year='2026',line='';
