@@ -2192,16 +2192,26 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .cs-vid:has(video[src*="vid/aot-"]){height:auto;padding:4.5%;background:var(--surface)}
 .cs .shot video.cv-hero[src*="vid/aot-"]{height:auto;aspect-ratio:1440/1024;object-fit:cover;background:#000;border-radius:10px;box-shadow:0 0 0 1px rgba(128,128,128,.22),0 24px 48px -28px rgba(0,0,0,.45)}
 .card .card-media img[src*="aot-cover"]{object-fit:contain;object-position:center}
-/* ===== page change: a blind rolls up and reveals the next page along a glowing curved edge (inspo: orevbajohn.me) ===== */
-::view-transition{background:none!important}
-::view-transition-group(root){animation:none!important}
-::view-transition-old(root),::view-transition-new(root){animation:none!important;mix-blend-mode:normal;transform:none!important;border-radius:0!important;box-shadow:none!important}
-::view-transition-old(root){z-index:1}
-::view-transition-new(root){z-index:2}
-::view-transition-group(vt-blind){z-index:9;animation:none!important}
-::view-transition-old(vt-blind){display:none}
-::view-transition-new(vt-blind){animation:none!important}
-.vt-blind{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646;view-transition-name:vt-blind;overflow:visible}
+/* ===== page change background: an acrylic night behind the sinking page (inspo: orevbajohn.me) ===== */
+::view-transition{background:
+  radial-gradient(1.4px 1.4px at 14% 22%,rgba(255,255,255,.75) 50%,transparent 51%),
+  radial-gradient(1px 1px at 31% 68%,rgba(255,255,255,.5) 50%,transparent 51%),
+  radial-gradient(1.6px 1.6px at 52% 14%,rgba(255,236,200,.8) 50%,transparent 51%),
+  radial-gradient(1px 1px at 67% 84%,rgba(255,255,255,.45) 50%,transparent 51%),
+  radial-gradient(1.3px 1.3px at 83% 30%,rgba(200,220,255,.75) 50%,transparent 51%),
+  radial-gradient(1px 1px at 93% 66%,rgba(255,255,255,.5) 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 6% 82%,rgba(255,210,240,.6) 50%,transparent 51%),
+  radial-gradient(38% 46% at 18% 24%,rgba(84,110,255,.55),transparent 70%),
+  radial-gradient(34% 40% at 82% 18%,rgba(152,96,255,.45),transparent 70%),
+  radial-gradient(42% 44% at 70% 88%,rgba(255,96,170,.30),transparent 70%),
+  radial-gradient(36% 40% at 22% 92%,rgba(40,190,210,.30),transparent 70%),
+  linear-gradient(180deg,#0a0f2a,#121a3f 55%,#1a1640)!important}
+:root[data-mode="light"]::view-transition{background:
+  radial-gradient(38% 46% at 18% 24%,rgba(130,160,255,.55),transparent 70%),
+  radial-gradient(34% 40% at 82% 18%,rgba(196,160,255,.5),transparent 70%),
+  radial-gradient(42% 44% at 70% 88%,rgba(255,170,205,.45),transparent 70%),
+  radial-gradient(36% 40% at 22% 92%,rgba(140,225,230,.45),transparent 70%),
+  linear-gradient(180deg,#e6ebff,#eef0fb 55%,#f6eef6)!important}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */</script>
 
@@ -2909,24 +2919,8 @@ function pageSwap(fn){
   const ok=document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.documentElement.hasAttribute("data-booting") && lastRoute!==null;
   if(!ok){ fn(); return; }
   document.documentElement.classList.add("vt-page");
-  /* the blind: the new page rises from the bottom behind a curved edge, traced by a thin glowing line */
-  const W=innerWidth, H=innerHeight, sag=Math.min(120,H*.14), D=760, NS="http://www.w3.org/2000/svg";
-  const ease=e=>e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;
-  const yAt=e=>H+sag*.2-(H+sag*2.2)*ease(e);            // edge height at the sides; the middle sits lower by sag
-  const edge=y=>`M0 ${y.toFixed(1)} Q ${W/2} ${(y+2*sag).toFixed(1)} ${W} ${y.toFixed(1)}`;
-  const blind=document.createElementNS(NS,"svg"); blind.setAttribute("class","vt-blind"); blind.setAttribute("viewBox",`0 0 ${W} ${H}`); blind.setAttribute("aria-hidden","true");
-  blind.innerHTML=`<defs><linearGradient id="vtg" x1="0" x2="1"><stop offset="0" stop-color="#8b7bff" stop-opacity="0"/><stop offset=".22" stop-color="#8b7bff"/><stop offset=".5" stop-color="#ff5fb2"/><stop offset=".8" stop-color="#ffb347"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></linearGradient>
-    <filter id="vtf" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
-    <path class="g" fill="none" stroke="url(#vtg)" stroke-width="7" filter="url(#vtf)" opacity=".7"/><path class="l" fill="none" stroke="url(#vtg)" stroke-width="2" stroke-linecap="round"/>`;
-  const lines=blind.querySelectorAll("path"); const draw=y=>{ const d=edge(y); lines.forEach(l=>l.setAttribute("d",d)); }; draw(yAt(0));
-  const t=document.startViewTransition(()=>{ fn(); document.body.appendChild(blind); });
-  t.ready.then(()=>{
-    const frames=[]; for(let k=0;k<=24;k++){ const y=yAt(k/24); frames.push({clipPath:`path("${edge(y)} L ${W} ${H} L 0 ${H} Z")`}); }
-    document.documentElement.animate(frames,{duration:D,easing:"linear",fill:"both",pseudoElement:"::view-transition-new(root)"});
-    document.documentElement.animate([{filter:"brightness(1)"},{filter:"brightness(.72)"}],{duration:D,easing:"ease-in",fill:"both",pseudoElement:"::view-transition-old(root)"});
-    const t0=performance.now(); const step=now=>{ const e=Math.min(1,(now-t0)/D); draw(yAt(e)); blind.style.opacity=e>.88?((1-e)/.12).toFixed(2):"1"; if(e<1) requestAnimationFrame(step); }; requestAnimationFrame(step);
-  }).catch(()=>{});
-  t.finished.finally(()=>{ blind.remove(); document.documentElement.classList.remove("vt-page"); });
+  const t=document.startViewTransition(fn);
+  t.finished.finally(()=>document.documentElement.classList.remove("vt-page"));
 }
 let swapTo=null;
 function route(){ if(location.hash===lastRoute||location.hash===swapTo) return; swapTo=location.hash; sfx.page(); pageSwap(()=>{ swapTo=null; render(); }); }
