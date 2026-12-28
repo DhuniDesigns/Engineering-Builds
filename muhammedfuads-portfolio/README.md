@@ -13,7 +13,7 @@ Open `index.html` in a browser.
 
 ## Edit it
 
-- Projects: each one has a sheet in `#pile`, a button in `#names` and an `<article>` in `#info`, joined by the same `data-k`. The order is the `order` list in the script.
+- Projects: each one has a file (spine and cover) in `#shelf` and an `<article>` in `#info`, joined by the same `data-k`. The order is the `order` list in the script.
 - The About page is `#v-about` in the same file, at `/#about`. The flight path stops are the buttons in `#stops` and the text in `#log`; the questions are the `qa` list.
 - The Experience timeline comes from the `jobs` list in the script. The two numbers on each row are the start and end, counted in months from January 2022.
 - The Stack tab comes from the `stack` list.
