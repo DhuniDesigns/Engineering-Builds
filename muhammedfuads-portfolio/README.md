@@ -16,6 +16,7 @@ Open `index.html` in a browser.
 - Projects: each one has a file (spine and cover) in `#shelf` and an `<article>` in `#info`, joined by the same `data-k`. The order is the `order` list in the script.
 - The About page is `#v-about` in the same file, at `/#about`. The flight path stops are the buttons in `#stops` and the text in `#log`; the questions are the `qa` list.
 - The Experience timeline comes from the `jobs` list in the script. The two numbers on each row are the start and end, counted in months from January 2022.
+- The commit squares on the About page come from `data-n` on each `.sq` block, counted by hand on 28 December 2026.
 - The Stack tab comes from the `stack` list.
 - The GitHub graph comes from the `commits` list: one character per day from 1 January, counted from his public repositories on 28 December 2026. It does not update itself. The three recent commits are in the HTML above it.
 - "Play" turns the graph into music: each column is a week, higher notes are later in the week, louder notes are busier days. All sounds are made in the browser, so there are no audio files. Sound is off until someone turns it on.
