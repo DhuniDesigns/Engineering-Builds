@@ -1,6 +1,6 @@
 # Muhammedfuad Bashar: portfolio
 
-A one-page portfolio in plain HTML, CSS and JavaScript. There is no build step and nothing to install.
+A portfolio (work and about) in plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 
 ## Files
 
@@ -13,8 +13,9 @@ Open `index.html` in a browser.
 
 ## Edit it
 
-- Projects are the `<details name="project">` blocks in `index.html`.
-- The Experience chart comes from the `jobs` list in the script. The two numbers on each row are the start and end, counted in months from January 2022.
+- Projects: each one has a sheet in `#pile`, a button in `#names` and an `<article>` in `#info`, joined by the same `data-k`. The order is the `order` list in the script.
+- The About page is `#v-about` in the same file, at `/#about`. The flight path stops are the buttons in `#stops` and the text in `#log`; the questions are the `qa` list.
+- The Experience timeline comes from the `jobs` list in the script. The two numbers on each row are the start and end, counted in months from January 2022.
 - The Stack tab comes from the `stack` list.
 - The GitHub graph comes from the `commits` list: one character per day from 1 January, counted from his public repositories on 28 December 2026. It does not update itself. The three recent commits are in the HTML above it.
 - "Play" turns the graph into music: each column is a week, higher notes are later in the week, louder notes are busier days. All sounds are made in the browser, so there are no audio files. Sound is off until someone turns it on.
