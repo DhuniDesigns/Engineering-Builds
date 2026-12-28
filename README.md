@@ -16,6 +16,18 @@ Hafsoh's own portfolio: a blueprint loader, an animated 3D cloud mascot, a theme
 
 ---
 
+## Muhammedfuads Portfolio
+
+Portfolio for Muhammedfuad Bashar, a full-stack software engineer: one narrow column on dotted paper with ruled edges, like a technical drawing.
+
+![Muhammedfuads Portfolio](media/muhammedfuads-portfolio.jpg)
+
+Commit graph you can play as music, one week per column · project rows that open and lead to the next · pick a tool to see where it was used · a small plane that takes off when you copy the email · sound made in the browser, off by default · light and dark · stills under reduced motion
+
+[Live site](https://muhammedfuads-portfolio.vercel.app) · [Source](muhammedfuads-portfolio/)
+
+---
+
 ## Pixie: Brand kits for Figma
 
 Describe a brand and Pixie generates colours, type, icons and illustrations, checks every contrast pairing, and sends it all to Figma as variables. The pink pixel logo blinks, bursts into a sparkle and bounces back.
