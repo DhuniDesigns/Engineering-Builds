@@ -13,7 +13,8 @@ Open `index.html` in a browser.
 
 ## Edit it
 
-- Projects: each one has a file (spine and cover) in `#shelf` and an `<article>` in `#info`, joined by the same `data-k`. The order is the `order` list in the script.
+- Loader: `#load` in the page, `load()` and `arrive()` in the script. It plays once per visit; add `?loader` to the address or click the picture to see it again.
+- Projects: each one has a sheet in `#pile`, a button in `#names` and an `<article>` in `#info`, joined by the same `data-k`. The order is the `order` list in the script.
 - The About page is `#v-about` in the same file, at `/#about`. The flight path stops are the buttons in `#stops` and the text in `#log`; the questions are the `qa` list.
 - The Experience timeline comes from the `jobs` list in the script. The two numbers on each row are the start and end, counted in months from January 2022.
 - The commit squares on the About page come from `data-n` on each `.sq` block, counted by hand on 28 December 2026.
