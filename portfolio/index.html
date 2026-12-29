@@ -2198,26 +2198,39 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 
 /* ===== loader: her mark is traced in as the work loads (real progress), then the screen closes into the mark and the work flies in ===== */
 @property --lr{syntax:"<length>";inherits:false;initial-value:0px}
-.ldr{position:fixed;inset:0;z-index:2147483000;background:var(--bg);color:var(--fg);--lr:0px;
+.ldr{position:fixed;inset:0;z-index:2147483000;color:var(--fg)}
+.ldr-bg{position:absolute;inset:0;background:var(--bg);--lr:0px;
   -webkit-mask:radial-gradient(circle at 50% var(--ldr-y,50%),transparent var(--lr),#000 calc(var(--lr) + 1px));mask:radial-gradient(circle at 50% var(--ldr-y,50%),transparent var(--lr),#000 calc(var(--lr) + 1px));
   transition:--lr .95s cubic-bezier(.65,.05,.25,1)}
-.ldr.out{--lr:150vmax}
+.ldr.out .ldr-bg{--lr:150vmax}
+.ldr-c{z-index:2}
+/* the name and role travel up into the same glass frame the intro wall uses, and the frame forms around them */
+.ldr-txt{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ldr-frame{position:fixed;z-index:1;opacity:0;transform:scale(.92);border-radius:20px;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:inset 0 0 0 1px var(--tile-ring),0 20px 40px -24px rgba(0,0,0,.5)}
+.ldr.form .ldr-mark{translate:0 -44px;opacity:0;scale:.82;transition:translate .6s cubic-bezier(.32,.72,0,1),opacity .4s,scale .6s cubic-bezier(.32,.72,0,1)}
+.ldr.form .ldr-txt{transition:transform .75s cubic-bezier(.32,.72,0,1)}
+.ldr.form .ldr-frame{opacity:1;transform:none;transition:opacity .45s .22s,transform .65s .22s cubic-bezier(.34,1.3,.64,1)}
+.ldr.form .ldr-foot,.ldr.form .ldr-bar{opacity:0;transition:opacity .3s}
+.ldr.gone-txt .ldr-txt,.ldr.gone-txt .ldr-frame{opacity:0;transition:none}
 .ldr-c{position:absolute;left:50%;top:var(--ldr-y,50%);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px}
 .ldr-mark{position:relative;width:76px;height:76px}
 .ldr-mark img{position:absolute;inset:6px;width:64px;height:64px;border-radius:18px;opacity:0;scale:.9;filter:blur(8px);transition:opacity .6s,scale .8s cubic-bezier(.34,1.56,.64,1),filter .6s}
 .ldr.lit .ldr-mark img{opacity:1;scale:1;filter:none}
 .ldr-mark svg{position:absolute;inset:0;overflow:visible}
 .ldr-mark rect{fill:none;stroke:#ff5fb2;stroke-width:1.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,95,178,.55))}
-.ldr-name{font:500 17px/1.2 var(--sans);letter-spacing:-.01em;display:flex;overflow:hidden;padding-bottom:2px}
+.ldr-name{font:600 26px/1.1 var(--sans);letter-spacing:-.02em;display:flex;overflow:hidden;padding-bottom:2px}
 .ldr-name span{display:inline-block;translate:0 110%;opacity:0;transition:translate .7s cubic-bezier(.23,1,.32,1),opacity .5s;white-space:pre}
 .ldr.lit .ldr-name span{translate:0 0;opacity:1}
-.ldr-role{font-size:13px;color:var(--muted);opacity:0;filter:blur(4px);transition:opacity .6s .35s,filter .6s .35s}
+.ldr-role{font:400 15px/1.4 var(--sans);color:var(--text);opacity:0;filter:blur(4px);transition:opacity .6s .35s,filter .6s .35s}
 .ldr.lit .ldr-role{opacity:1;filter:none}
 .ldr-foot{position:absolute;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--muted)}
 .ldr-count{font:500 40px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:-.04em;color:var(--fg);font-variant-numeric:tabular-nums}
 .ldr-count small{font-size:13px;color:var(--muted);margin-left:2px}
+@media (max-width:640px){.ldr-name{font-size:22px}.ldr-role{font-size:14px}}
 .ldr-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8b7bff,#ff5fb2,#ffb347);transition:transform .25s linear}
-.ldr.out .ldr-c{opacity:0;scale:1.25;filter:blur(6px);transition:opacity .35s,scale .6s cubic-bezier(.23,1,.32,1),filter .35s}
+.ldr.out:not(.form) .ldr-c{opacity:0;scale:1.25;filter:blur(6px);transition:opacity .35s,scale .6s cubic-bezier(.23,1,.32,1),filter .35s}
 .ldr.out .ldr-foot{opacity:0;transition:opacity .3s}
 @media (prefers-reduced-motion:reduce){.ldr{transition:opacity .3s;-webkit-mask:none;mask:none}.ldr.out{opacity:0}.ldr *{transition:none!important}}
 /* content arriving: lines and frames rise out of a soft blur, one after another */
@@ -2231,10 +2244,11 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
 
 <div class="ldr" id="ldr" aria-hidden="true">
+  <div class="ldr-bg"></div><div class="ldr-frame" id="ldrFrame"></div>
   <div class="ldr-c">
     <div class="ldr-mark"><svg viewBox="0 0 76 76"><rect x="1" y="1" width="74" height="74" rx="22" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" id="ldrRing"/></svg><img src="img/avatar-192.webp?v=3" alt="" width="64" height="64"></div>
-    <div class="ldr-name" id="ldrName"></div>
-    <div class="ldr-role">Product designer and design engineer</div>
+    <div class="ldr-txt" id="ldrTxt"><div class="ldr-name" id="ldrName"></div>
+    <div class="ldr-role">Product designer and design engineer</div></div>
   </div>
   <div class="ldr-foot"><span>Loading the work</span><span class="ldr-count"><b id="ldrN">0</b><small>%</small></span></div>
   <div class="ldr-bar" id="ldrBar"></div>
@@ -2265,6 +2279,22 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
     requestAnimationFrame(step);
   }
   function finish(){ done=true;
+    const wid=document.querySelector(".wall-id");
+    if(wid&&!reduce){
+      wid.style.animation="none"; wid.style.visibility="hidden"; void wid.offsetWidth;
+      const w=wid.getBoundingClientRect(), txt=document.getElementById("ldrTxt"), t=txt.getBoundingClientRect(), fr=document.getElementById("ldrFrame");
+      Object.assign(fr.style,{left:w.left+"px",top:w.top+"px",width:w.width+"px",height:w.height+"px"});
+      txt.style.transform=`translate(${((w.left+w.width/2)-(t.left+t.width/2)).toFixed(1)}px,${((w.top+w.height/2)-(t.top+t.height/2)).toFixed(1)}px)`;
+      L.style.setProperty("--ldr-y",(w.top+w.height/2)+"px"); L.classList.add("form");
+      // re-aim once layout has settled, so the text lands exactly inside the frame
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ const cs=new DOMMatrix(getComputedStyle(txt).transform), r=txt.getBoundingClientRect();
+        const ox=r.left+r.width/2-cs.m41, oy=r.top+r.height/2-cs.m42;
+        txt.style.transform=`translate(${((w.left+w.width/2)-ox).toFixed(1)}px,${((w.top+w.height/2)-oy).toFixed(1)}px)`; }));
+      setTimeout(()=>{ L.classList.add("out"); window.__ldrDone=true; dispatchEvent(new Event("ldr:done")); html.classList.remove("ldr-on");
+        setTimeout(()=>{ wid.style.visibility=""; L.classList.add("gone-txt"); },480);
+        setTimeout(()=>L.remove(),1100); },560);
+      return;
+    }
     const img=L.querySelector(".ldr-mark"), r=img.getBoundingClientRect();
     L.style.setProperty("--ldr-y",(r.top+r.height/2)+"px");
     setTimeout(()=>{ L.classList.add("out"); window.__ldrDone=true; dispatchEvent(new Event("ldr:done")); html.classList.remove("ldr-on");
