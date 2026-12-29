@@ -2195,10 +2195,84 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 /* ===== page change background: silky "bloom" folds behind the sinking page (inspo: orevbajohn.me's Bloom and Silk backgrounds) ===== */
 ::view-transition{background:#f3e6f2 url("img/bg-bloom-light.webp?v=2") center/cover no-repeat!important}
 :root:not([data-mode="light"])::view-transition{background:#0c0b0f url("img/bg-bloom-dark.webp?v=2") center/cover no-repeat!important}
+
+/* ===== loader: her mark is traced in as the work loads (real progress), then the screen closes into the mark and the work flies in ===== */
+@property --lr{syntax:"<length>";inherits:false;initial-value:0px}
+.ldr{position:fixed;inset:0;z-index:2147483000;background:var(--bg);color:var(--fg);--lr:0px;
+  -webkit-mask:radial-gradient(circle at 50% var(--ldr-y,50%),transparent var(--lr),#000 calc(var(--lr) + 1px));mask:radial-gradient(circle at 50% var(--ldr-y,50%),transparent var(--lr),#000 calc(var(--lr) + 1px));
+  transition:--lr .95s cubic-bezier(.65,.05,.25,1)}
+.ldr.out{--lr:150vmax}
+.ldr-c{position:absolute;left:50%;top:var(--ldr-y,50%);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px}
+.ldr-mark{position:relative;width:76px;height:76px}
+.ldr-mark img{position:absolute;inset:6px;width:64px;height:64px;border-radius:18px;opacity:0;scale:.9;filter:blur(8px);transition:opacity .6s,scale .8s cubic-bezier(.34,1.56,.64,1),filter .6s}
+.ldr.lit .ldr-mark img{opacity:1;scale:1;filter:none}
+.ldr-mark svg{position:absolute;inset:0;overflow:visible}
+.ldr-mark rect{fill:none;stroke:#ff5fb2;stroke-width:1.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,95,178,.55))}
+.ldr-name{font:500 17px/1.2 var(--sans);letter-spacing:-.01em;display:flex;overflow:hidden;padding-bottom:2px}
+.ldr-name span{display:inline-block;translate:0 110%;opacity:0;transition:translate .7s cubic-bezier(.23,1,.32,1),opacity .5s;white-space:pre}
+.ldr.lit .ldr-name span{translate:0 0;opacity:1}
+.ldr-role{font-size:13px;color:var(--muted);opacity:0;filter:blur(4px);transition:opacity .6s .35s,filter .6s .35s}
+.ldr.lit .ldr-role{opacity:1;filter:none}
+.ldr-foot{position:absolute;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--muted)}
+.ldr-count{font:500 40px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:-.04em;color:var(--fg);font-variant-numeric:tabular-nums}
+.ldr-count small{font-size:13px;color:var(--muted);margin-left:2px}
+.ldr-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8b7bff,#ff5fb2,#ffb347);transition:transform .25s linear}
+.ldr.out .ldr-c{opacity:0;scale:1.25;filter:blur(6px);transition:opacity .35s,scale .6s cubic-bezier(.23,1,.32,1),filter .35s}
+.ldr.out .ldr-foot{opacity:0;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.ldr{transition:opacity .3s;-webkit-mask:none;mask:none}.ldr.out{opacity:0}.ldr *{transition:none!important}}
+/* content arriving: lines and frames rise out of a soft blur, one after another */
+.enter{opacity:0;translate:0 14px;filter:blur(6px)}
+.enter.in{opacity:1;translate:0 0;filter:blur(0);transition:opacity .7s cubic-bezier(.23,1,.32,1),translate .8s cubic-bezier(.23,1,.32,1),filter .7s;transition-delay:var(--ed,0ms)}
+.rv-t{opacity:0;translate:0 16px;filter:blur(5px);transition:opacity .7s cubic-bezier(.23,1,.32,1),translate .8s cubic-bezier(.23,1,.32,1),filter .7s;transition-delay:var(--rvd,0ms)}
+.rv-t.in{opacity:1;translate:0 0;filter:blur(0)}
+@media (prefers-reduced-motion:reduce){.enter,.rv-t{opacity:1;translate:none;filter:none}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
-(window.requestIdleCallback||setTimeout)(()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; },1500);</script>
+(()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
 
+<div class="ldr" id="ldr" aria-hidden="true">
+  <div class="ldr-c">
+    <div class="ldr-mark"><svg viewBox="0 0 76 76"><rect x="1" y="1" width="74" height="74" rx="22" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" id="ldrRing"/></svg><img src="img/avatar-192.webp?v=3" alt="" width="64" height="64"></div>
+    <div class="ldr-name" id="ldrName"></div>
+    <div class="ldr-role">Product designer and design engineer</div>
+  </div>
+  <div class="ldr-foot"><span>Loading the work</span><span class="ldr-count"><b id="ldrN">0</b><small>%</small></span></div>
+  <div class="ldr-bar" id="ldrBar"></div>
+</div>
+<script>
+/* loader: shows on a fresh load, follows real progress (fonts, then the first images), never longer than ~3s */
+(()=>{ const L=document.getElementById("ldr"); if(!L) return;
+  const html=document.documentElement, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("ldrName").innerHTML=[..."Hafsoh Bashar"].map((ch,i)=>`<span style="transition-delay:${120+i*28}ms">${ch}</span>`).join("");
+  html.classList.add("ldr-on");
+  const ring=document.getElementById("ldrRing"), bar=document.getElementById("ldrBar"), num=document.getElementById("ldrN");
+  const t0=performance.now(); let target=.06, shown=0, fonts=0, imgs=0, wall=null, done=false;
+  requestAnimationFrame(()=>L.classList.add("lit"));
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>fonts=1);
+  window.__ldrWall=f=>{ wall=f; };                       // the intro wall reports how many of its first cards are ready
+  const pageImgs=()=>{ const list=[...document.querySelectorAll("#app img")].filter(i=>{ const r=i.getBoundingClientRect(); return r.top<innerHeight&&r.bottom>0; }).slice(0,8);
+    return list.length?list.filter(i=>i.complete).length/list.length:1; };
+  function step(now){
+    if(done) return;
+    const el=now-t0; imgs=wall!=null?wall:pageImgs();
+    target=Math.max(target,Math.min(1,.15+fonts*.25+imgs*.6));
+    if(el>2200) target=1;                                // never hold anyone up for long
+    shown+=(target-shown)*(reduce?1:.16);
+    if(target>=1&&shown>.995) shown=1;
+    const pc=Math.round(shown*100);
+    num.textContent=pc; bar.style.setProperty("--p",shown); ring.style.strokeDashoffset=String(100-shown*100);
+    if(shown>=1&&el>(reduce?200:900)){ finish(); return; }
+    requestAnimationFrame(step);
+  }
+  function finish(){ done=true;
+    const img=L.querySelector(".ldr-mark"), r=img.getBoundingClientRect();
+    L.style.setProperty("--ldr-y",(r.top+r.height/2)+"px");
+    setTimeout(()=>{ L.classList.add("out"); window.__ldrDone=true; dispatchEvent(new Event("ldr:done")); html.classList.remove("ldr-on");
+      setTimeout(()=>L.remove(),reduce?320:1050); },reduce?0:180);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
 <header class="col">
   <a href="#home" class="brand" aria-label="Dhuni Designs, home">
     <span class="avatar"><img src="img/avatar-192.webp?v=3" srcset="img/avatar-96.webp?v=2 1x, img/avatar-192.webp?v=2 2x" width="54" height="54" alt="" decoding="async"></span>
@@ -3600,7 +3674,7 @@ function buildWall(){
 
   let rot=0, drift=0, spin=1, dragV=0, edge=0, mxT=0, myT=0, mx=0, my=0, mouseT=-1e9, mouseIn=false, hover=null;
   let dragging=false, dragged=0, lastX=0, axis=0, sx=0, sy=0, touch=false, paused=false;
-  let t0=performance.now(), start=0, last=t0, q=0, wallOn=true, raf=0, alive=true;
+  let t0=performance.now(), start=0, last=t0, q=0, wallOn=true, raf=0, alive=true, startDelay=0;
 
   stage.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
     mx=e.clientX/innerWidth*2-1; const yy=e.clientY/innerHeight*2-1; if(!dragging){ mxT=mx*24; myT=yy; }
@@ -3627,8 +3701,9 @@ function buildWall(){
     const dt=Math.min(.05,(now-last)/1000); last=now;
     // once Book a call has landed and the intro is fully above, take the intro out for good (until a reload)
     if(landedNow&&sec.getBoundingClientRect().bottom<=1){ collapse(); return; }
-    if(!start&&(now-t0>1200||first.every(c=>c.ready))) start=now;
-    const t=start?(now-start)/1000:0;
+    if(window.__ldrWall&&!window.__ldrDone) window.__ldrWall(first.filter(c=>c.ready).length/Math.max(1,first.length));
+    if(!start&&(window.__ldrDone||!document.getElementById("ldr"))&&(now-t0>1200||first.every(c=>c.ready))) start=now;
+    const t=start&&now>start?(now-start)/1000:0;
     const r=sec.getBoundingClientRect(), H=innerHeight, W=innerWidth;
     const qt=clp(-r.top/(H*.6)); q=REDUCE||Math.abs(qt-q)<5e-4?qt:q+(qt-q)*(1-Math.exp(-dt/.1));
     const on=r.bottom>H*.55; if(on!==wallOn){ wallOn=on; handoff(on); }
@@ -3924,12 +3999,24 @@ function initBento(){
     bx.addEventListener("pointerleave",()=>{ tx=0; ty=0; bx.classList.remove("hot"); if(!raf) raf=requestAnimationFrame(tick); });
   });
 }
+
+/* when the loader closes on a page without the intro wall, its content rises in line by line */
+function enterContent(){
+  if(REDUCE) return;
+  const els=[...document.querySelectorAll("header.col > *, #app .crumb, #app h1, #app .lede, #app .cs-links, #app .shot, #app .tabs, #app .sections > *:nth-child(-n+2), #app .card, #app .pgf, #app .tile")]
+    .filter(el=>{ const r=el.getBoundingClientRect(); return r.top<innerHeight&&r.bottom>0&&r.width>0; }).slice(0,14);
+  els.forEach((el,i)=>{ el.classList.add("enter"); el.style.setProperty("--ed",(i*70)+"ms"); });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>el.classList.add("in"))));
+  setTimeout(()=>els.forEach(el=>{ el.classList.remove("enter","in"); el.style.removeProperty("--ed"); }),1800+els.length*70);
+}
+if(document.getElementById("ldr")) addEventListener("ldr:done",()=>{ if(!document.querySelector(".wall")) enterContent(); },{once:true});
 /* reveal frames and sections as they scroll in, two at a time like the grid */
 let rvIO=null;
 function initReveal(){
   if(REDUCE) return; if(rvIO) rvIO.disconnect();
   rvIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); rvIO.unobserve(e.target); } }),{rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll("#app .bx, #app .pgf, #app .kw-card, #app .nw-board").forEach((el,i)=>{ if(el.getBoundingClientRect().top<innerHeight*.9) return; el.classList.add("rv"); el.style.setProperty("--rvd",(i%2)*90+"ms"); rvIO.observe(el); });
+  document.querySelectorAll("#app .sec-head, #app .fw-title, #app .nw-head, #app .sw-head, #app .cs-sec > h2, #app .cs-sec > p, #app .acc-item, #app .foot").forEach((el,i)=>{ if(el.getBoundingClientRect().top<innerHeight*.9||el.closest(".rv,.rv-t")) return; el.classList.add("rv-t"); el.style.setProperty("--rvd",(el.classList.contains("acc-item")?(i%4)*60:0)+"ms"); rvIO.observe(el); });
 }
 
 /* services accordion + process words fill in as you scroll */
