@@ -13,7 +13,7 @@ Open `index.html` in a browser.
 
 ## Edit it
 
-- Loader: `#load` in the page, `load()` and `arrive()` in the script. It plays once per visit; add `?loader` to the address or click the picture to see it again.
+- Loader: `#load` in the page, `load()` and `arrive()` in the script. It plays on every fresh load, not on the back button, and only fades when the visitor has reduced motion on. Click the picture to see it again.
 - Projects: each one has a sheet in `#pile`, a button in `#names` and an `<article>` in `#info`, joined by the same `data-k`. The order is the `order` list in the script.
 - The About page is `#v-about` in the same file, at `/#about`. The flight path stops are the buttons in `#stops` and the text in `#log`; the questions are the `qa` list.
 - The Experience timeline comes from the `jobs` list in the script. The two numbers on each row are the start and end, counted in months from January 2022.
