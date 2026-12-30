@@ -2323,31 +2323,51 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .wall-scrim{position:absolute;left:50%;top:50%;width:min(860px,96vw);height:min(460px,70vh);translate:-50% -50%;z-index:5;pointer-events:none;opacity:0;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 78%,transparent) 0%,color-mix(in srgb,var(--bg) 45%,transparent) 55%,transparent 100%)}
 
-/* dock: one 3D key slides between icons and stretches as the hovered icon's name opens beside it */
-.dock.dkg a::before{display:none!important}
-.dock.dkg a:not(.here){background-image:none!important}
-.dock.dkg a.here{background-color:transparent!important}
-.dock.dkg a{display:inline-flex!important;flex-direction:row!important;align-items:center!important;background-color:transparent!important;box-shadow:none!important}
-.dock.dkg a::after{display:none!important}
-.dock.dkg{transition:translate .6s var(--spring),opacity .3s,scale .45s var(--spring),filter .3s ease}
-.dock.dkg a{width:auto!important;min-width:36px;padding:0 10px!important;justify-content:flex-start!important;transition:color .2s,scale .3s cubic-bezier(.34,1.56,.64,1),translate .3s cubic-bezier(.34,1.56,.64,1)!important}
-.dock.dkg a.mag,.dock.dkg a.near{scale:1;translate:0 0}
-.dock .dk-l{display:inline-block;max-width:0;overflow:hidden;opacity:0;white-space:nowrap;font:500 13px/16px var(--sans);letter-spacing:-.005em;margin-left:0;filter:blur(3px);
-  transition:max-width .36s cubic-bezier(.32,.72,0,1),margin .36s cubic-bezier(.32,.72,0,1),opacity .2s ease,filter .25s ease}
-.dock.dkg a.under .dk-l{max-width:110px;opacity:1;margin-left:7px;margin-right:4px;filter:none;transition-delay:0s,0s,.06s,.06s}
-.dock .dk-key{position:absolute;left:0;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:999px;z-index:0;pointer-events:none;opacity:0;scale:.86;
+/* ===== dock: Home, Work, About, GitHub | Contact me ===== */
+.dock.dk2{gap:2px;padding:5px;align-items:center}
+.dock.dk2 a,.dock.dk2 button{all:unset;box-sizing:border-box}
+.dock.dk2 a::before,.dock.dk2 a::after{display:none!important}
+.dock.dk2 .dk-it{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 11px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font:500 14px/1 var(--sans);color:var(--text);transition:color .18s ease,scale .16s cubic-bezier(.23,1,.32,1);-webkit-tap-highlight-color:transparent}
+.dock.dk2 .dk-it svg{width:17px;height:17px;flex:none}
+.dock.dk2 .dk-it[data-social="about"] svg{width:19px;height:19px}
+.dock.dk2 .dk-it.under{color:#fff}
+.dock.dk2 .dk-it.here:not(.under){color:var(--fg)}
+.dock.dk2 .dk-it:active{scale:.96}
+.dock.dk2 .dk-it:focus-visible{outline:2px solid #4a8cff;outline-offset:2px}
+.dock.dk2 .dk-cta{padding:0 12px 0 14px;gap:6px;color:var(--fg)}
+.dock.dk2 .dk-chev{width:12px!important;height:12px!important;transition:rotate .25s cubic-bezier(.23,1,.32,1)}
+.dock.dk2.pop-open .dk-chev{rotate:180deg}
+.dock.dk2 .dk-sep{width:1px;height:20px;margin:0 3px;flex:none;background:color-mix(in srgb,var(--fg) 13%,transparent)}
+/* the key: dark and raised under the item you're on; a quiet tint marks the page you're on when nothing is hovered */
+.dock.dk2 .dk-key{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;width:40px;border-radius:999px;z-index:0;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,0)),#1d1f23;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.15),0 0 0 1.5px #000,0 4px 7px rgba(0,0,0,.2);
-  transition:transform .36s cubic-bezier(.32,.72,0,1),width .36s cubic-bezier(.32,.72,0,1),opacity .18s ease,scale .32s cubic-bezier(.34,1.56,.64,1),box-shadow .16s}
-.dock.keyed .dk-key{opacity:1;scale:1}
-.dock.keyed.pressing .dk-key{scale:.95;box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 1.5px #000,0 1px 2px rgba(0,0,0,.2)}
-:root:not([data-mode="light"]) .dock .dk-key{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0)),#2a2c31;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.14),0 6px 12px rgba(0,0,0,.55)}
-.dock a{position:relative;z-index:1}
-.dock.dkg a.under{color:#fff!important}
-.dock.dkg a.under svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
-.dock a.here{background-image:radial-gradient(circle at 50% calc(100% - 2px),currentColor 1.6px,transparent 2.2px)!important}
-.dock.dkg a.here{background-position:-0px 0;background-size:36px 100%;background-repeat:no-repeat}
-@media (prefers-reduced-motion:reduce){.dock .dk-key,.dock .dk-l{transition:opacity .15s}}
+  transition:transform .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1),opacity .2s ease,background-color .2s,box-shadow .2s,scale .16s cubic-bezier(.23,1,.32,1)}
+.dock.dk2 .dk-key.on{opacity:1}
+.dock.dk2 .dk-key.soft{background:color-mix(in srgb,var(--fg) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 7%,transparent)}
+.dock.dk2.pressing .dk-key:not(.soft){scale:.96;box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 1.5px #000}
+:root:not([data-mode="light"]) .dock.dk2 .dk-key:not(.soft){background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0)),#2a2c31;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.14),0 6px 12px rgba(0,0,0,.55)}
+:root:not([data-mode="light"]) .dock.dk2 .dk-key.soft{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+/* Contact me popover */
+.dock.dk2 .dk-pop{position:absolute;right:0;bottom:calc(100% + 10px);display:flex;flex-direction:column;gap:2px;min-width:184px;padding:6px;border-radius:20px;z-index:3;
+  background:color-mix(in srgb,var(--surface) 96%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 1px color-mix(in srgb,var(--fg) 9%,transparent),0 24px 48px -20px rgba(0,0,0,.4);
+  transform-origin:calc(100% - 60px) 100%;opacity:0;scale:.96;translate:0 6px;pointer-events:none;
+  transition:opacity .16s ease-out,scale .22s cubic-bezier(.23,1,.32,1),translate .22s cubic-bezier(.23,1,.32,1)}
+.dock.dk2 .dk-pop::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px}
+:root:not([data-mode="light"]) .dock.dk2 .dk-pop{background:color-mix(in srgb,#1c1c20 96%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.08),0 24px 48px -20px rgba(0,0,0,.7)}
+.dock.dk2.pop-open .dk-pop{opacity:1;scale:1;translate:0 0;pointer-events:auto}
+.dock.dk2 .dk-pi{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:14px;cursor:pointer;font:500 14px/1 var(--sans);color:var(--fg);transition:background-color .15s,color .15s}
+.dock.dk2 .dk-pi svg{width:16px;height:16px;flex:none;color:var(--text)}
+.dock.dk2 .dk-pi[data-social="email"] svg{width:18px;height:18px}
+.dock.dk2 .dk-pi:hover,.dock.dk2 .dk-pi:focus-visible{background:#1d1f23;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.15),0 0 0 1.5px #000}
+.dock.dk2 .dk-pi:hover svg,.dock.dk2 .dk-pi:focus-visible svg{color:#fff}
+:root:not([data-mode="light"]) .dock.dk2 .dk-pi:hover{background:#2a2c31;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.14)}
+@media (max-width:1100px){
+  .dock.dk2 .dk-it .dk-t{display:none}.dock.dk2 .dk-it{padding:0 11px}.dock.dk2 .dk-cta .dk-t{display:inline}.dock.dk2 .dk-cta{padding:0 10px 0 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.dock.dk2 .dk-key,.dock.dk2 .dk-pop{transition:opacity .15s}}
 
 /* mid-size windows: the music card would sit on top of a centred dock, so the dock moves to the left edge */
 @media (min-width:761px) and (max-width:1100px){.dock{left:24px!important;translate:0 0}.dock.away{translate:0 calc(100% + 40px)}.dock.tuck{translate:0 14px}}
@@ -2464,12 +2484,19 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 <div class="toast" id="toast" role="status"></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 <div class="pv" id="pv" aria-hidden="true"></div>
-<nav class="dock away" id="dock" aria-label="Social links">
-  <a data-social="about" data-tip="About" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M8.2 14.2c.9 1.5 2.2 2.3 3.8 2.3s2.9-.8 3.8-2.3"/></g><circle cx="9" cy="9.8" r="1.4" fill="currentColor"/><circle cx="15" cy="9.8" r="1.4" fill="currentColor"/></svg></a>
-  <a data-social="x" data-tip="X (Twitter)" aria-label="X (Twitter)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07l-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
-  <a data-social="linkedin" data-tip="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.429 8.969h3.714v1.85c.535-1.064 1.907-2.02 3.968-2.02c3.951 0 4.889 2.118 4.889 6.004V22h-4v-6.312c0-2.213-.535-3.461-1.897-3.461c-1.889 0-2.674 1.345-2.674 3.46V22h-4zM2.57 21.83h4V8.799h-4zM7.143 4.55a2.53 2.53 0 0 1-.753 1.802a2.57 2.57 0 0 1-1.82.748a2.6 2.6 0 0 1-1.818-.747A2.55 2.55 0 0 1 2 4.55c0-.677.27-1.325.753-1.803A2.58 2.58 0 0 1 4.571 2c.682 0 1.336.269 1.819.747s.753 1.126.753 1.803" clip-rule="evenodd"/></svg></a>
-  <a data-social="github" data-tip="GitHub" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><g clip-path="url(#SVGXv8lpc2Y)"><path fill="currentColor" fill-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12" clip-rule="evenodd"/></g><defs><clipPath id="SVGXv8lpc2Y"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs></g></svg></a>
-  <a data-social="email" data-tip="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></g></svg></a>
+<nav class="dock dk2 away" id="dock" aria-label="Site">
+  <span class="dk-key" aria-hidden="true"></span>
+  <a class="dk-it" data-social="home" data-tip="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4 12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.2H5.5A1.5 1.5 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="dk-t">Home</span></a>
+  <a class="dk-it" data-social="work" data-tip="Work" aria-label="My work"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></g></svg><span class="dk-t">Work</span></a>
+  <a class="dk-it" data-social="about" data-tip="About" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M8.2 14.2c.9 1.5 2.2 2.3 3.8 2.3s2.9-.8 3.8-2.3"/></g><circle cx="9" cy="9.8" r="1.4" fill="currentColor"/><circle cx="15" cy="9.8" r="1.4" fill="currentColor"/></svg><span class="dk-t">About</span></a>
+  <a class="dk-it" data-social="github" data-tip="GitHub" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><g clip-path="url(#SVGXv8lpc2Y)"><path fill="currentColor" fill-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12" clip-rule="evenodd"/></g><defs><clipPath id="SVGXv8lpc2Y"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs></g></svg><span class="dk-t">GitHub</span></a>
+  <span class="dk-sep" aria-hidden="true"></span>
+  <button class="dk-it dk-cta" type="button" aria-expanded="false" aria-controls="dkPop" aria-haspopup="true"><span class="dk-t">Contact me</span><svg class="dk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="dk-pop" id="dkPop" role="menu" aria-label="Contact me">
+    <a class="dk-pi" role="menuitem" data-social="linkedin" data-tip="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.429 8.969h3.714v1.85c.535-1.064 1.907-2.02 3.968-2.02c3.951 0 4.889 2.118 4.889 6.004V22h-4v-6.312c0-2.213-.535-3.461-1.897-3.461c-1.889 0-2.674 1.345-2.674 3.46V22h-4zM2.57 21.83h4V8.799h-4zM7.143 4.55a2.53 2.53 0 0 1-.753 1.802a2.57 2.57 0 0 1-1.82.748a2.6 2.6 0 0 1-1.818-.747A2.55 2.55 0 0 1 2 4.55c0-.677.27-1.325.753-1.803A2.58 2.58 0 0 1 4.571 2c.682 0 1.336.269 1.819.747s.753 1.126.753 1.803" clip-rule="evenodd"/></svg><span>LinkedIn</span></a>
+    <a class="dk-pi" role="menuitem" data-social="email" data-tip="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></g></svg><span>Email</span></a>
+    <a class="dk-pi" role="menuitem" data-social="x" data-tip="X (Twitter)" aria-label="X (Twitter)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07l-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg><span>X (Twitter)</span></a>
+  </div>
 </nav>
 
 <template id="t-dot"><span class="dot" aria-hidden="true"></span></template>
@@ -3750,7 +3777,7 @@ document.addEventListener("pointerdown",e=>{ const r=e.target.closest&&e.target.
 document.addEventListener("pointermove",e=>{ if(!swDrag) return; const dx=e.clientX-swDrag.x; if(Math.abs(dx)>5){ swDrag.moved=true; swDrag.r.classList.add("drag"); } if(swDrag.moved) swDrag.r.scrollLeft=swDrag.l-dx; });
 document.addEventListener("pointerup",()=>{ if(!swDrag) return; const d=swDrag; swDrag=null; d.r.classList.remove("drag"); if(d.moved){ const stop=ev=>{ev.preventDefault();ev.stopPropagation();}; d.r.addEventListener("click",stop,{capture:true,once:true}); setTimeout(()=>d.r.removeEventListener("click",stop,{capture:true}),50); } });
 /* ---- floating dock: X, LinkedIn, GitHub ---- */
-const SOCIAL = { about:"#about", x:LINKS.x, linkedin:LINKS.linkedin, github:LINKS.github, email:"mailto:"+EMAIL };
+const SOCIAL = { home:"#home", work:"#work/apps", about:"#about", x:LINKS.x, linkedin:LINKS.linkedin, github:LINKS.github, email:"mailto:"+EMAIL };
 const dock=document.getElementById("dock"), dockLinks=[...dock.querySelectorAll("a")];
 dockLinks.forEach(a=>{
   const url=SOCIAL[a.dataset.social];
@@ -3759,37 +3786,33 @@ dockLinks.forEach(a=>{
     const soon=ev=>{ ev.preventDefault(); toast(a.dataset.tip+" link coming soon"); };
     a.addEventListener("click",soon); a.addEventListener("keydown",ev=>{ if(ev.key==="Enter") soon(ev); }); }
 });
-// magnify the icon under the pointer and nudge its neighbours, like a tiny macOS dock
-dock.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
-  dockLinks.forEach(a=>{ const r=a.getBoundingClientRect(), d=Math.abs(e.clientX-(r.left+r.width/2));
-    a.classList.toggle("mag",d<22); a.classList.toggle("near",d>=22&&d<64); }); });
-dock.addEventListener("pointerleave",()=>dockLinks.forEach(a=>a.classList.remove("mag","near")));
-/* hovering an icon: the 3D key slides under it and stretches as the icon's name opens beside it.
-   The dock stays centred and grows evenly both ways; which icon you're on is read from where the
-   icons sit at rest, so the opening name never pushes the pointer onto a neighbour. */
-(()=>{ if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  dockLinks.forEach(a=>{ const l=document.createElement("span"); l.className="dk-l"; l.textContent=a.dataset.tip; a.append(l); });
-  const key=document.createElement("span"); key.className="dk-key"; key.setAttribute("aria-hidden","true"); dock.prepend(key); dock.classList.add("dkg");
-  const N=dockLinks.length; let REST=0, RL=[], RW=[];
-  // where each icon sits at rest: the key and the pointer both work from these, so spacing stays even whatever the icon's size
-  const measure=()=>{ RL=dockLinks.map(l=>l.offsetLeft); RW=dockLinks.map(l=>l.offsetWidth); REST=dock.offsetWidth; }; measure(); addEventListener("resize",()=>{ if(on<0) measure(); });
-  let on=-1;
-  const set=i=>{ if(i===on) return; const first=on<0, a=dockLinks[i];
-    if(first) key.style.transition="none";
-    key.style.transform=`translateX(${RL[i]}px)`; key.style.width=(RW[i]+7+a.querySelector(".dk-l").scrollWidth+4)+"px";
-    if(first){ key.offsetWidth; key.style.transition=""; dock.classList.add("keyed"); }
-    dockLinks.forEach((l,k)=>l.classList.toggle("under",k===i)); on=i; };
-  // (rest positions still size and place the key)
-  // the icon you're on is the one under the pointer as drawn: an opening name grows to the right of its icon
-  // while the dock re-centres, so the pointer always stays inside the item it chose (no flicker between neighbours)
-  dockLinks.forEach((a,i)=>a.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") set(i); }));
-  dock.addEventListener("pointerleave",()=>{ on=-1; dock.classList.remove("keyed","pressing"); dockLinks.forEach(l=>l.classList.remove("under")); });
+/* dock: one 3D key glides between the items like the highlight on the tags; items never change size, so it stays steady */
+(()=>{ const key=dock.querySelector(".dk-key"), items=[...dock.querySelectorAll(".dk-it")], cta=dock.querySelector(".dk-cta"), pop=dock.querySelector(".dk-pop");
+  let hov=null, cur=null, closeT=0;
+  const place=(el,instant)=>{ if(!el||!el.offsetWidth){ key.classList.remove("on"); return; }
+    if(instant||!key.classList.contains("on")) key.style.transition="none";
+    key.style.width=el.offsetWidth+"px"; key.style.transform=`translateX(${el.offsetLeft}px)`; key.classList.add("on");
+    key.classList.toggle("soft",el!==hov); key.offsetWidth; key.style.transition=""; };
+  const active=()=>{ const h=location.hash||"#home"; return items.find(a=>a.dataset.social==="home"&&(h==="#home"||h==="#"))||items.find(a=>a.dataset.social==="work"&&(h.startsWith("#work")||projects.some(p=>"#"+p.id===h)))||items.find(a=>a.dataset.social==="about"&&h==="#about")||null; };
+  const sync=()=>{ cur=active(); items.forEach(a=>a.classList.toggle("here",a===cur)); if(!hov) place(cur,true); };
+  items.forEach(a=>{ a.addEventListener("pointerenter",e=>{ if(e.pointerType!=="mouse") return; hov=a; items.forEach(x=>x.classList.toggle("under",x===a)); place(a); });
+    a.addEventListener("focus",()=>{ if(!a.matches(":focus-visible")) return; hov=a; items.forEach(x=>x.classList.toggle("under",x===a)); place(a); }); });
+  const leave=()=>{ hov=null; items.forEach(x=>x.classList.remove("under")); place(cur); };
+  dock.addEventListener("pointerleave",leave); dock.addEventListener("focusout",e=>{ if(!dock.contains(e.relatedTarget)){ leave(); open(false); } });
   dock.addEventListener("pointerdown",()=>dock.classList.add("pressing")); addEventListener("pointerup",()=>dock.classList.remove("pressing"));
-  dockLinks.forEach((a,i)=>a.addEventListener("focus",()=>{ if(a.matches(":focus-visible")) set(i); })); dock.addEventListener("focusout",e=>{ if(!dock.contains(e.relatedTarget)){ on=-1; dock.classList.remove("keyed"); dockLinks.forEach(l=>l.classList.remove("under")); } });
+  // Contact me: LinkedIn, Email and X grow up out of the button (hover on a mouse, tap anywhere else)
+  const open=o=>{ clearTimeout(closeT); dock.classList.toggle("pop-open",o); cta.setAttribute("aria-expanded",String(o)); if(o) dock.classList.remove("tuck"); };
+  const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  cta.addEventListener("click",e=>{ e.stopPropagation(); open(!dock.classList.contains("pop-open")); });
+  if(fine){ [cta,pop].forEach(el=>{ el.addEventListener("pointerenter",()=>open(true)); el.addEventListener("pointerleave",()=>{ closeT=setTimeout(()=>open(false),220); }); }); }
+  document.addEventListener("click",e=>{ if(!dock.contains(e.target)) open(false); }); addEventListener("keydown",e=>{ if(e.key==="Escape") open(false); });
+  pop.addEventListener("click",()=>setTimeout(()=>open(false),150));
+  addEventListener("hashchange",()=>setTimeout(sync,30)); addEventListener("resize",()=>place(hov||cur,true));
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>place(hov||cur,true));
+  new MutationObserver(()=>{ if(!dock.classList.contains("away")) place(hov||cur,true); }).observe(dock,{attributes:true,attributeFilter:["class"]});
+  sync();
 })();
-/* a small dot under the icon for the page you're on */
-const markDock=()=>dockLinks.forEach(a=>a.classList.toggle("here",(SOCIAL[a.dataset.social]||"")===location.hash));
-addEventListener("hashchange",markDock); markDock();
+
 /* tuck the dock away while reading downward, bring it back on the way up or at the end of the page */
 let dockY=scrollY;
 const homeTop=()=>(!location.hash||location.hash==="#"||location.hash==="#home")&&scrollY<Math.min(innerHeight*.55,460);
