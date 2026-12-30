@@ -2322,6 +2322,29 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 
 .wall-scrim{position:absolute;left:50%;top:50%;width:min(860px,96vw);height:min(460px,70vh);translate:-50% -50%;z-index:5;pointer-events:none;opacity:0;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 78%,transparent) 0%,color-mix(in srgb,var(--bg) 45%,transparent) 55%,transparent 100%)}
+
+/* dock: one 3D key slides between icons and stretches as the hovered icon's name opens beside it */
+.dock.dkg a::before{display:none!important}
+.dock.dkg a{display:inline-flex!important;flex-direction:row!important;align-items:center!important;background-color:transparent!important;box-shadow:none!important}
+.dock.dkg a::after{display:none!important}
+.dock.dkg a{width:auto!important;min-width:36px;padding:0 10px!important;justify-content:flex-start!important;transition:color .2s,scale .3s cubic-bezier(.34,1.56,.64,1),translate .3s cubic-bezier(.34,1.56,.64,1)!important}
+.dock.dkg a.mag,.dock.dkg a.near{scale:1;translate:0 0}
+.dock .dk-l{display:inline-block;max-width:0;overflow:hidden;opacity:0;white-space:nowrap;font:500 13px/1 var(--sans);margin-left:0;filter:blur(3px);
+  transition:max-width .36s cubic-bezier(.32,.72,0,1),margin .36s cubic-bezier(.32,.72,0,1),opacity .2s ease,filter .25s ease}
+.dock.dkg a.under .dk-l{max-width:96px;opacity:1;margin-left:7px;margin-right:2px;filter:none;transition-delay:0s,0s,.06s,.06s}
+.dock .dk-key{position:absolute;left:0;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:999px;z-index:0;pointer-events:none;opacity:0;scale:.86;
+  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,0)),#1d1f23;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.15),0 0 0 1.5px #000,0 4px 7px rgba(0,0,0,.2);
+  transition:transform .36s cubic-bezier(.32,.72,0,1),width .36s cubic-bezier(.32,.72,0,1),opacity .18s ease,scale .32s cubic-bezier(.34,1.56,.64,1),box-shadow .16s}
+.dock.keyed .dk-key{opacity:1;scale:1}
+.dock.keyed.pressing .dk-key{scale:.95;box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 1.5px #000,0 1px 2px rgba(0,0,0,.2)}
+:root:not([data-mode="light"]) .dock .dk-key{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0)),#2a2c31;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.14),0 6px 12px rgba(0,0,0,.55)}
+.dock a{position:relative;z-index:1}
+.dock.dkg a.under{color:#fff!important}
+.dock.dkg a.under svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.dock a.here{background-image:radial-gradient(circle at 50% calc(100% - 2px),currentColor 1.6px,transparent 2.2px)!important}
+.dock.dkg a.here{background-position:-0px 0;background-size:36px 100%;background-repeat:no-repeat}
+@media (prefers-reduced-motion:reduce){.dock .dk-key,.dock .dk-l{transition:opacity .15s}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
@@ -3735,6 +3758,28 @@ dock.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
   dockLinks.forEach(a=>{ const r=a.getBoundingClientRect(), d=Math.abs(e.clientX-(r.left+r.width/2));
     a.classList.toggle("mag",d<22); a.classList.toggle("near",d>=22&&d<64); }); });
 dock.addEventListener("pointerleave",()=>dockLinks.forEach(a=>a.classList.remove("mag","near")));
+/* hovering an icon: the 3D key slides under it and stretches as the icon's name opens beside it */
+(()=>{ if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  dockLinks.forEach(a=>{ const l=document.createElement("span"); l.className="dk-l"; l.textContent=a.dataset.tip; a.append(l); });
+  const key=document.createElement("span"); key.className="dk-key"; key.setAttribute("aria-hidden","true"); dock.prepend(key); dock.classList.add("dkg");
+  let on=null, shown=false, restoreT=0;
+  const PAD=parseFloat(getComputedStyle(dock).paddingLeft)||5, GAP=parseFloat(getComputedStyle(dock).columnGap||getComputedStyle(dock).gap)||4, BASE=36;
+  const go=a=>{ clearTimeout(restoreT);
+    if(!shown){ // pin the dock's left edge, so the icon under the pointer never moves while names open
+      const r=dock.getBoundingClientRect(); dock.style.transition="none"; dock.style.left=r.left+"px"; dock.style.translate="0 0"; dock.offsetWidth; dock.style.transition="";
+      key.style.transition="none"; }
+    const i=dockLinks.indexOf(a), x=PAD+i*(BASE+GAP), lw=a.querySelector(".dk-l").scrollWidth;
+    key.style.transform=`translateX(${x}px)`; key.style.width=(BASE+lw+12)+"px";
+    if(!shown){ key.offsetWidth; key.style.transition=""; shown=true; dock.classList.add("keyed"); }
+    dockLinks.forEach(l=>l.classList.toggle("under",l===a)); on=a; };
+  dockLinks.forEach(a=>a.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") go(a); }));
+  dock.addEventListener("pointerleave",()=>{ shown=false; on=null; dock.classList.remove("keyed","pressing"); dockLinks.forEach(l=>l.classList.remove("under"));
+    restoreT=setTimeout(()=>{ dock.style.transition="none"; dock.style.left=""; dock.style.translate=""; dock.offsetWidth; dock.style.transition=""; },420); });
+  dock.addEventListener("pointerdown",()=>dock.classList.add("pressing")); addEventListener("pointerup",()=>dock.classList.remove("pressing"));
+})();
+/* a small dot under the icon for the page you're on */
+const markDock=()=>dockLinks.forEach(a=>a.classList.toggle("here",(SOCIAL[a.dataset.social]||"")===location.hash));
+addEventListener("hashchange",markDock); markDock();
 /* tuck the dock away while reading downward, bring it back on the way up or at the end of the page */
 let dockY=scrollY;
 const homeTop=()=>(!location.hash||location.hash==="#"||location.hash==="#home")&&scrollY<Math.min(innerHeight*.55,460);
