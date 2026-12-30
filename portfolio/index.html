@@ -2371,6 +2371,26 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 
 /* mid-size windows: the music card would sit on top of a centred dock, so the dock moves to the left edge */
 @media (min-width:761px) and (max-width:1100px){.dock{left:24px!important;translate:0 0}.dock.away{translate:0 calc(100% + 40px)}.dock.tuck{translate:0 14px}}
+
+/* ===== one shadow system for every card and framed section =====
+   layered and soft: a hairline edge, a tight contact shadow, then wider, fainter ambient light */
+:root{
+  --sh-card:inset 0 1px 0 rgba(255,255,255,.65),0 0 0 1px rgba(17,17,22,.055),0 1px 1px rgba(17,17,22,.03),0 2px 4px -1px rgba(17,17,22,.04),0 8px 16px -8px rgba(17,17,22,.07),0 24px 44px -22px rgba(17,17,22,.12);
+  --sh-card-hover:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 1px rgba(17,17,22,.07),0 2px 2px rgba(17,17,22,.03),0 6px 12px -4px rgba(17,17,22,.06),0 18px 30px -12px rgba(17,17,22,.12),0 40px 64px -28px rgba(17,17,22,.18);
+  --sh-img:0 0 0 1px rgba(17,17,22,.06),0 1px 2px rgba(17,17,22,.05),0 4px 8px -3px rgba(17,17,22,.06),0 14px 26px -12px rgba(17,17,22,.16);
+}
+:root:not([data-mode="light"]){
+  --sh-card:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.3),0 8px 16px -8px rgba(0,0,0,.45),0 28px 48px -24px rgba(0,0,0,.6);
+  --sh-card-hover:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.1),0 2px 4px rgba(0,0,0,.35),0 14px 28px -10px rgba(0,0,0,.55),0 44px 70px -30px rgba(0,0,0,.7);
+  --sh-img:0 0 0 1px rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.35),0 18px 34px -14px rgba(0,0,0,.7);
+}
+.grid.wide a.card,.pgx .pgf,.proc-card,.sw-card,.cs .shot,.case-hero{box-shadow:var(--sh-card)!important;transition:box-shadow .35s cubic-bezier(.23,1,.32,1),transform .35s cubic-bezier(.23,1,.32,1),scale .16s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.grid.wide a.card:hover,.pgx .pgf:hover,.proc-card:hover,.sw-card:hover{box-shadow:var(--sh-card-hover)!important}}
+.card .card-media img,.grid.wide a.card .card-media > img:not(.tp){box-shadow:var(--sh-img)!important}
+.grid.wide a.card .card-media{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 5%,transparent)!important}
+.nw-board{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px var(--rule),inset 0 18px 40px -30px rgba(0,0,0,.22),0 24px 44px -26px rgba(17,17,22,.12)!important}
+.hc-media{box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 7%,transparent),0 2px 4px rgba(17,17,22,.05),0 22px 40px -22px rgba(17,17,22,.28)!important}
+:root:not([data-mode="light"]) .hc-media{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.35),0 26px 46px -22px rgba(0,0,0,.7)!important}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
