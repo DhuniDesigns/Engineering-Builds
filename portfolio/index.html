@@ -2264,7 +2264,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 /* Selected works: an endless row of cards round a gentle curve, a dot floor under them */
 .hc{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:56px;outline:none;--w:600px;--h:375px;overflow:hidden;padding-bottom:8px}
 .hc .hc-title{font-weight:500!important}
-.hc-title{width:var(--w);max-width:calc(100vw - 40px);margin:0 auto 10px!important;padding-inline:0}
+.hc-title{width:var(--cw,var(--w));max-width:calc(100vw - 40px);margin:0 auto 10px!important;padding-inline:0}
 .hc-stage{position:relative;height:calc(var(--h)*1.24 + 76px);perspective:calc(var(--w)*1.6);perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .hc.drag .hc-stage{cursor:grabbing}
 .hc-floor{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -2724,9 +2724,9 @@ function initFeatured(){
   const wrap=d=>{ d=((d%n)+n)%n; return d>=n/2?d-n:d; };
   function size(){
     phone=innerWidth<768;
-    const colW=(sec.parentElement&&sec.parentElement.clientWidth)||720, byW=phone?Math.min(innerWidth*.8,colW):Math.min(colW,innerWidth*.74), byH=Math.max(240,(innerHeight-230)*1.6*.72);
+    const colW=(sec.parentElement&&sec.parentElement.clientWidth)||720, byW=phone?Math.min(innerWidth*.8,colW):Math.min(colW,innerWidth*.74), byH=Math.max(240,(innerHeight-200)*1.6*.86);
     W=Math.round(Math.min(byW,byH)); H=Math.round(W/1.6);
-    sec.style.setProperty("--w",W+"px"); sec.style.setProperty("--h",H+"px");
+    sec.style.setProperty("--w",W+"px"); sec.style.setProperty("--cw",colW+"px"); sec.style.setProperty("--h",H+"px");
     floor.resize(); }
   function layout(){
     for(let k=0;k<n;k++){ const c=cards[k], d=wrap(k-pos), ad=Math.abs(d), sg=Math.sign(d)||0;
