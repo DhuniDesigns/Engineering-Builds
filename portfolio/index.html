@@ -2402,6 +2402,34 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 
 /* every work-card preview fills its 16:10 screen edge to edge (no letterbox frame) */
 .card .card-media > img:not(.tp){object-fit:cover!important;object-position:top center!important}
+
+/* dock icons move like the tabs on Muhammedfuad's site: a little on hover, all the way for the page you're on */
+.dock.dk2 .ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.dock.dk2 .dk-it svg *{transform-box:fill-box;transform-origin:center;transition:transform .42s cubic-bezier(.34,1.56,.64,1),fill .2s ease,opacity .2s}
+/* Home: the roof lifts and the door lights up */
+.dock.dk2 .dk-it:hover .h-roof{transform:translateY(-1.6px)}
+.dock.dk2 .dk-it:hover .h-door{transform:scaleY(1.12) translateY(-.4px)}
+.dock.dk2 .dk-it.here .h-door,.dock.dk2 .dk-it:hover .h-door{fill:currentColor}
+/* Work: the four tiles spread apart, and one fills in */
+.dock.dk2 .dk-it:hover .w1{transform:translate(-1.3px,-1.3px)}.dock.dk2 .dk-it:hover .w2{transform:translate(1.3px,-1.3px) rotate(8deg)}
+.dock.dk2 .dk-it:hover .w3{transform:translate(-1.3px,1.3px)}.dock.dk2 .dk-it:hover .w4{transform:translate(1.3px,1.3px)}
+.dock.dk2 .dk-it.here .w2,.dock.dk2 .dk-it:hover .w2{fill:currentColor}
+/* About: the face blinks and grins */
+.dock.dk2 .dk-it[data-social="about"] svg circle[fill]{transform-origin:center}
+.dock.dk2 .dk-it[data-social="about"]:hover svg circle[fill]{animation:dkBlink .5s ease .05s 1}
+.dock.dk2 .dk-it[data-social="about"]:hover svg path{transform:scale(1.18) translateY(.4px)}
+.dock.dk2 .dk-it[data-social="about"]:hover svg{rotate:-8deg}
+.dock.dk2 .dk-it[data-social="about"] svg,.dock.dk2 .dk-it[data-social="github"] svg{transition:rotate .42s cubic-bezier(.34,1.56,.64,1),translate .42s cubic-bezier(.34,1.56,.64,1)}
+@keyframes dkBlink{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.15)}}
+/* GitHub: a quick friendly tilt */
+.dock.dk2 .dk-it[data-social="github"]:hover svg{rotate:-12deg;translate:0 -1px}
+/* Contact me menu icons */
+.dock.dk2 .dk-pi svg{transition:rotate .42s cubic-bezier(.34,1.56,.64,1),translate .42s cubic-bezier(.34,1.56,.64,1),scale .42s cubic-bezier(.34,1.56,.64,1)}
+.dock.dk2 .dk-pi:hover svg{scale:1.14;rotate:-8deg}
+.dock.dk2 .dk-pi[data-social="email"]:hover svg{rotate:0deg;translate:0 -1.5px}
+.dock.dk2 .dk-pi[data-social="x"]:hover svg{rotate:90deg;scale:1}
+.dock.dk2 .dk-it:active svg{scale:.9}
+@media (prefers-reduced-motion:reduce){.dock.dk2 .dk-it svg *,.dock.dk2 .dk-it svg,.dock.dk2 .dk-pi svg{transition:none!important;animation:none!important}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
@@ -2517,8 +2545,8 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 <div class="pv" id="pv" aria-hidden="true"></div>
 <nav class="dock dk2 away" id="dock" aria-label="Site">
   <span class="dk-key" aria-hidden="true"></span>
-  <a class="dk-it" data-social="home" data-tip="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4 12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.2H5.5A1.5 1.5 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="dk-t">Home</span></a>
-  <a class="dk-it" data-social="work" data-tip="Work" aria-label="My work"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></g></svg><span class="dk-t">Work</span></a>
+  <a class="dk-it" data-social="home" data-tip="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic ic-home"><path class="h-body" d="M5.5 10.6V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-8.4"/><path class="h-roof" d="M3 11.6 12 4l9 7.6"/><rect class="h-door" x="10" y="14.2" width="4" height="6.3" rx="1.1"/></svg><span class="dk-t">Home</span></a>
+  <a class="dk-it" data-social="work" data-tip="Work" aria-label="My work"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic ic-work"><rect class="w1" x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect class="w2" x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect class="w3" x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect class="w4" x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span class="dk-t">Work</span></a>
   <a class="dk-it" data-social="about" data-tip="About" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M8.2 14.2c.9 1.5 2.2 2.3 3.8 2.3s2.9-.8 3.8-2.3"/></g><circle cx="9" cy="9.8" r="1.4" fill="currentColor"/><circle cx="15" cy="9.8" r="1.4" fill="currentColor"/></svg><span class="dk-t">About</span></a>
   <a class="dk-it" data-social="github" data-tip="GitHub" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><g clip-path="url(#SVGXv8lpc2Y)"><path fill="currentColor" fill-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12" clip-rule="evenodd"/></g><defs><clipPath id="SVGXv8lpc2Y"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs></g></svg><span class="dk-t">GitHub</span></a>
   <span class="dk-sep" aria-hidden="true"></span>
