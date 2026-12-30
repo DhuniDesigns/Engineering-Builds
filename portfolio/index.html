@@ -2327,6 +2327,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .dock.dkg a::before{display:none!important}
 .dock.dkg a{display:inline-flex!important;flex-direction:row!important;align-items:center!important;background-color:transparent!important;box-shadow:none!important}
 .dock.dkg a::after{display:none!important}
+.dock.dkg{transition:translate .6s var(--spring),opacity .3s,scale .45s var(--spring),filter .3s ease}
 .dock.dkg a{width:auto!important;min-width:36px;padding:0 10px!important;justify-content:flex-start!important;transition:color .2s,scale .3s cubic-bezier(.34,1.56,.64,1),translate .3s cubic-bezier(.34,1.56,.64,1)!important}
 .dock.dkg a.mag,.dock.dkg a.near{scale:1;translate:0 0}
 .dock .dk-l{display:inline-block;max-width:0;overflow:hidden;opacity:0;white-space:nowrap;font:500 13px/1 var(--sans);margin-left:0;filter:blur(3px);
@@ -2345,6 +2346,9 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .dock a.here{background-image:radial-gradient(circle at 50% calc(100% - 2px),currentColor 1.6px,transparent 2.2px)!important}
 .dock.dkg a.here{background-position:-0px 0;background-size:36px 100%;background-repeat:no-repeat}
 @media (prefers-reduced-motion:reduce){.dock .dk-key,.dock .dk-l{transition:opacity .15s}}
+
+/* mid-size windows: the music card would sit on top of a centred dock, so the dock moves to the left edge */
+@media (min-width:761px) and (max-width:1100px){.dock{left:24px!important;translate:0 0}.dock.away{translate:0 calc(100% + 40px)}.dock.tuck{translate:0 14px}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
@@ -3758,24 +3762,25 @@ dock.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
   dockLinks.forEach(a=>{ const r=a.getBoundingClientRect(), d=Math.abs(e.clientX-(r.left+r.width/2));
     a.classList.toggle("mag",d<22); a.classList.toggle("near",d>=22&&d<64); }); });
 dock.addEventListener("pointerleave",()=>dockLinks.forEach(a=>a.classList.remove("mag","near")));
-/* hovering an icon: the 3D key slides under it and stretches as the icon's name opens beside it */
+/* hovering an icon: the 3D key slides under it and stretches as the icon's name opens beside it.
+   The dock stays centred and grows evenly both ways; which icon you're on is read from where the
+   icons sit at rest, so the opening name never pushes the pointer onto a neighbour. */
 (()=>{ if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   dockLinks.forEach(a=>{ const l=document.createElement("span"); l.className="dk-l"; l.textContent=a.dataset.tip; a.append(l); });
   const key=document.createElement("span"); key.className="dk-key"; key.setAttribute("aria-hidden","true"); dock.prepend(key); dock.classList.add("dkg");
-  let on=null, shown=false, restoreT=0;
-  const PAD=parseFloat(getComputedStyle(dock).paddingLeft)||5, GAP=parseFloat(getComputedStyle(dock).columnGap||getComputedStyle(dock).gap)||4, BASE=36;
-  const go=a=>{ clearTimeout(restoreT);
-    if(!shown){ // pin the dock's left edge, so the icon under the pointer never moves while names open
-      const r=dock.getBoundingClientRect(); dock.style.transition="none"; dock.style.left=r.left+"px"; dock.style.translate="0 0"; dock.offsetWidth; dock.style.transition="";
-      key.style.transition="none"; }
-    const i=dockLinks.indexOf(a), x=PAD+i*(BASE+GAP), lw=a.querySelector(".dk-l").scrollWidth;
-    key.style.transform=`translateX(${x}px)`; key.style.width=(BASE+lw+12)+"px";
-    if(!shown){ key.offsetWidth; key.style.transition=""; shown=true; dock.classList.add("keyed"); }
-    dockLinks.forEach(l=>l.classList.toggle("under",l===a)); on=a; };
-  dockLinks.forEach(a=>a.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") go(a); }));
-  dock.addEventListener("pointerleave",()=>{ shown=false; on=null; dock.classList.remove("keyed","pressing"); dockLinks.forEach(l=>l.classList.remove("under"));
-    restoreT=setTimeout(()=>{ dock.style.transition="none"; dock.style.left=""; dock.style.translate=""; dock.offsetWidth; dock.style.transition=""; },420); });
+  const cs=getComputedStyle(dock), PAD=parseFloat(cs.paddingLeft)||5, GAP=parseFloat(cs.columnGap)||4, BASE=36, N=dockLinks.length, REST=PAD*2+N*BASE+(N-1)*GAP;
+  let on=-1;
+  const set=i=>{ if(i===on) return; const first=on<0, a=dockLinks[i];
+    if(first) key.style.transition="none";
+    key.style.transform=`translateX(${PAD+i*(BASE+GAP)}px)`; key.style.width=(BASE+a.querySelector(".dk-l").scrollWidth+12)+"px";
+    if(first){ key.offsetWidth; key.style.transition=""; dock.classList.add("keyed"); }
+    dockLinks.forEach((l,k)=>l.classList.toggle("under",k===i)); on=i; };
+  dock.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
+    const r=dock.getBoundingClientRect(), left=r.left+r.width/2-REST/2, x=e.clientX-left-PAD;
+    set(Math.max(0,Math.min(N-1,Math.floor((x+GAP/2)/(BASE+GAP))))); });
+  dock.addEventListener("pointerleave",()=>{ on=-1; dock.classList.remove("keyed","pressing"); dockLinks.forEach(l=>l.classList.remove("under")); });
   dock.addEventListener("pointerdown",()=>dock.classList.add("pressing")); addEventListener("pointerup",()=>dock.classList.remove("pressing"));
+  dockLinks.forEach((a,i)=>a.addEventListener("focus",()=>{ if(a.matches(":focus-visible")) set(i); })); dock.addEventListener("focusout",e=>{ if(!dock.contains(e.relatedTarget)){ on=-1; dock.classList.remove("keyed"); dockLinks.forEach(l=>l.classList.remove("under")); } });
 })();
 /* a small dot under the icon for the page you're on */
 const markDock=()=>dockLinks.forEach(a=>a.classList.toggle("here",(SOCIAL[a.dataset.social]||"")===location.hash));
