@@ -2387,7 +2387,12 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .grid.wide a.card .card-media,.pgx .pgf .pgf-panel,.proc-card,.sw-card,.cs .shot,.case-hero{box-shadow:var(--sh-card)!important;transition:box-shadow .35s cubic-bezier(.23,1,.32,1),transform .35s cubic-bezier(.23,1,.32,1),scale .16s cubic-bezier(.23,1,.32,1)}
 /* the outer card is just a hit area: no edge, no fill, so only the frame itself shows */
 .grid.wide a.card,.pgx .pgf{box-shadow:none!important;background:transparent!important}
-@media (hover:hover){.grid.wide a.card:hover .card-media,.pgx .pgf:hover .pgf-panel,.proc-card:hover,.sw-card:hover{box-shadow:var(--sh-card-hover)!important}}
+@media (hover:hover){.proc-card:hover,.sw-card:hover{box-shadow:var(--sh-card-hover)!important}}
+/* work and playground cards on hover: the frame eases back a touch while the preview inside keeps its zoom; no heavier shadow */
+.grid.wide a.card .card-media,.pgx .pgf .pgf-panel{transition:scale .45s cubic-bezier(.23,1,.32,1),box-shadow .35s ease!important}
+@media (hover:hover){.grid.wide a.card:hover,.pgx .pgf:hover{transform:none!important}
+  .grid.wide a.card:hover .card-media,.pgx .pgf:hover .pgf-panel{scale:.985;box-shadow:var(--sh-card)!important}
+  .grid.wide a.card:hover .card-media > img:not(.tp),.card:hover .card-media img{box-shadow:var(--sh-img)!important}}
 .card .card-media img,.grid.wide a.card .card-media > img:not(.tp){box-shadow:var(--sh-img)!important}
 .nw-board{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px var(--rule),inset 0 18px 40px -30px rgba(0,0,0,.22),0 24px 44px -26px rgba(17,17,22,.12)!important}
 .hc-media{box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 7%,transparent),0 2px 4px rgba(17,17,22,.05),0 22px 40px -22px rgba(17,17,22,.28)!important}
