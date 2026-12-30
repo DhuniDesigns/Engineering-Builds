@@ -2322,6 +2322,51 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 
 .wall-scrim{position:absolute;left:50%;top:50%;width:min(860px,96vw);height:min(460px,70vh);translate:-50% -50%;z-index:5;pointer-events:none;opacity:0;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 78%,transparent) 0%,color-mix(in srgb,var(--bg) 45%,transparent) 55%,transparent 100%)}
+
+/* ===== nav dock ===== */
+.dock.dk{gap:2px;padding:5px;align-items:center;border-radius:999px;isolation:isolate;
+  background:color-mix(in srgb,var(--surface) 95%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px color-mix(in srgb,var(--fg) 9%,transparent),0 18px 36px -18px rgba(0,0,0,.35)!important}
+:root:not([data-mode="light"]) .dock.dk{background:color-mix(in srgb,#1c1c20 94%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.08),0 18px 36px -18px rgba(0,0,0,.7)!important}
+.dock.dk a,.dock.dk button{all:unset;box-sizing:border-box}
+.dock.dk a::before,.dock.dk a::after{display:none!important}
+.dock.dk .dk-i{position:relative;z-index:1;display:inline-flex!important;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;font:500 14px/1 var(--sans)!important;color:var(--text)!important;cursor:pointer;white-space:nowrap;
+  transition:color .2s ease,scale .16s cubic-bezier(.23,1,.32,1)!important;-webkit-tap-highlight-color:transparent}
+.dock.dk .dk-i:hover,.dock.dk .dk-i[aria-current]{color:var(--fg)!important}
+.dock.dk .dk-i:active{scale:.96}
+.dock.dk .dk-i:focus-visible{outline:2px solid #4a8cff!important;outline-offset:2px}
+.dock.dk .dk-cap{position:absolute;left:0;top:5px;height:36px;border-radius:999px;z-index:0;pointer-events:none;opacity:0;
+  background:color-mix(in srgb,var(--fg) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 6%,transparent);
+  transition:transform .42s cubic-bezier(.32,.72,0,1),width .42s cubic-bezier(.32,.72,0,1),opacity .2s}
+:root:not([data-mode="light"]) .dock.dk .dk-cap{background:rgba(255,255,255,.1)}
+.dock.dk .dk-sep{width:1px;height:18px;margin:0 4px;background:color-mix(in srgb,var(--fg) 14%,transparent);flex:none}
+.dock.dk .dk-hi svg{width:17px;height:17px;flex:none}
+/* the case-study segment: slides open only on a project page */
+.dock.dk .dk-now{display:inline-grid!important;grid-template-columns:auto 0fr;max-width:0;padding:0!important;overflow:hidden;opacity:0;gap:0!important;
+  transition:max-width .45s cubic-bezier(.32,.72,0,1),padding .45s cubic-bezier(.32,.72,0,1),opacity .25s,color .2s!important}
+.dock.dk.on-case .dk-now{max-width:220px;padding:0 14px 0 10px!important;opacity:1;grid-template-columns:auto 1fr;gap:8px!important}
+.dock.dk .dk-now-t{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.dock.dk .dk-ring{width:18px;height:18px;rotate:-90deg;flex:none}
+.dock.dk .dk-ring circle{fill:none;stroke:color-mix(in srgb,var(--fg) 16%,transparent);stroke-width:2.2}
+.dock.dk .dk-ring .dk-ring-p{stroke:var(--fg);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
+/* Say hi tray */
+.dock.dk .dk-tray{position:absolute;right:0;bottom:calc(100% + 10px);display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:18px;z-index:2;
+  background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 9%,transparent),0 24px 48px -20px rgba(0,0,0,.4);
+  transform-origin:calc(100% - 50px) 100%;opacity:0;scale:.96;translate:0 6px;pointer-events:none;
+  transition:opacity .16s ease-out,scale .2s cubic-bezier(.23,1,.32,1),translate .2s cubic-bezier(.23,1,.32,1)}
+:root:not([data-mode="light"]) .dock.dk .dk-tray{background:color-mix(in srgb,#1c1c20 94%,transparent);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 48px -20px rgba(0,0,0,.7)}
+.dock.dk.tray-open .dk-tray{opacity:1;scale:1;translate:0 0;pointer-events:auto}
+.dock.dk .dk-tray a{display:flex!important;align-items:center;gap:9px;height:38px;padding:0 12px;border-radius:12px;font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;transition:background-color .15s}
+.dock.dk .dk-tray a:hover,.dock.dk .dk-tray a:focus-visible{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.dock.dk .dk-dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.18)}
+@media (max-width:560px){
+  .dock.dk .dk-i{height:34px;padding:0 10px;font-size:13px!important}.dock.dk .dk-cap{top:5px;height:34px}
+  .dock.dk .dk-hi span{display:none}.dock.dk .dk-hi{padding:0 10px}
+  .dock.on-case [data-route="play"]{display:none!important}
+  .dock.dk.on-case .dk-now{max-width:130px}.dock.dk .dk-now-t{max-width:80px}
+}
+@media (prefers-reduced-motion:reduce){.dock.dk .dk-cap,.dock.dk .dk-now,.dock.dk .dk-tray{transition:none!important}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
@@ -2435,12 +2480,22 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 <div class="toast" id="toast" role="status"></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 <div class="pv" id="pv" aria-hidden="true"></div>
-<nav class="dock away" id="dock" aria-label="Social links">
-  <a data-social="about" data-tip="About" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M8.2 14.2c.9 1.5 2.2 2.3 3.8 2.3s2.9-.8 3.8-2.3"/></g><circle cx="9" cy="9.8" r="1.4" fill="currentColor"/><circle cx="15" cy="9.8" r="1.4" fill="currentColor"/></svg></a>
-  <a data-social="x" data-tip="X (Twitter)" aria-label="X (Twitter)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07l-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
-  <a data-social="linkedin" data-tip="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.429 8.969h3.714v1.85c.535-1.064 1.907-2.02 3.968-2.02c3.951 0 4.889 2.118 4.889 6.004V22h-4v-6.312c0-2.213-.535-3.461-1.897-3.461c-1.889 0-2.674 1.345-2.674 3.46V22h-4zM2.57 21.83h4V8.799h-4zM7.143 4.55a2.53 2.53 0 0 1-.753 1.802a2.57 2.57 0 0 1-1.82.748a2.6 2.6 0 0 1-1.818-.747A2.55 2.55 0 0 1 2 4.55c0-.677.27-1.325.753-1.803A2.58 2.58 0 0 1 4.571 2c.682 0 1.336.269 1.819.747s.753 1.126.753 1.803" clip-rule="evenodd"/></svg></a>
-  <a data-social="github" data-tip="GitHub" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><g clip-path="url(#SVGXv8lpc2Y)"><path fill="currentColor" fill-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12" clip-rule="evenodd"/></g><defs><clipPath id="SVGXv8lpc2Y"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs></g></svg></a>
-  <a data-social="email" data-tip="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></g></svg></a>
+<nav class="dock dk away" id="dock" aria-label="Site">
+  <span class="dk-cap" aria-hidden="true"></span>
+  <a class="dk-i dk-now" href="#work/apps" data-route="now" aria-label="Back to my work"><svg class="dk-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><circle class="dk-ring-p" cx="10" cy="10" r="7.5" pathLength="100"/></svg><span class="dk-now-t"></span></a>
+  <a class="dk-i" href="#home" data-route="home">Home</a>
+  <a class="dk-i" href="#work/apps" data-route="work">Work</a>
+  <a class="dk-i" href="#work/playground" data-route="play">Playground</a>
+  <a class="dk-i" href="#about" data-route="about">About</a>
+  <span class="dk-sep" aria-hidden="true"></span>
+  <button class="dk-i dk-hi" type="button" aria-expanded="false" aria-controls="dkTray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 13l8.5-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Say hi</span></button>
+  <div class="dk-tray" id="dkTray" role="menu">
+    <a role="menuitem" data-s="book"><i class="dk-dot" aria-hidden="true"></i>Book a call</a>
+    <a role="menuitem" data-s="email">Email</a>
+    <a role="menuitem" data-s="linkedin">LinkedIn</a>
+    <a role="menuitem" data-s="x">X</a>
+    <a role="menuitem" data-s="github">GitHub</a>
+  </div>
 </nav>
 
 <template id="t-dot"><span class="dot" aria-hidden="true"></span></template>
@@ -3722,19 +3777,35 @@ document.addEventListener("pointermove",e=>{ if(!swDrag) return; const dx=e.clie
 document.addEventListener("pointerup",()=>{ if(!swDrag) return; const d=swDrag; swDrag=null; d.r.classList.remove("drag"); if(d.moved){ const stop=ev=>{ev.preventDefault();ev.stopPropagation();}; d.r.addEventListener("click",stop,{capture:true,once:true}); setTimeout(()=>d.r.removeEventListener("click",stop,{capture:true}),50); } });
 /* ---- floating dock: X, LinkedIn, GitHub ---- */
 const SOCIAL = { about:"#about", x:LINKS.x, linkedin:LINKS.linkedin, github:LINKS.github, email:"mailto:"+EMAIL };
-const dock=document.getElementById("dock"), dockLinks=[...dock.querySelectorAll("a")];
-dockLinks.forEach(a=>{
-  const url=SOCIAL[a.dataset.social];
-  if(url){ a.href=url; if(url.startsWith("#")){} else if(url.startsWith("mailto:")) a.setAttribute("data-mail",""); else { a.target="_blank"; a.rel="noopener"; } }
-  else { a.setAttribute("role","link"); a.tabIndex=0;
-    const soon=ev=>{ ev.preventDefault(); toast(a.dataset.tip+" link coming soon"); };
-    a.addEventListener("click",soon); a.addEventListener("keydown",ev=>{ if(ev.key==="Enter") soon(ev); }); }
-});
-// magnify the icon under the pointer and nudge its neighbours, like a tiny macOS dock
-dock.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
-  dockLinks.forEach(a=>{ const r=a.getBoundingClientRect(), d=Math.abs(e.clientX-(r.left+r.width/2));
-    a.classList.toggle("mag",d<22); a.classList.toggle("near",d>=22&&d<64); }); });
-dock.addEventListener("pointerleave",()=>dockLinks.forEach(a=>a.classList.remove("mag","near")));
+const dock=document.getElementById("dock");
+/* nav: one capsule slides to the page you're on (and follows the pointer); on a case study a little reading ring and the project's name slide in */
+(()=>{ const cap=dock.querySelector(".dk-cap"), items=[...dock.querySelectorAll(".dk-i[data-route]")], now=dock.querySelector(".dk-now"), nowT=now.querySelector(".dk-now-t"), ring=now.querySelector(".dk-ring-p"),
+    hi=dock.querySelector(".dk-hi"), tray=dock.querySelector(".dk-tray");
+  const URL={ book:BOOK_URL, email:"mailto:"+EMAIL, linkedin:LINKS.linkedin, x:LINKS.x, github:LINKS.github };
+  tray.querySelectorAll("a").forEach(a=>{ const u=URL[a.dataset.s]; if(!u) return; a.href=u; if(u.startsWith("mailto:")) a.setAttribute("data-mail",""); else { a.target="_blank"; a.rel="noopener"; } });
+  const route=()=>{ const h=(location.hash||"#home").slice(1); if(!h||h==="home") return "home"; if(h==="about") return "about"; if(h.startsWith("work/playground")) return "play"; if(h.startsWith("work")) return "work";
+    return projects.some(p=>p.id===h)?"now":"home"; };
+  let cur=null;
+  function place(el,instant){ if(!el||el.offsetParent===null){ cap.style.opacity="0"; return; }
+    if(instant) cap.style.transition="none";
+    cap.style.opacity="1"; cap.style.width=el.offsetWidth+"px"; cap.style.transform=`translateX(${el.offsetLeft}px)`;
+    if(instant){ cap.offsetWidth; cap.style.transition=""; } }
+  function sync(instant){ const r=route(), proj=r==="now"?projects.find(p=>p.id===location.hash.slice(1)):null;
+    dock.classList.toggle("on-case",!!proj); if(proj){ nowT.textContent=proj.name; now.setAttribute("aria-label",proj.name+": back to my work"); }
+    items.forEach(a=>{ const on=a.dataset.route===r||(r==="now"&&a===now); a.toggleAttribute("aria-current",on); if(on) cur=a; });
+    requestAnimationFrame(()=>requestAnimationFrame(()=>place(cur,instant))); }
+  items.forEach(a=>a.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") place(a); }));
+  dock.addEventListener("pointerleave",()=>place(cur));
+  addEventListener("hashchange",()=>sync(false)); addEventListener("resize",()=>place(cur,true)); sync(true);
+  // reading progress on case studies
+  addEventListener("scroll",()=>{ if(!dock.classList.contains("on-case")) return; const max=document.documentElement.scrollHeight-innerHeight; ring.style.strokeDashoffset=(100-Math.min(100,Math.max(0,scrollY/Math.max(1,max)*100))).toFixed(1); },{passive:true});
+  // Say hi: a small tray of ways to reach me grows up out of the button
+  const close=()=>{ dock.classList.remove("tray-open"); hi.setAttribute("aria-expanded","false"); };
+  hi.addEventListener("click",e=>{ e.stopPropagation(); const o=!dock.classList.contains("tray-open"); dock.classList.toggle("tray-open",o); hi.setAttribute("aria-expanded",String(o)); if(o) dock.classList.remove("tuck"); });
+  document.addEventListener("click",e=>{ if(!dock.contains(e.target)) close(); }); addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+  tray.addEventListener("click",()=>setTimeout(close,120));
+  window.__dockSync=sync;
+})();
 /* tuck the dock away while reading downward, bring it back on the way up or at the end of the page */
 let dockY=scrollY;
 const homeTop=()=>(!location.hash||location.hash==="#"||location.hash==="#home")&&scrollY<Math.min(innerHeight*.55,460);
