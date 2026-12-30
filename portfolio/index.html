@@ -2262,7 +2262,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 @media (max-width:640px){.cmp-h i{width:34px;height:34px;margin:-17px 0 0 -17px}.cmp-tag{bottom:10px;font-size:11px;padding:6px 9px}.cmp-h i::before{left:5px;border-width:4px;margin-top:-4px}.cmp-h i::after{right:5px;border-width:4px;margin-top:-4px}.cmp-tag.l{left:10px}.cmp-tag.r{right:10px}}
 
 /* Selected works: an endless row of cards round a gentle curve, a dot floor under them */
-.hc{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:56px;outline:none;--w:600px;--h:375px;overflow:hidden;padding-bottom:8px}
+.hc{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:56px;outline:none;--w:600px;--h:375px;overflow-x:clip;overflow-y:visible;padding-bottom:8px}
 .hc .hc-title{font-weight:500!important}
 .hc-title{width:var(--cw,var(--w));max-width:calc(100vw - 40px);margin:0 auto 10px!important;padding-inline:0}
 .hc-stage{position:relative;height:calc(var(--h)*1.24 + 76px);perspective:calc(var(--w)*1.6);perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -2288,7 +2288,8 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .dotbg{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
 
 /* the soft colour of the project in the middle spreads under the row, as the old selected works did */
-.hc-glow{position:absolute;inset:-40px 0 -40px;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 22%,#000 76%,transparent);mask:linear-gradient(transparent,#000 22%,#000 76%,transparent)}
+.hc-glow{position:absolute;inset:-160px 0;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.35) 14%,#000 34%,#000 64%,rgba(0,0,0,.35) 84%,transparent);mask:linear-gradient(transparent,rgba(0,0,0,.35) 14%,#000 34%,#000 64%,rgba(0,0,0,.35) 84%,transparent)}
+@media (max-width:767px){.hc-glow{inset:-120px 0}.hc-glow i{background:radial-gradient(120% 60% at 50% 50%,var(--c) 0%,color-mix(in srgb,var(--c) 60%,var(--bg)) 45%,transparent 100%)}:root:not([data-mode="light"]) .hc-glow i{background:radial-gradient(120% 60% at 50% 50%,color-mix(in srgb,var(--c) 22%,var(--bg)) 0%,color-mix(in srgb,var(--c) 9%,var(--bg)) 50%,transparent 100%)}}
 .hc-glow i{position:absolute;inset:0;opacity:0;transition:opacity .6s cubic-bezier(.23,1,.32,1);
   background:radial-gradient(85% 75% at 50% 52%,var(--c) 0%,color-mix(in srgb,var(--c) 70%,var(--bg)) 45%,transparent 100%)}
 :root:not([data-mode="light"]) .hc-glow i{background:radial-gradient(70% 62% at 50% 50%,color-mix(in srgb,var(--c) 22%,var(--bg)) 0%,color-mix(in srgb,var(--c) 9%,var(--bg)) 50%,transparent 100%)}
