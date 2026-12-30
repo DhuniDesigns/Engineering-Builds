@@ -20,7 +20,7 @@ Open `index.html` in a browser.
 - The commit squares on the About page come from `data-n` on each `.sq` block, counted by hand on 28 December 2026.
 - The Stack tab comes from the `stack` list.
 - The GitHub graph comes from the `commits` list: one character per day from 1 January, counted from his public repositories on 28 December 2026. It does not update itself. The three recent commits are in the HTML above it.
-- "Play" turns the graph into music: each column is a week, higher notes are later in the week, louder notes are busier days. All sounds are made in the browser, so there are no audio files. Sound is off until someone turns it on.
+- "Play" runs through the graph week by week, with a soft tap for each day that has commits. Only the piano plays notes; every other sound is a short click made from filtered noise. All sounds are made in the browser, so there are no audio files. Sound is off until someone turns it on.
 - The Stack tab shows where each tool was used; edit the `where` list in the script.
 - Colours are set once, at the top of the file under `:root`. There is one accent, an ink blue: `--a`.
 - Link previews: the FarmNomad, BerryStamp and GitHub links in the intro pop up a framed picture on hover (`data-pv` on the link, addresses in the `site` list in the script).

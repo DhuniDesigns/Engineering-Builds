@@ -266,13 +266,14 @@ const commits={
 const still=matchMedia('(prefers-reduced-motion:reduce)');let ac,on=false,playing=0;
 const tone=(f,len,vol,type='sine',to)=>{if(!on||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)};
-const scale=[261.6,293.7,329.6,392,440,523.3,587.3];
-const pluck=(i,v=1)=>{const f=scale[i%7];tone(f,.7,.07*v);tone(f*3,.22,.018*v);tone(f*2,.4,.02*v,'triangle')};
-const tick=()=>tone(1500,.035,.03,'triangle'),thock=up=>{tone(up?150:210,.09,.12,'sine',up?230:110);tick()};
+// interface sounds are short bursts of filtered noise, so they have no note. Only the piano plays notes
+const puff=(len,vol,from,to=from,late=0,kind='bandpass')=>{if(!on||!ac)return;const t=ac.currentTime+late,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),b=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;n.buffer=b;f.type=kind;f.Q.value=.7;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.value=vol;n.connect(f).connect(g).connect(ac.destination);n.start(t)};
+const tick=()=>puff(.018,.07,2600),tap=(v=1)=>puff(.03,.08*v,1100),thock=()=>{puff(.13,.07,2200,700);puff(.04,.12,420,420,.1,'lowpass')},flip=()=>{puff(.014,.07,3000);puff(.02,.08,1500,1500,.055)};
 const whoosh=()=>{if(!on||!ac)return;const t=ac.currentTime,b=ac.createBuffer(1,ac.sampleRate*1.8,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(180,t);f.frequency.exponentialRampToValueAtTime(1500,t+1.1);f.frequency.exponentialRampToValueAtTime(500,t+1.8);
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13,t+.9);g.gain.exponentialRampToValueAtTime(.0001,t+1.75);n.connect(f).connect(g).connect(ac.destination);n.start(t)};
-const setSound=(v,quiet)=>{on=v;if(v)try{ac??=new AudioContext();ac.resume()}catch{}$('sound').setAttribute('aria-pressed',v);$('sound').lastElementChild.textContent=v?'Sound on':'Sound off';if(v&&!playing&&!quiet){pluck(0);setTimeout(()=>pluck(3),90)}};
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.9);g.gain.exponentialRampToValueAtTime(.0001,t+1.75);n.connect(f).connect(g).connect(ac.destination);n.start(t)};
+const setSound=(v,quiet)=>{on=v;if(v)try{ac??=new AudioContext();ac.resume()}catch{}$('sound').setAttribute('aria-pressed',v);$('sound').lastElementChild.textContent=v?'Sound on':'Sound off';if(v&&!playing&&!quiet)flip()};
 $('sound').onclick=()=>setSound(!on);
 // light and dark: follows the device until someone picks, then remembers the choice
 const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)');
@@ -280,7 +281,7 @@ const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
 const label=()=>{const d=isDark(),b=$('theme');b.classList.toggle('dark',d);b.lastElementChild.textContent=d?'Dark':'Light';b.setAttribute('aria-label',d?'Dark theme. Switch to light':'Light theme. Switch to dark')};
 $('theme').onclick=()=>{const to=isDark()?'light':'dark';
  const swap=()=>{root.dataset.theme=to;label();try{localStorage.setItem('theme',to)}catch{}};
- tone(to==='dark'?520:390,.16,.05,'sine',to==='dark'?390:520);
+ flip();
  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return swap();
  const q=$('theme').firstElementChild.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
  document.startViewTransition(swap).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:450,easing:'cubic-bezier(.77,0,.175,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})};
@@ -293,18 +294,18 @@ const draw=y=>{stop();year=y;$('play').textContent='Play '+y;const s=commits[y],
  document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===y))};
 $('years').innerHTML=Object.keys(commits).map(y=>`<button id="y${y}">${y}</button>`).join('');
 $('years').onclick=e=>{const b=e.target.closest('button');if(b){draw(b.textContent);tick()}};
-$('cells').onpointerover=e=>{const d=e.target.dataset?.d;if(d===undefined||playing)return;const n=parseInt(commits[year][d],36);n&&pluck((new Date(Date.UTC(+year,0,1+ +d)).getUTCDay()),.5);$('tally').textContent=plural(parseInt(commits[year][d],36))+' on '+new Date(Date.UTC(+year,0,1+ +d)).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})};
+$('cells').onpointerover=e=>{const d=e.target.dataset?.d;if(d===undefined||playing)return;const n=parseInt(commits[year][d],36);$('tally').textContent=plural(parseInt(commits[year][d],36))+' on '+new Date(Date.UTC(+year,0,1+ +d)).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})};
 $('cells').onpointerleave=()=>{if(!playing)$('tally').textContent=line};
-// play a year: one column is one week, higher notes are later in the week, louder notes are busier days
+// play a year: one column is one week, with a soft tap for each day that has commits
 const stop=()=>{if(!playing)return;clearTimeout(playing);playing=0;$('play').setAttribute('aria-pressed',false);$('play').textContent='Play '+year;$('tally').textContent=line};
-$('play').onclick=()=>{if(playing)return stop();playing=1;setSound(true);$('play').setAttribute('aria-pressed',true);$('play').textContent='Stop';
+$('play').onclick=()=>{if(playing)return stop();playing=1;$('play').setAttribute('aria-pressed',true);$('play').textContent='Stop';
  const all=[...$('cells').children],cols=Math.ceil(all.length/7);let w=0,sum=0;
  const step=()=>{if(w>=cols){playing=setTimeout(stop,900);return}let hit=false,m='';
   all.slice(w*7,w*7+7).forEach((c,row)=>{const n=c.dataset.d===undefined?0:parseInt(commits[year][c.dataset.d],36);if(c.dataset.d!==undefined)m=new Date(Date.UTC(+year,0,1+ +c.dataset.d)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});
-   if(n){hit=true;sum+=n;setTimeout(()=>pluck(row,n<2?.45:n<4?.65:n<8?.85:1.1),row*14)}
+   if(n){hit=true;sum+=n;setTimeout(()=>tap(n<2?.4:n<4?.6:n<8?.8:1),row*14)}
    if(n&&!still.matches){const q=c.getBoundingClientRect(),k=document.createElement('i');k.className='spark';k.style.cssText=`left:${q.left}px;top:${q.top}px;background:${getComputedStyle(c).backgroundColor}`;document.body.append(k);k.animate([{transform:'none',opacity:1},{transform:`translate(${(row-3)*5}px,${-34-n*4}px) rotate(${row%2?120:-120}deg) scale(.4)`,opacity:0}],{duration:760,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>k.remove()}
    c.animate(still.matches?[{outline:'1px solid'},{outline:'1px solid transparent'}]:n?[{transform:'none'},{transform:'translateY(-4px) scale(1.7)',offset:.25},{transform:'none'}]:[{opacity:1},{opacity:.35,offset:.2},{opacity:1}],{duration:n?460:300,easing:'cubic-bezier(.23,1,.32,1)'})});
-  if(!hit&&w%4===0)tick();$('tally').textContent=`${m} ${year}, ${plural(sum)} so far`;w++;playing=setTimeout(step,125)};step()};
+  $('tally').textContent=`${m} ${year}, ${plural(sum)} so far`;w++;playing=setTimeout(step,125)};step()};
 document.addEventListener('visibilitychange',()=>document.hidden&&stop());
 // drag a finger across the squares to play them
 let last;$('cells').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return;const c=document.elementFromPoint(e.clientX,e.clientY);if(c&&c!==last&&c.parentNode===$('cells')){last=c;$('cells').onpointerover({target:c})}});
@@ -322,7 +323,7 @@ $('p-experience').innerHTML='<div class="when" aria-live="off"><b id="date"></b>
 const lanes=[...document.querySelectorAll('.job')],and=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1);let month=-1,sweep=0;
 const seek=m=>{m=Math.max(0,Math.min(59,Math.round(m)));if(m===month)return;month=m;$('needle').value=m;$('line').style.setProperty('--p',(m+.5)/.6+'%');
  const d=new Date(Date.UTC(2022,m,1)).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}),live=[];
- lanes.forEach((el,i)=>{const hit=m>=jobs[i][3]&&m<jobs[i][4];if(hit&&!el.classList.contains('on'))pluck(i,.4);el.classList.toggle('on',hit);hit&&live.push(jobs[i][0])});
+ lanes.forEach((el,i)=>{const hit=m>=jobs[i][3]&&m<jobs[i][4];el.classList.toggle('on',hit);hit&&live.push(jobs[i][0])});
  $('date').textContent=d;$('busy').textContent=live.length?and(live):'Before my first role';$('needle').setAttribute('aria-valuetext',d+', '+$('busy').textContent)};
 const halt=()=>{cancelAnimationFrame(sweep);sweep=0};
 $('needle').oninput=e=>{halt();seek(+e.target.value)};
@@ -338,7 +339,7 @@ const F='FarmNomad',B='BerryStamp',E='ErrandPay',T='TrackMedRec',S='Roundsphere'
 $('p-stack').innerHTML='<div class="used mono" id="used" aria-live="polite">Pick a tool to see where I used it</div>'+Object.entries(stack).map(([h,l])=>`<div class="kit"><b>${h}</b><ul>${l.map(x=>where[x]?`<li><button aria-pressed="false">${x}</button></li>`:`<li class="off">${x}</li>`).join('')}</ul></div>`).join('');
 $('p-stack').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.next)return openProject(b.dataset.next);
  const n=b.textContent;$('p-stack').querySelectorAll('.kit button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- $('used').innerHTML=`${n}, used in `+where[n].map(p=>order.includes(p.toLowerCase())?`<button data-next="${p.toLowerCase()}">${p}</button>`:`<span>${p}</span>`).join('');pluck(where[n].length+2,.5)};
+ $('used').innerHTML=`${n}, used in `+where[n].map(p=>order.includes(p.toLowerCase())?`<button data-next="${p.toLowerCase()}">${p}</button>`:`<span>${p}</span>`).join('');tick()};
 
 // projects: a stack of sheets. Pick a name, tap the stack, or flick the top sheet away
 const order=['farmnomad','berrystamp','errandpay','trackmedrec'],sheets=order.map(k=>document.querySelector(`.sheet[data-k=${k}]`));let front=0,count=0;
@@ -348,7 +349,7 @@ const lay=()=>{sheets.forEach((el,i)=>{const k=(i-front+4)%4;el.style.setPropert
 const leave=(el,dx,dir)=>{if(still.matches)return;const far=dir*el.offsetWidth*.62;el.animate([{transform:`translate(${dx}px,0) rotate(${dx*.02}deg)`,zIndex:20},{transform:`translate(${far}px,-6px) rotate(${dir*7}deg)`,zIndex:20,offset:.5,easing:'cubic-bezier(.77,0,.175,1)'},{transform:`translate(${far}px,-6px) rotate(${dir*7}deg)`,zIndex:0,offset:.501,easing:'cubic-bezier(.23,1,.32,1)'},{transform:getComputedStyle(el).getPropertyValue('--k')?'translate(calc(var(--k)*var(--o)),calc(var(--k)*var(--o)*-1))':'none',zIndex:0}],{duration:460,easing:'cubic-bezier(.23,1,.32,1)'})};
 // the big number counts up to its value
 const roll=()=>{cancelAnimationFrame(count);document.querySelectorAll('.fact strong').forEach(x=>x.textContent=x.dataset.n);const el=$('info').children[front].querySelector('strong'),n=parseInt(el.dataset.n),u=el.dataset.n.replace(/\d/g,'');if(still.matches)return;const t0=performance.now(),go=t=>{const k=Math.min(1,Math.max(0,(t-t0)/620));el.textContent=Math.round(n*(1-(1-k)**3))+u;if(k<1)count=requestAnimationFrame(go)};go(t0)};
-const bring=(k,dx=0,dir=-1,url=true)=>{const i=order.indexOf(k);if(i<0||i===front)return;const old=sheets[front];front=i;lay();leave(old,dx,dir);if(innerWidth<=600&&!still.matches)up($('info').children[i],60,10,320);roll();thock(true);if(url)history.replaceState(null,'','#'+k)};
+const bring=(k,dx=0,dir=-1,url=true)=>{const i=order.indexOf(k);if(i<0||i===front)return;const old=sheets[front];front=i;lay();leave(old,dx,dir);if(innerWidth<=600&&!still.matches)up($('info').children[i],60,10,320);roll();thock();if(url)history.replaceState(null,'','#'+k)};
 const openProject=k=>{pick('projects');bring(k);const y=document.querySelector('.deck').getBoundingClientRect().top;if(Math.abs(y)>4)scrollTo({top:scrollY+y+1,behavior:still.matches?'auto':'smooth'});document.querySelector(`#names [data-k=${k}]`).focus({preventScroll:true})};
 $('names').onclick=e=>{const b=e.target.closest('button');b&&bring(b.dataset.k)};
 let hold=null;const step=(d,dx=0)=>bring(order[(front+1)%4],dx,d);
@@ -389,14 +390,14 @@ const chart=()=>{const w=$('sky').clientWidth,h=216;if(!w||R&&R.w===w)return;con
  if(first&&!still.matches){put(0);visit(3)}else{visit(stopAt,true)}};
 const visit=(i,jump)=>{stopAt=i;$('stops').childNodes.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));$('log').childNodes.forEach((b,n)=>b.inert=n!==i);if(!R)return;cancelAnimationFrame(flight);const a=R.at,b=R.d[i];if(jump||still.matches)return put(b);
  const t0=performance.now(),ms=500+Math.abs(b-a)*1.5,go=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k**3:1-(-2*k+2)**3/2;put(a+(b-a)*e);if(k<1)flight=requestAnimationFrame(go)};flight=requestAnimationFrame(go)};
-$('stops').onclick=e=>{const i=[...$('stops').children].indexOf(e.target.closest('button'));if(i>=0){pluck(i+1,.6);visit(i)}};
-$('sky').onclick=e=>{const q=$('sky').getBoundingClientRect(),i=Math.min(3,Math.floor((e.clientX-q.left)/q.width*4));pluck(i+1,.6);visit(i)};
+$('stops').onclick=e=>{const i=[...$('stops').children].indexOf(e.target.closest('button'));if(i>=0){tap();visit(i)}};
+$('sky').onclick=e=>{const q=$('sky').getBoundingClientRect(),i=Math.min(3,Math.floor((e.clientX-q.left)/q.width*4));tap();visit(i)};
 new ResizeObserver(()=>{if(!$('v-about').hidden)chart()}).observe($('sky'));
 // one square for every commit; they drop in the first time they are seen
 document.querySelectorAll('.sq').forEach(b=>{b.innerHTML='<i></i>'.repeat(+b.dataset.n);if(still.matches)return;const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();[...b.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:260,delay:i*4,fill:'backwards',easing:'cubic-bezier(.23,1,.32,1)'}))},{threshold:.15});io.observe(b)});
 // the piano: click, slide across it, or use A to K on a keyboard
 const notes=[261.6,293.7,329.6,349.2,392,440,493.9,523.3];let slide=null;
-const press=i=>{const k=$('keys').children[i];if(!k)return;if(!on)setSound(true,true);k.classList.add('down');setTimeout(()=>k.classList.remove('down'),190);const f=notes[i];tone(f,1.1,.12,'triangle');tone(f*2,.6,.035);tone(f*3,.3,.012)};
+const press=i=>{const k=$('keys').children[i];if(!k)return;if(!on)setSound(true,true);k.classList.add('down');setTimeout(()=>k.classList.remove('down'),190);const f=notes[i];tone(f,1.1,.075,'triangle');tone(f*2,.6,.02);tone(f*3,.3,.007)};
 $('keys').addEventListener('pointerdown',e=>{const k=e.target.closest('button');if(!k)return;slide=k;k.releasePointerCapture?.(e.pointerId);press(+k.dataset.i)});
 $('keys').addEventListener('pointermove',e=>{if(!slide||!e.buttons)return;const k=document.elementFromPoint(e.clientX,e.clientY)?.closest('#keys button');if(k&&k!==slide){slide=k;press(+k.dataset.i)}});addEventListener('pointerup',()=>slide=null);
 $('keys').addEventListener('click',e=>{if(e.detail===0){const k=e.target.closest('button');k&&press(+k.dataset.i)}});
@@ -405,7 +406,7 @@ addEventListener('keydown',e=>{if($('v-about').hidden||e.repeat||e.metaKey||e.ct
 const qa=[['What are you building now?','FarmNomad, mostly. It sells food straight from UK farms and sends what is left over to food banks. I also still work on BerryStamp.'],['Frontend or backend?','Both. Java and Spring Boot on the backend, React and Next.js on the front.'],['What’s with the plane?','My first degree was in aerospace engineering, so there is one at the bottom of every page. Press it.'],['How did you learn to code?','A day at a time, in public. I worked through all 30 Days of JavaScript in 216 commits, moved on to TypeScript, and later took a master’s in software engineering.'],['Is FarmNomad open yet?','The waitlist is open. It starts in the North West, then rolls out across the UK.'],['What do you do outside work?','Cooking, anime, my PS5 and learning the piano. There is a small one further up this page.'],['Where are you based?','In the UK. A lot of my project work has been remote.'],['How do I reach you?','Email is best. The address is just below, with a button to copy it.']];
 $('qs').innerHTML=qa.map(q=>`<button>${q[0]}</button>`).join('');
 const say=(who,html)=>{const d=document.createElement('div');d.className=who;d.innerHTML=html;$('chat').append(d);if(!still.matches)d.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'});return d};
-$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('qs').children].indexOf(b);b.disabled=true;tick();say('you',qa[i][0]);const d=say('me','<span class="dots"><i></i><i></i><i></i></span>');d.setAttribute('aria-hidden','true');setTimeout(()=>{d.remove();say('me',qa[i][1]);pluck(4,.5)},still.matches?0:650)};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('qs').children].indexOf(b);b.disabled=true;tick();say('you',qa[i][0]);const d=say('me','<span class="dots"><i></i><i></i><i></i></span>');d.setAttribute('aria-hidden','true');setTimeout(()=>{d.remove();say('me',qa[i][1]);tap(.7)},still.matches?0:650)};
 // arriving: text comes in word by word, everything else rises in order
 const soft='cubic-bezier(.23,1,.32,1)',up=(el,d=0,y=14,ms=520)=>el&&el.animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:ms,delay:d,fill:'backwards',easing:soft});
 const words=(el,d,gap)=>{if(!el||el.wip)return d;el.wip=1;const w=document.createTreeWalker(el,4),all=[],made=[];while(w.nextNode())all.push(w.currentNode);
@@ -461,7 +462,7 @@ const spring=()=>{const dt=1/60;V.vs+=(380*((V.on?1:0)-V.s)-24*V.vs)*dt;V.s+=V.v
  if(!V.on&&V.s<.02&&Math.abs(V.vs)<.05){pv.style.opacity=0;V.raf=0;return}V.raf=requestAnimationFrame(spring)};
 const aim=x=>V.tx=Math.max(12,Math.min(innerWidth-344,x-160));
 const pop=(el,x)=>{const k=el.dataset.pv;pv.innerHTML=site[k]?`<header><i></i><i></i><i></i><span>${site[k]}</span></header><img src="img/${k}.jpg" width="1374" height="868" alt="">`:github();
- const q=el.getBoundingClientRect(),h=pv.offsetHeight;let y=q.top-h-14;const below=y<10;if(below)y=q.bottom+14;pv.classList.toggle('below',below);V.y=y;V.el=el;aim(x??q.left+q.width/2);if(!V.on&&V.s<.05){V.x=V.tx;V.vx=V.vs=V.s=0}if(!V.on)tick();V.on=true;V.raf||=requestAnimationFrame(spring)};
+ const q=el.getBoundingClientRect(),h=pv.offsetHeight;let y=q.top-h-14;const below=y<10;if(below)y=q.bottom+14;pv.classList.toggle('below',below);V.y=y;V.el=el;aim(x??q.left+q.width/2);if(!V.on&&V.s<.05){V.x=V.tx;V.vx=V.vs=V.s=0}V.on=true;V.raf||=requestAnimationFrame(spring)};
 let hush=0;const drop=()=>{V.on=false;V.el=null;V.raf||=requestAnimationFrame(spring)};
 const near=t=>{const e=t.closest?.('[data-pv]');return e||null};
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const h=near(e.target);if(h&&h!==V.el)pop(h,e.clientX);});
@@ -472,5 +473,5 @@ document.addEventListener('click',()=>{hush=performance.now()+900;V.on&&drop()})
 // fetch the pictures once the page is idle, so the first preview is instant
 if(matchMedia('(hover:hover)').matches)addEventListener('load',()=>setTimeout(()=>Object.keys(site).forEach(k=>new Image().src=`img/${k}.jpg`),600));
 
-$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Copied';pluck(3);setTimeout(()=>pluck(5),90);fly()}catch{const r=document.createRange();r.selectNodeContents($('mail'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Email selected'}setTimeout(()=>b.textContent='Copy email',1900)};
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Copied';flip();fly()}catch{const r=document.createRange();r.selectNodeContents($('mail'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Email selected'}setTimeout(()=>b.textContent='Copy email',1900)};
 }</script></body></html>
