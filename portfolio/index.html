@@ -2723,7 +2723,7 @@ function initFeatured(){
   const wrap=d=>{ d=((d%n)+n)%n; return d>=n/2?d-n:d; };
   function size(){
     phone=innerWidth<768;
-    const colW=(sec.parentElement&&sec.parentElement.clientWidth)||720, byW=phone?Math.min(innerWidth*.8,colW):Math.min(colW,innerWidth*.6), byH=Math.max(240,(innerHeight-230)*1.6*.72);
+    const colW=(sec.parentElement&&sec.parentElement.clientWidth)||720, byW=phone?Math.min(innerWidth*.8,colW):Math.min(colW,innerWidth*.74), byH=Math.max(240,(innerHeight-230)*1.6*.72);
     W=Math.round(Math.min(byW,byH)); H=Math.round(W/1.6);
     sec.style.setProperty("--w",W+"px"); sec.style.setProperty("--h",H+"px");
     floor.resize(); }
