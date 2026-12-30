@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en" data-mode="light">
 <head>
+<script>(function(){var h=location.hash;if(!h||h==="#"||h==="#home"){var r=document.documentElement;r.classList.add("wall-pre");setTimeout(function(){r.classList.remove("wall-pre")},1600);}})();</script>
+<style>html.wall-pre header,html.wall-pre #app,html.wall-pre footer,html.wall-pre .dock,html.wall-pre .np{opacity:0!important}</style>
 <script>try{var p=localStorage.getItem("dd-theme-pick");document.documentElement.setAttribute("data-mode",p?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
 <script>/* a reload keeps you on the page you were reading, at the same spot; only the loader is skipped after the first visit */
 (()=>{ try{
@@ -2308,6 +2310,15 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .grid.wide a.card .card-media > img,.grid.wide a.card .card-media > video.cv,.grid.wide a.card .card-media > .pv-art,.card .card-media > img{position:static!important;left:auto!important;top:auto!important;translate:none!important;margin:0!important;align-self:center;justify-self:center}
 .card .card-media{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;place-items:center!important}
 .card .card-media > img{max-width:100%!important;max-height:100%!important}
+
+/* intro wall: the name lands as the cards arrive; the buttons rise in after, then the corner controls */
+.wall:not(.go) .wall-id{animation:none;opacity:0}
+.wall.go .wall-id{animation:wid .7s cubic-bezier(.23,1,.32,1) .12s both}
+.wall-skip,.wall-pause{opacity:0}
+.wall-book,.wall-see{filter:none!important;margin-top:calc((1 - var(--ap,1)) * 14px);scale:calc(.96 + .04 * var(--ap,1))}
+.wall-see:active{scale:.96}
+@media (hover:hover){.wall-see:hover{scale:1.02}}
+@media (prefers-reduced-motion:reduce){.wall-skip,.wall-pause{opacity:1}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
@@ -3844,9 +3855,10 @@ function buildWall(){
     <button class="wall-skip" type="button">Skip intro<span aria-hidden="true">↓</span></button>
     <button class="wall-pause" type="button"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg><span>Pause motion</span></button></div>`;
   document.body.insertBefore(sec, document.querySelector("header"));
+  document.documentElement.classList.remove("wall-pre");
   const padTop=()=>{ const cs=getComputedStyle(document.body); sec.style.marginTop=-(parseFloat(cs.paddingTop||0)+parseFloat(cs.marginTop||0))+"px"; }; padTop(); addEventListener("resize",padTop);
   const stage=sec.querySelector(".wall-stage"), world=sec.querySelector(".wall-world"),
-        hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause");
+        hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause"), skipBtn=sec.querySelector(".wall-skip");
   sec.querySelector(".wall-skip").addEventListener("click",()=>scrollTo({top:sec.offsetTop+sec.offsetHeight+2,behavior:REDUCE?"auto":"smooth"}));
   const book=document.createElement("a"); book.className="wall-book"; extLink(book,BOOK_URL); book.innerHTML='<i class="wb-dot" aria-hidden="true"></i><span>Book a call</span><svg class="wb-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'; document.body.appendChild(book);
   const see=document.createElement("button"); see.type="button"; see.className="wall-see"; see.innerHTML='See my work<span class="ws-arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -3922,7 +3934,7 @@ function buildWall(){
     // once Book a call has landed and the intro is fully above, take the intro out for good (until a reload)
     if(landedNow&&sec.getBoundingClientRect().bottom<=1){ collapse(); return; }
     if(window.__ldrWall&&!window.__ldrDone) window.__ldrWall(first.filter(c=>c.ready).length/Math.max(1,first.length));
-    if(!start&&(window.__ldrDone||!document.getElementById("ldr"))&&(now-t0>1200||first.every(c=>c.ready))) start=now;
+    if(!start&&(window.__ldrDone||!document.getElementById("ldr"))&&(now-t0>800||first.every(c=>c.ready))){ start=now; sec.classList.add("go"); }
     const t=start&&now>start?(now-start)/1000:0;
     const r=sec.getBoundingClientRect(), H=innerHeight, W=innerWidth;
     const qt=clp(-r.top/(H*.6)); q=REDUCE||Math.abs(qt-q)<5e-4?qt:q+(qt-q)*(1-Math.exp(-dt/.1));
@@ -3964,7 +3976,7 @@ function buildWall(){
         if(vis!==c.shown){ c.shown=vis; c.el.style.visibility=vis?"visible":"hidden"; }
         if(vis) c.el.style.opacity=op.toFixed(3);
       }
-      pauseBtn.style.opacity=(1-clp(q/.6)).toFixed(3);
+      const ui=REDUCE?1:outCubic(clp((t-1.15)/.6)); pauseBtn.style.opacity=(ui*(1-clp(q/.6))).toFixed(3); skipBtn.style.opacity=ui.toFixed(3); pauseBtn.style.translate=skipBtn.style.translate=`0 ${((1-ui)*10).toFixed(1)}px`;
       hint.style.opacity=t>1.8&&q<.04?"1":"0";
     }
     flyBook(t,W,H);
@@ -3973,14 +3985,14 @@ function buildWall(){
   let L0=0, landedNow=false;
   function flyBook(t,W,H){
     const link=document.querySelector("#app .book-link");
-    const appear=REDUCE?1:clp((t-1.2)/.5);
+    const appear=REDUCE?1:outCubic(clp((t-.8)/.55));
     if(!link){ book.style.opacity="0"; return; }
     const lr=link.getBoundingClientRect(); L0=lr.top+scrollY;
     const end=H*.72, h=clp(scrollY/Math.max(1,L0-end)), e=smo(h);
     const bw=book.offsetWidth||150, bh=book.offsetHeight||52;
     const sw=see.offsetWidth||150, gap=10, gx=W/2-(bw+gap+sw)/2, bx0=gx+bw/2, sx0=gx+bw+gap+sw/2;
     const x=bx0+((lr.left+lr.width/2)-bx0)*e, y=H/2+((lr.top+lr.height/2)-H/2)*e, sc=1+((lr.width+12)/bw-1)*e;
-    const ap2=REDUCE?1:clp((t-1.32)/.5); book.style.setProperty("--ap",appear.toFixed(3)); see.style.setProperty("--ap",ap2.toFixed(3));
+    const ap2=REDUCE?1:outCubic(clp((t-.9)/.55)); book.style.setProperty("--ap",appear.toFixed(3)); see.style.setProperty("--ap",ap2.toFixed(3));
     const so=ap2*(1-clp(e*2.6)); see.style.transform=`translate(${(sx0-sw/2).toFixed(1)}px,${(H/2-(see.offsetHeight||52)/2).toFixed(1)}px)`; see.style.opacity=so.toFixed(3); see.style.pointerEvents=so>.2?"":"none";
     book.style.transform=`translate(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px) scale(${sc.toFixed(3)})`;
     book.style.setProperty("--fill",(1-clp((e-.55)/.4)).toFixed(3));
