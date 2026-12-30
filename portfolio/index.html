@@ -2286,6 +2286,20 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 
 /* a faint grid of dots behind every page; dots near the cursor drift away and spring back */
 .dotbg{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+
+/* the soft colour of the project in the middle spreads under the row, as the old selected works did */
+.hc-glow{position:absolute;inset:-40px 0 -40px;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 22%,#000 76%,transparent);mask:linear-gradient(transparent,#000 22%,#000 76%,transparent)}
+.hc-glow i{position:absolute;inset:0;opacity:0;transition:opacity .6s cubic-bezier(.23,1,.32,1);
+  background:radial-gradient(85% 75% at 50% 52%,var(--c) 0%,color-mix(in srgb,var(--c) 70%,var(--bg)) 45%,transparent 100%)}
+:root:not([data-mode="light"]) .hc-glow i{background:radial-gradient(70% 62% at 50% 50%,color-mix(in srgb,var(--c) 22%,var(--bg)) 0%,color-mix(in srgb,var(--c) 9%,var(--bg)) 50%,transparent 100%)}
+.hc-glow i.on{opacity:1}
+.hc-title,.hc-stage{position:relative;z-index:1}
+.hc-stage::before{display:none}
+/* lighter, smaller type, as before */
+.hc .hc-title{font:500 18px/1.3 var(--sans)!important;letter-spacing:-.01em!important}
+.hc-cap b{font-weight:500!important;font-size:15px!important;line-height:22px!important}
+.hc-cap span{font-size:15px!important;line-height:22px!important}
+@media (prefers-reduced-motion:reduce){.hc-glow i{transition:none}}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
@@ -2305,8 +2319,8 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 (()=>{ const L=document.getElementById("ldr"); if(!L) return;
   const html=document.documentElement, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   // once per visit: a reload or a second page in the same tab goes straight to the work
-  let seen=false; try{ seen=sessionStorage.getItem("ldr-seen")==="1"; sessionStorage.setItem("ldr-seen","1"); }catch(e){}
-  if(seen){ L.remove(); window.__ldrDone=true; return; }
+  // no loading screen: the site opens straight on the intro wall
+  L.remove(); window.__ldrDone=true; return;
   // anyone in a hurry can skip: any click, tap, scroll or key jumps to the end
   let skip=false; const hurry=()=>{ skip=true; ["pointerdown","wheel","keydown","touchstart"].forEach(t=>removeEventListener(t,hurry)); };
   ["pointerdown","wheel","keydown","touchstart"].forEach(t=>addEventListener(t,hurry,{passive:true}));
@@ -2705,6 +2719,7 @@ const FEATURED=[
   {id:"farmnomad",name:"FarmNomad",line:"Farm-to-door food platform with one app for six roles",img:"img/fn-card.webp",alt:"FarmNomad farmer dashboard in dark mode: orders to pack, revenue and open orders",c:"#d4f0bf",tags:["Web app","Product design","Design system"]}];
 const featured=()=>{ const reps=FEATURED.length<5?3:2, list=Array.from({length:FEATURED.length*reps},(_,k)=>k);
   return `<section class="hc" id="fw" aria-roledescription="carousel" aria-label="Selected works" tabindex="0">
+  <div class="hc-glow" aria-hidden="true">${FEATURED.map(f=>`<i style="--c:${f.c}"></i>`).join("")}</div>
   <p class="fw-title hc-title">Selected works</p>
   <div class="hc-stage"><canvas class="hc-floor" aria-hidden="true"></canvas>
     ${list.map(k=>{ const f=FEATURED[k%FEATURED.length], dup=k>=FEATURED.length;
@@ -2715,7 +2730,7 @@ const featured=()=>{ const reps=FEATURED.length<5?3:2, list=Array.from({length:F
 function initFeatured(){
   const sec=document.getElementById("fw"); if(!sec||sec.dataset.ready) return; sec.dataset.ready=1;
   const stage=sec.querySelector(".hc-stage"), cards=[...sec.querySelectorAll(".hc-card")], n=cards.length, N=FEATURED.length;
-  const capB=sec.querySelector(".hc-cap b"), capS=sec.querySelector(".hc-cap span"), cap=sec.querySelector(".hc-cap");
+  const glows=[...sec.querySelectorAll(".hc-glow i")], capB=sec.querySelector(".hc-cap b"), capS=sec.querySelector(".hc-cap span"), cap=sec.querySelector(".hc-cap");
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches, FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
   // springy snap, tuned like a real object: a little past, then settle
   const STIFF=.06, DAMP=.78, WHEEL_SNAP=120, THROW=250, FLICK=.3, LEAN=.15, LEAN_MAX=10, DRAG_MIN=6, TILT=3;
@@ -2740,7 +2755,7 @@ function initFeatured(){
       c.style.transform=`translate(-50%,-50%) translate3d(${(off*sg).toFixed(1)}px,${ty.toFixed(1)}px,0) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
       c.style.opacity=op.toFixed(3); c.style.zIndex=1000-Math.round(ad*10);
       c.style.visibility=op<.01?"hidden":""; c.classList.toggle("mid",ad<.5); }
-    const a=((Math.round(pos)%N)+N)%N; if(a!==active){ active=a; caption(); } }
+    const a=((Math.round(pos)%N)+N)%N; if(a!==active){ active=a; caption(); glows.forEach((g,i)=>g.classList.toggle("on",i===a)); } }
   let capT=0;
   function caption(){ const f=FEATURED[active];
     if(RM||!capB.textContent){ capB.textContent=f.name; capS.textContent=f.line; return; }
