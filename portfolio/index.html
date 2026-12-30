@@ -2301,6 +2301,11 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .hc-cap b{font-weight:500!important;font-size:15px!important;line-height:22px!important}
 .hc-cap span{font-size:15px!important;line-height:22px!important}
 @media (prefers-reduced-motion:reduce){.hc-glow i{transition:none}}
+
+/* work cards: the preview sits in the middle of its frame by layout alone (no absolute positioning), so every browser centres it the same way */
+.grid.wide a.card .card-media > img,.grid.wide a.card .card-media > video.cv,.grid.wide a.card .card-media > .pv-art,.card .card-media > img{position:static!important;left:auto!important;top:auto!important;translate:none!important;margin:0!important;align-self:center;justify-self:center}
+.card .card-media{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;place-items:center!important}
+.card .card-media > img{max-width:100%!important;max-height:100%!important}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
