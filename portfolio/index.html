@@ -2325,14 +2325,16 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 
 /* dock: one 3D key slides between icons and stretches as the hovered icon's name opens beside it */
 .dock.dkg a::before{display:none!important}
+.dock.dkg a:not(.here){background-image:none!important}
+.dock.dkg a.here{background-color:transparent!important}
 .dock.dkg a{display:inline-flex!important;flex-direction:row!important;align-items:center!important;background-color:transparent!important;box-shadow:none!important}
 .dock.dkg a::after{display:none!important}
 .dock.dkg{transition:translate .6s var(--spring),opacity .3s,scale .45s var(--spring),filter .3s ease}
 .dock.dkg a{width:auto!important;min-width:36px;padding:0 10px!important;justify-content:flex-start!important;transition:color .2s,scale .3s cubic-bezier(.34,1.56,.64,1),translate .3s cubic-bezier(.34,1.56,.64,1)!important}
 .dock.dkg a.mag,.dock.dkg a.near{scale:1;translate:0 0}
-.dock .dk-l{display:inline-block;max-width:0;overflow:hidden;opacity:0;white-space:nowrap;font:500 13px/1 var(--sans);margin-left:0;filter:blur(3px);
+.dock .dk-l{display:inline-block;max-width:0;overflow:hidden;opacity:0;white-space:nowrap;font:500 13px/16px var(--sans);letter-spacing:-.005em;margin-left:0;filter:blur(3px);
   transition:max-width .36s cubic-bezier(.32,.72,0,1),margin .36s cubic-bezier(.32,.72,0,1),opacity .2s ease,filter .25s ease}
-.dock.dkg a.under .dk-l{max-width:96px;opacity:1;margin-left:7px;margin-right:2px;filter:none;transition-delay:0s,0s,.06s,.06s}
+.dock.dkg a.under .dk-l{max-width:110px;opacity:1;margin-left:7px;margin-right:4px;filter:none;transition-delay:0s,0s,.06s,.06s}
 .dock .dk-key{position:absolute;left:0;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:999px;z-index:0;pointer-events:none;opacity:0;scale:.86;
   background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,0)),#1d1f23;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.15),0 0 0 1.5px #000,0 4px 7px rgba(0,0,0,.2);
@@ -3768,16 +3770,19 @@ dock.addEventListener("pointerleave",()=>dockLinks.forEach(a=>a.classList.remove
 (()=>{ if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   dockLinks.forEach(a=>{ const l=document.createElement("span"); l.className="dk-l"; l.textContent=a.dataset.tip; a.append(l); });
   const key=document.createElement("span"); key.className="dk-key"; key.setAttribute("aria-hidden","true"); dock.prepend(key); dock.classList.add("dkg");
-  const cs=getComputedStyle(dock), PAD=parseFloat(cs.paddingLeft)||5, GAP=parseFloat(cs.columnGap)||4, BASE=36, N=dockLinks.length, REST=PAD*2+N*BASE+(N-1)*GAP;
+  const N=dockLinks.length; let REST=0, RL=[], RW=[];
+  // where each icon sits at rest: the key and the pointer both work from these, so spacing stays even whatever the icon's size
+  const measure=()=>{ RL=dockLinks.map(l=>l.offsetLeft); RW=dockLinks.map(l=>l.offsetWidth); REST=dock.offsetWidth; }; measure(); addEventListener("resize",()=>{ if(on<0) measure(); });
   let on=-1;
   const set=i=>{ if(i===on) return; const first=on<0, a=dockLinks[i];
     if(first) key.style.transition="none";
-    key.style.transform=`translateX(${PAD+i*(BASE+GAP)}px)`; key.style.width=(BASE+a.querySelector(".dk-l").scrollWidth+12)+"px";
+    key.style.transform=`translateX(${RL[i]}px)`; key.style.width=(RW[i]+7+a.querySelector(".dk-l").scrollWidth+4)+"px";
     if(first){ key.offsetWidth; key.style.transition=""; dock.classList.add("keyed"); }
     dockLinks.forEach((l,k)=>l.classList.toggle("under",k===i)); on=i; };
-  dock.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
-    const r=dock.getBoundingClientRect(), left=r.left+r.width/2-REST/2, x=e.clientX-left-PAD;
-    set(Math.max(0,Math.min(N-1,Math.floor((x+GAP/2)/(BASE+GAP))))); });
+  // (rest positions still size and place the key)
+  // the icon you're on is the one under the pointer as drawn: an opening name grows to the right of its icon
+  // while the dock re-centres, so the pointer always stays inside the item it chose (no flicker between neighbours)
+  dockLinks.forEach((a,i)=>a.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") set(i); }));
   dock.addEventListener("pointerleave",()=>{ on=-1; dock.classList.remove("keyed","pressing"); dockLinks.forEach(l=>l.classList.remove("under")); });
   dock.addEventListener("pointerdown",()=>dock.classList.add("pressing")); addEventListener("pointerup",()=>dock.classList.remove("pressing"));
   dockLinks.forEach((a,i)=>a.addEventListener("focus",()=>{ if(a.matches(":focus-visible")) set(i); })); dock.addEventListener("focusout",e=>{ if(!dock.contains(e.relatedTarget)){ on=-1; dock.classList.remove("keyed"); dockLinks.forEach(l=>l.classList.remove("under")); } });
