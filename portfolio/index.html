@@ -2157,7 +2157,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 :root:not([data-mode="light"]){--muted:#8a8a92}
 :root[data-mode="light"]{--muted:#6c6c72}
 /* section titles read as titles */
-.sec-head h2,.fw-title,.nw-head h2,.sw-head .label{font:600 22px/1.2 var(--sans)!important;letter-spacing:-.02em!important}
+.sec-head h2,.fw-title,.nw-head h2,.sw-head .label{font:500 18px/1.3 var(--sans)!important;letter-spacing:-.01em!important}
 .view:has(#pdf) .label{font-size:16px}
 /* one left edge on phones: wide blocks sit in the same 24px gutter as the text */
 @media (max-width:640px){
@@ -2319,6 +2319,9 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .wall-see:active{scale:.96}
 @media (hover:hover){.wall-see:hover{scale:1.02}}
 @media (prefers-reduced-motion:reduce){.wall-skip,.wall-pause{opacity:1}}
+
+.wall-scrim{position:absolute;left:50%;top:50%;width:min(860px,96vw);height:min(460px,70vh);translate:-50% -50%;z-index:5;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 78%,transparent) 0%,color-mix(in srgb,var(--bg) 45%,transparent) 55%,transparent 100%)}
 </style>
 <script>/* boot loader switched off for now; a new loader will plug in here */
 (()=>{ const go=()=>{ const dk=document.documentElement.dataset.mode!=="light"; const im=new Image(); im.src=dk?"img/bg-bloom-dark.webp?v=2":"img/bg-bloom-light.webp?v=2"; }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500); })();</script>
@@ -2461,7 +2464,7 @@ const IMG={ csFnLogin:"img/cs-fn-login.webp", csFnList:"img/cs-fn-list.webp", cs
   csFnDriverLight:"img/cs-fn-driver-light.webp?v=4", csFnGroup:"img/cs-fn-group.webp?v=4",
   csFnGroupLight:"img/cs-fn-group-light.webp?v=4", csFnKitchen:"img/cs-fn-kitchen.webp?v=4",
   csFnKitchenLight:"img/cs-fn-kitchen-light.webp?v=4", csFnAdmin:"img/cs-fn-admin.webp?v=4",
-  csFnAdminLight:"img/cs-fn-admin-light.webp?v=4", csFnWeb:"img/cs-fn-web.webp", aotCover:"img/aot-cover.webp?v=3", csAotOnboard:"img/cs-aot-onboard.webp?v=3", csAotHome:"img/cs-aot-home.webp?v=3", csAotAi:"img/cs-aot-ai.webp?v=3", csAotDetail:"img/cs-aot-detail.webp?v=3", csAotSignal:"img/cs-aot-signal.webp?v=3", csAotSettings:"img/cs-aot-settings.webp?v=3", arcast:"img/arcast.webp", "th-4am-plan":"img/th/cs-4am-plan.webp?v=3", "th-4am-quests":"img/th/cs-4am-quests.webp?v=3", "th-4am-leagues":"img/th/cs-4am-leagues.webp?v=3", "th-4am-invite":"img/th/cs-4am-invite.webp?v=3", "th-4am-coach":"img/th/cs-4am-coach.webp?v=3", "th-lvl-learn":"img/th/cs-lvl-learn.webp?v=3", "th-lvl-tutor":"img/th/cs-lvl-tutor.webp?v=3", "th-lvl-community":"img/th/cs-lvl-community.webp?v=3", "th-lvl-plans":"img/th/cs-lvl-plans.webp?v=3", "th-lvl-onboard":"img/th/cs-lvl-onboard.webp?v=3", "th-bff-write":"img/th/cs-bff-write.webp?v=3", "th-bff-guided":"img/th/cs-bff-guided.webp?v=3", "th-bff-month":"img/th/cs-bff-month.webp?v=3", "th-bff-phoenix":"img/th/cs-bff-phoenix.webp?v=3", "th-bff-onboard":"img/th/cs-bff-onboard.webp?v=3", "th-bff-plans":"img/th/cs-bff-plans.webp?v=3", "th-mm-ask":"img/th/cs-mm-ask.webp?v=3", "th-mm-spaces":"img/th/cs-mm-spaces.webp?v=3", "th-mm-files":"img/th/cs-mm-files.webp?v=3", csBffGuided:"img/cs-bff-guided.webp", csBffEditor:"img/cs-bff-editor.webp", csBffLock:"img/cs-bff-lock.webp", csMmAsk:"img/cs-mm-ask.webp", csMmSpaces:"img/cs-mm-spaces.webp", csMmFiles:"img/cs-mm-files.webp", csBffOnboard:"img/cs-bff-onboard.webp", csBffWrite:"img/cs-bff-write.webp?v=3", csBffMonth:"img/cs-bff-month.webp?v=3", csBffPhoenix:"img/cs-bff-phoenix.webp", csBffPlans:"img/cs-bff-plans.webp", csLvlOnboard:"img/cs-lvl-onboard.webp", csLvlLearn:"img/cs-lvl-learn.webp", csLvlTutor:"img/cs-lvl-tutor.webp", csLvlCommunity:"img/cs-lvl-community.webp", csLvlPlans:"img/cs-lvl-plans.webp", cs4amQuests:"img/cs-4am-quests.webp", cs4amLeagues:"img/cs-4am-leagues.webp", cs4amInvite:"img/cs-4am-invite.webp", cs4amPlan:"img/cs-4am-plan.webp", cs4amCoach:"img/cs-4am-coach.webp", cs4amWeb:"img/cs-4am-web.webp",
+  csFnAdminLight:"img/cs-fn-admin-light.webp?v=4", csFnWeb:"img/cs-fn-web.webp", aotCover:"img/aot-cover.webp?v=3", aotCard:"img/aot-card.webp?v=1", fnAppCard:"img/fn-app-card.webp?v=1", fnWebCard:"img/fn-web-card.webp?v=1", csAotOnboard:"img/cs-aot-onboard.webp?v=3", csAotHome:"img/cs-aot-home.webp?v=3", csAotAi:"img/cs-aot-ai.webp?v=3", csAotDetail:"img/cs-aot-detail.webp?v=3", csAotSignal:"img/cs-aot-signal.webp?v=3", csAotSettings:"img/cs-aot-settings.webp?v=3", arcast:"img/arcast.webp", "th-4am-plan":"img/th/cs-4am-plan.webp?v=3", "th-4am-quests":"img/th/cs-4am-quests.webp?v=3", "th-4am-leagues":"img/th/cs-4am-leagues.webp?v=3", "th-4am-invite":"img/th/cs-4am-invite.webp?v=3", "th-4am-coach":"img/th/cs-4am-coach.webp?v=3", "th-lvl-learn":"img/th/cs-lvl-learn.webp?v=3", "th-lvl-tutor":"img/th/cs-lvl-tutor.webp?v=3", "th-lvl-community":"img/th/cs-lvl-community.webp?v=3", "th-lvl-plans":"img/th/cs-lvl-plans.webp?v=3", "th-lvl-onboard":"img/th/cs-lvl-onboard.webp?v=3", "th-bff-write":"img/th/cs-bff-write.webp?v=3", "th-bff-guided":"img/th/cs-bff-guided.webp?v=3", "th-bff-month":"img/th/cs-bff-month.webp?v=3", "th-bff-phoenix":"img/th/cs-bff-phoenix.webp?v=3", "th-bff-onboard":"img/th/cs-bff-onboard.webp?v=3", "th-bff-plans":"img/th/cs-bff-plans.webp?v=3", "th-mm-ask":"img/th/cs-mm-ask.webp?v=3", "th-mm-spaces":"img/th/cs-mm-spaces.webp?v=3", "th-mm-files":"img/th/cs-mm-files.webp?v=3", csBffGuided:"img/cs-bff-guided.webp", csBffEditor:"img/cs-bff-editor.webp", csBffLock:"img/cs-bff-lock.webp", csMmAsk:"img/cs-mm-ask.webp", csMmSpaces:"img/cs-mm-spaces.webp", csMmFiles:"img/cs-mm-files.webp", csBffOnboard:"img/cs-bff-onboard.webp", csBffWrite:"img/cs-bff-write.webp?v=3", csBffMonth:"img/cs-bff-month.webp?v=3", csBffPhoenix:"img/cs-bff-phoenix.webp", csBffPlans:"img/cs-bff-plans.webp", csLvlOnboard:"img/cs-lvl-onboard.webp", csLvlLearn:"img/cs-lvl-learn.webp", csLvlTutor:"img/cs-lvl-tutor.webp", csLvlCommunity:"img/cs-lvl-community.webp", csLvlPlans:"img/cs-lvl-plans.webp", cs4amQuests:"img/cs-4am-quests.webp", cs4amLeagues:"img/cs-4am-leagues.webp", cs4amInvite:"img/cs-4am-invite.webp", cs4amPlan:"img/cs-4am-plan.webp", cs4amCoach:"img/cs-4am-coach.webp", cs4amWeb:"img/cs-4am-web.webp",
   am4WebCover:"img/4am-web-cover.webp?v=1",
   cs4amWebOb1:"img/cs-4am-web-ob1.webp?v=1",
   cs4amWebOb1Light:"img/cs-4am-web-ob1-light.webp?v=1",
@@ -2520,17 +2523,17 @@ const BUILD_ITEMS={
     {name:"NYTA", meta:"Agency site", img:"nyta", href:"https://nytaagency.vercel.app"},
     {name:"Out & About", meta:"City guide", img:"outabout", href:"https://www.outandabout.to/"},
     {name:"REA", meta:"Gov site redesign", img:"rea", href:"https://dhunidesigns.github.io/Engineering-Builds/rea-redesign/"},
-    {name:"FarmNomad", meta:"Farm-to-door marketplace", img:"csFnWeb", href:"https://farmnomad-one.vercel.app/"}],
+    {name:"FarmNomad", meta:"Farm-to-door marketplace", img:"fnWebCard", href:"https://farmnomad-one.vercel.app/"}],
   apps:[
     {name:"Pixie", meta:"Web app + plugin", img:"pixie", href:"#pixie"},
-    {name:"FarmNomad", meta:"Farm-to-door web app", img:"fnCover", href:"#farmnomad"},
+    {name:"FarmNomad", meta:"Farm-to-door web app", img:"fnAppCard", href:"#farmnomad"},
     {name:"Sello", meta:"Seller inbox app", img:"sello", href:"#sello"},
     {name:"Trim", meta:"Browser extension", img:"trimCover", href:"#trim"},
     {name:"LVL UP", meta:"Micro-learning app", img:"heroLvl", href:"#lvl-up"},
     {name:"4AM Club", meta:"Routine app and web app", img:"hero4am", href:"#4am-club"},
     {name:"BFF Journal", meta:"Journaling app", img:"heroPhoenix", href:"#phoenix"},
     {name:"MatchMind", meta:"Football AI app", img:"mmCover", href:"#matchmind"},
-    {name:"AOT", meta:"Investor web app", img:"aotCover", href:"#aot"}],
+    {name:"AOT", meta:"Investor web app", img:"aotCard", href:"#aot"}],
   "design-systems":[
     {name:"Pixie", meta:"Figma variables", img:"pixie", href:"#pixie"}]
 };
@@ -3850,7 +3853,7 @@ let WALLX=null;
 function buildWall(){
   const sec=document.createElement("section"); sec.className="wall"; sec.setAttribute("aria-label","Intro");
   sec.innerHTML=`<div class="wall-stage"><div class="wall-world" aria-hidden="true"></div>
-    <div class="wall-id"><h1>Hafsoh Bashar</h1><p>Product designer and design engineer</p></div>
+    <div class="wall-scrim" aria-hidden="true"></div><div class="wall-id"><h1>Hafsoh Bashar</h1><p>Product designer and design engineer</p></div>
     <p class="wall-hint">Move to look around, scroll to open</p>
     <button class="wall-skip" type="button">Skip intro<span aria-hidden="true">↓</span></button>
     <button class="wall-pause" type="button"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg><span>Pause motion</span></button></div>`;
@@ -3858,7 +3861,7 @@ function buildWall(){
   document.documentElement.classList.remove("wall-pre");
   const padTop=()=>{ const cs=getComputedStyle(document.body); sec.style.marginTop=-(parseFloat(cs.paddingTop||0)+parseFloat(cs.marginTop||0))+"px"; }; padTop(); addEventListener("resize",padTop);
   const stage=sec.querySelector(".wall-stage"), world=sec.querySelector(".wall-world"),
-        hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause"), skipBtn=sec.querySelector(".wall-skip");
+        hint=sec.querySelector(".wall-hint"), pauseBtn=sec.querySelector(".wall-pause"), skipBtn=sec.querySelector(".wall-skip"), scrim=sec.querySelector(".wall-scrim");
   sec.querySelector(".wall-skip").addEventListener("click",()=>scrollTo({top:sec.offsetTop+sec.offsetHeight+2,behavior:REDUCE?"auto":"smooth"}));
   const book=document.createElement("a"); book.className="wall-book"; extLink(book,BOOK_URL); book.innerHTML='<i class="wb-dot" aria-hidden="true"></i><span>Book a call</span><svg class="wb-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'; document.body.appendChild(book);
   const see=document.createElement("button"); see.type="button"; see.className="wall-see"; see.innerHTML='See my work<span class="ws-arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -3976,6 +3979,7 @@ function buildWall(){
         if(vis!==c.shown){ c.shown=vis; c.el.style.visibility=vis?"visible":"hidden"; }
         if(vis) c.el.style.opacity=op.toFixed(3);
       }
+      scrim.style.opacity=(clp(t/.6)*(1-clp(q/.5))).toFixed(3);
       const ui=REDUCE?1:outCubic(clp((t-1.15)/.6)); pauseBtn.style.opacity=(ui*(1-clp(q/.6))).toFixed(3); skipBtn.style.opacity=ui.toFixed(3); pauseBtn.style.translate=skipBtn.style.translate=`0 ${((1-ui)*10).toFixed(1)}px`;
       hint.style.opacity=t>1.8&&q<.04?"1":"0";
     }
@@ -3985,18 +3989,18 @@ function buildWall(){
   let L0=0, landedNow=false;
   function flyBook(t,W,H){
     const link=document.querySelector("#app .book-link");
-    const appear=REDUCE?1:outCubic(clp((t-.8)/.55));
+    const appear=REDUCE?1:outCubic(clp((t-.22)/.5));
     if(!link){ book.style.opacity="0"; return; }
     const lr=link.getBoundingClientRect(); L0=lr.top+scrollY;
     const end=H*.72, h=clp(scrollY/Math.max(1,L0-end)), e=smo(h);
     const bw=book.offsetWidth||150, bh=book.offsetHeight||52;
     const sw=see.offsetWidth||150, gap=10, gx=W/2-(bw+gap+sw)/2, bx0=gx+bw/2, sx0=gx+bw+gap+sw/2;
     const x=bx0+((lr.left+lr.width/2)-bx0)*e, y=H/2+((lr.top+lr.height/2)-H/2)*e, sc=1+((lr.width+12)/bw-1)*e;
-    const ap2=REDUCE?1:outCubic(clp((t-.9)/.55)); book.style.setProperty("--ap",appear.toFixed(3)); see.style.setProperty("--ap",ap2.toFixed(3));
-    const so=ap2*(1-clp(e*2.6)); see.style.transform=`translate(${(sx0-sw/2).toFixed(1)}px,${(H/2-(see.offsetHeight||52)/2).toFixed(1)}px)`; see.style.opacity=so.toFixed(3); see.style.pointerEvents=so>.2?"":"none";
+    const ap2=REDUCE?1:outCubic(clp((t-.3)/.5)); book.style.setProperty("--ap",appear.toFixed(3)); see.style.setProperty("--ap",ap2.toFixed(3));
+    const so=clp(ap2*1.8)*(1-clp(e*2.6)); see.style.transform=`translate(${(sx0-sw/2).toFixed(1)}px,${(H/2-(see.offsetHeight||52)/2).toFixed(1)}px)`; see.style.opacity=so.toFixed(3); see.style.pointerEvents=so>.2?"":"none";
     book.style.transform=`translate(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px) scale(${sc.toFixed(3)})`;
     book.style.setProperty("--fill",(1-clp((e-.55)/.4)).toFixed(3));
-    const landed=h>=.999; landedNow=landed; book.style.opacity=landed?"0":appear.toFixed(3); book.style.pointerEvents=landed?"none":"";
+    const landed=h>=.999; landedNow=landed; book.style.opacity=landed?"0":clp(appear*1.8).toFixed(3); book.style.pointerEvents=landed?"none":"";
     link.style.opacity=landed?"":"0";
   }
   let mxS=0, myS=0;
