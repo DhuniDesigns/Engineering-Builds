@@ -1356,7 +1356,7 @@ html.wall-on .dock{opacity:0!important;pointer-events:none!important}
 :root{--np-tray:#ebeae5;--np-top:#fbfbf9;--np-line:rgba(30,25,10,.07)}
 :root:not([data-mode="light"]){--np-tray:#141414;--np-top:#1e1e1e;--np-line:rgba(255,255,255,.07)}
 .np{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:26;width:292px;transition:opacity .3s}
-.np.docked{position:relative;right:auto;bottom:auto;width:100%;z-index:1}
+.np.docked{position:absolute;right:auto;bottom:auto;z-index:1}
 .np-slot{display:block;height:102px;margin-bottom:28px}
 .np-card{border-radius:18px;background:var(--np-tray);box-shadow:0 0 0 1px var(--np-line),0 1px 2px rgba(0,0,0,.06),0 18px 40px -20px rgba(0,0,0,.45)}
 :root[data-mode="light"] .np-card{box-shadow:0 0 0 1px var(--np-line),0 1px 2px rgba(60,45,20,.05),0 20px 40px -22px rgba(60,45,20,.32)}
@@ -4542,30 +4542,34 @@ let TRACKS=[ {id:"7hiRlw64LXcHpGAVJ6eUzv",t:"Gratitude",a:"Asake",al:"M$NEY",y:"
   const sizeSlot=()=>{ slot.style.height=(np.querySelector(".np-card").offsetHeight||102)+"px"; }; sizeSlot(); addEventListener("resize",sizeSlot);
   /* the glide: over the last stretch before the footer, the floating card travels along with the page and widens
      into its slot, so by the time it docks it is already exactly there. Scrolling back up plays it in reverse. */
-  let docked=false, ticking=0;
+  let docked=false, ticking=0, base=null;
   const PHONE=matchMedia("(max-width:640px)"), GLIDE=240, ease=t=>t*t*(3-2*t);
   const card=()=>np.querySelector(".np-card");
-  function reset(){ np.style.transform=""; np.style.width=""; np.style.removeProperty("--glide"); }
-  function setDock(on){ if(on===docked) return; docked=on; reset();
-    if(on){ slot.appendChild(np); np.classList.add("docked");
+  // the card never leaves the page's top level: docking pins it over its footer slot instead of moving it into the footer,
+  // so the spinning record and the artwork carry on without restarting
+  function reset(){ np.style.transform=""; if(!docked) np.style.width=""; np.style.removeProperty("--glide"); }
+  function place(){ const s=slot.getBoundingClientRect(); np.style.left=(s.left+scrollX)+"px"; np.style.top=(s.top+scrollY)+"px"; np.style.width=s.width+"px"; }
+  function setDock(on){ if(on===docked) return; docked=on; np.style.transform=""; np.style.removeProperty("--glide");
+    if(on){ np.classList.add("docked"); place();
       // phones: no floating card while reading, so it rises into its place as the footer arrives
       if(PHONE.matches&&!REDUCE) np.animate([{opacity:0,transform:"translateY(18px) scale(.98)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.23,1,.32,1)"}); }
-    else { document.body.appendChild(np); np.classList.remove("docked"); } }
+    else { np.classList.remove("docked"); np.style.left=""; np.style.top=""; np.style.width=""; base=null; } }
   function check(){ ticking=0;
     if(root.classList.contains("wall-on")||!slot.isConnected){ return; }
-    const s=slot.getBoundingClientRect(), H=innerHeight, ch=card().offsetHeight||96;
-    const bottom=parseFloat(getComputedStyle(np).bottom)||24, reach=H-bottom-ch;   // where the floating card's top sits
-    if(s.top<=(PHONE.matches?H-40:reach)){ setDock(true); return; }
-    setDock(false);
+    const s=slot.getBoundingClientRect(), H=innerHeight;
+    if(!docked&&!base){ reset(); const f=np.getBoundingClientRect(); base={left:f.left,width:f.width,h:card().offsetHeight||96,bottom:parseFloat(getComputedStyle(np).bottom)||24}; }
+    const reach=PHONE.matches?H-40:H-(base?base.bottom:24)-(base?base.h:96);   // where the floating card's top sits
+    // a few pixels of give, so resting right at the hand-over point can't flip it back and forth
+    if(docked){ if(s.top<=reach+6){ return; } setDock(false); base=null; reset(); const f=np.getBoundingClientRect(); base={left:f.left,width:f.width,h:card().offsetHeight||96,bottom:parseFloat(getComputedStyle(np).bottom)||24}; }
+    else if(s.top<=reach){ setDock(true); return; }
     const p=Math.max(0,Math.min(1,1-(s.top-reach)/GLIDE));
     if(p<=0||REDUCE||PHONE.matches){ reset(); return; }
-    np.style.width=""; const f=np.getBoundingClientRect(), e=ease(p);
-    // aim at where the slot will be when it docks: same left edge and width, and the remaining distance closes with the scroll
-    const w=f.width+(s.width-f.width)*e, dx=(s.left-f.left)*e;
-    np.style.width=w+"px"; np.style.transform=`translate(${dx.toFixed(1)}px,0)`; np.style.setProperty("--glide",e.toFixed(3));
+    const e=ease(p), w=base.width+(s.width-base.width)*e, dx=(s.left-base.left)*e+(w-base.width);   // it is pinned by its right edge, so widening already moves its left edge
+    np.style.width=w.toFixed(1)+"px"; np.style.transform=`translate3d(${dx.toFixed(1)}px,0,0)`; np.style.setProperty("--glide",e.toFixed(3));
   }
   const req=()=>{ if(!ticking) ticking=requestAnimationFrame(check); };
-  addEventListener("scroll",req,{passive:true}); addEventListener("resize",req); addEventListener("hashchange",()=>{ setDock(false); setTimeout(req,80); }); req();
+  addEventListener("scroll",req,{passive:true}); addEventListener("resize",()=>{ base=null; if(docked) place(); req(); }); addEventListener("hashchange",()=>{ setDock(false); setTimeout(req,80); }); req();
+  if("ResizeObserver" in window) new ResizeObserver(()=>{ if(docked) place(); }).observe(document.body);
 })();
 
 })();
