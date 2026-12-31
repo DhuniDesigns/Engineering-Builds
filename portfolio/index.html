@@ -4019,9 +4019,9 @@ function buildWall(){
   function layout(){
     world.textContent=""; cards=[]; cols=[];
     const mob=innerWidth<760, k=Math.max(1,innerWidth/1440);
-    G=mob?{W:150,R:560,Z:330,P:760,GAP:22}:{W:Math.round(250*Math.min(k,1.35)),R:Math.round(900*k),Z:Math.round(540*k),P:Math.round(1100*k),GAP:Math.round(34*Math.min(k,1.35))};
+    G=mob?{W:150,R:560,Z:330,P:760,GAP:12}:{W:Math.round(250*Math.min(k,1.35)),R:Math.round(900*k),Z:Math.round(540*k),P:Math.round(1100*k),GAP:Math.round(16*Math.min(k,1.35))};
     world.style.perspective=G.P+"px";
-    const n=Math.round(360/((G.W+G.GAP+14)/G.R*180/Math.PI)), len=mob?Math.max(1100,innerHeight*2.4):2300*k, N=WALL.length;
+    const n=Math.round(360/((G.W+G.GAP+2)/G.R*180/Math.PI)), len=mob?Math.max(1100,innerHeight*2.4):2300*k, N=WALL.length;
     for(let c=0;c<n;c++){
       let y=0,row=0; const list=[];
       while(y<len){ const it=WALL[(c*5+row*11+c*c)%N], h=Math.round(G.W*it[1]);
