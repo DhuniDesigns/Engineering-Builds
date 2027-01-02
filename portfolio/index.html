@@ -2343,7 +2343,7 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .dock.dk2 .dk-key{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;width:40px;border-radius:999px;z-index:0;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,0)),#1d1f23;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.15),0 0 0 1.5px #000,0 4px 7px rgba(0,0,0,.2);
-  transition:transform .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1),opacity .2s ease,background-color .2s,box-shadow .2s,scale .16s cubic-bezier(.23,1,.32,1)}
+  transition:translate .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1),opacity .2s ease,background-color .2s,box-shadow .2s,scale .16s cubic-bezier(.23,1,.32,1)}
 .dock.dk2 .dk-key.on{opacity:1}
 .dock.dk2 .dk-key.soft{background:color-mix(in srgb,var(--fg) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 7%,transparent)}
 .dock.dk2.pressing .dk-key:not(.soft){scale:.96;box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 1.5px #000}
@@ -2411,18 +2411,18 @@ body{font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
 .dock.dk2 .dk-it:hover .h-door{transform:scaleY(1.12) translateY(-.4px)}
 .dock.dk2 .dk-it.here .h-door,.dock.dk2 .dk-it:hover .h-door{fill:currentColor}
 /* Work: the four tiles spread apart, and one fills in */
-.dock.dk2 .dk-it:hover .w1{transform:translate(-1.3px,-1.3px)}.dock.dk2 .dk-it:hover .w2{transform:translate(1.3px,-1.3px) rotate(8deg)}
+.dock.dk2 .dk-it:hover .w1{transform:translate(-1.3px,-1.3px)}.dock.dk2 .dk-it:hover .w2{transform:translate(1.3px,-1.3px)}
 .dock.dk2 .dk-it:hover .w3{transform:translate(-1.3px,1.3px)}.dock.dk2 .dk-it:hover .w4{transform:translate(1.3px,1.3px)}
-.dock.dk2 .dk-it.here .w2,.dock.dk2 .dk-it:hover .w2{fill:currentColor}
+.dock.dk2 .dk-it.here .w1,.dock.dk2 .dk-it.here .w4,.dock.dk2 .dk-it:hover .w1,.dock.dk2 .dk-it:hover .w4{fill:currentColor}
 /* About: the face blinks and grins */
 .dock.dk2 .dk-it[data-social="about"] svg circle[fill]{transform-origin:center}
 .dock.dk2 .dk-it[data-social="about"]:hover svg circle[fill]{animation:dkBlink .5s ease .05s 1}
 .dock.dk2 .dk-it[data-social="about"]:hover svg path{transform:scale(1.18) translateY(.4px)}
-.dock.dk2 .dk-it[data-social="about"]:hover svg{rotate:-8deg}
+.dock.dk2 .dk-it[data-social="about"]:hover svg{translate:0 -1px}
 .dock.dk2 .dk-it[data-social="about"] svg,.dock.dk2 .dk-it[data-social="github"] svg{transition:rotate .42s cubic-bezier(.34,1.56,.64,1),translate .42s cubic-bezier(.34,1.56,.64,1)}
 @keyframes dkBlink{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.15)}}
 /* GitHub: a quick friendly tilt */
-.dock.dk2 .dk-it[data-social="github"]:hover svg{rotate:-12deg;translate:0 -1px}
+.dock.dk2 .dk-it[data-social="github"]:hover svg{translate:0 -1.5px;scale:1.06}
 /* Contact me menu icons */
 .dock.dk2 .dk-pi svg{transition:rotate .42s cubic-bezier(.34,1.56,.64,1),translate .42s cubic-bezier(.34,1.56,.64,1),scale .42s cubic-bezier(.34,1.56,.64,1)}
 .dock.dk2 .dk-pi:hover svg{scale:1.14;rotate:-8deg}
@@ -3853,7 +3853,7 @@ dockLinks.forEach(a=>{
   let hov=null, cur=null, closeT=0;
   const place=(el,instant)=>{ if(!el||!el.offsetWidth){ key.classList.remove("on"); return; }
     if(instant||!key.classList.contains("on")) key.style.transition="none";
-    key.style.width=el.offsetWidth+"px"; key.style.transform=`translateX(${el.offsetLeft}px)`; key.classList.add("on");
+    key.style.width=el.offsetWidth+"px"; key.style.translate=`${el.offsetLeft}px 0`; key.classList.add("on");
     key.classList.toggle("soft",el!==hov); key.offsetWidth; key.style.transition=""; };
   const active=()=>{ const h=location.hash||"#home"; return items.find(a=>a.dataset.social==="home"&&(h==="#home"||h==="#"))||items.find(a=>a.dataset.social==="work"&&(h.startsWith("#work")||projects.some(p=>"#"+p.id===h)))||items.find(a=>a.dataset.social==="about"&&h==="#about")||null; };
   const sync=()=>{ cur=active(); items.forEach(a=>a.classList.toggle("here",a===cur)); if(!hov) place(cur,true); };
